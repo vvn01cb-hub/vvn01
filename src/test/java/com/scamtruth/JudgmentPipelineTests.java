@@ -2,6 +2,8 @@ package com.scamtruth;
 
 import com.scamtruth.confidence.ConfidenceEngine;
 import com.scamtruth.cargo.CargoAiGateway;
+import com.scamtruth.cargo.NoopCargoAiGateway;
+import com.scamtruth.fact.FactExtractionEngine;
 import com.scamtruth.dna.ScamDnaEngine;
 import com.scamtruth.evidence.FiveEvidenceEngine;
 import com.scamtruth.evidence.CounterEvidenceEngine;
@@ -47,7 +49,8 @@ class JudgmentPipelineTests {
             new JudgeEngine(routing, confidence),
             new ResultGenerator(),
             new KeywordEngine(new com.scamtruth.keyword.KeywordNormalizer(), new com.scamtruth.keyword.KeywordDictionary()),
-            new UnknownEngine(), new VerificationActionEngine(), new SafetyGateway()
+            new UnknownEngine(), new VerificationActionEngine(), new SafetyGateway(),
+            new NoopCargoAiGateway(), new FactExtractionEngine()
         );
     }
 
@@ -143,7 +146,8 @@ class JudgmentPipelineTests {
             new ScamTypeEngine(), new EvidenceCollector(), new ReferenceCheckEngine(), new RiskEngine(),
             new JudgeEngine(new RoutingEngine(), new ConfidenceEngine()), new ResultGenerator(),
             new KeywordEngine(new com.scamtruth.keyword.KeywordNormalizer(), new com.scamtruth.keyword.KeywordDictionary()),
-            new UnknownEngine(), new VerificationActionEngine(), new SafetyGateway(), gateway);
+            new UnknownEngine(), new VerificationActionEngine(), new SafetyGateway(), gateway,
+            new FactExtractionEngine());
 
         var result = p.analyze("CARGO-TEST-001", "銀行客服要求立即點擊連結登入並轉帳。");
 
