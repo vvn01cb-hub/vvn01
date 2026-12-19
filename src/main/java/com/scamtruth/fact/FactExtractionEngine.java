@@ -52,15 +52,15 @@ public class FactExtractionEngine {
     }
 
     private String inferSpeaker(String sentence) {
+        if (containsAny(sentence, "對方", "客服", "銀行", "警方", "物流")) return "CLAIMED_EXTERNAL_PARTY";
         if (sentence.contains("我") || sentence.contains("本人")) return "USER_OR_FIRST_PERSON";
-        if (sentence.contains("對方") || sentence.contains("客服") || sentence.contains("銀行") || sentence.contains("警方") || sentence.contains("物流")) return "CLAIMED_EXTERNAL_PARTY";
         return "UNKNOWN_SPEAKER";
     }
 
     private String inferContext(String sentence) {
         if (containsAny(sentence, "包裹", "物流", "宅配", "取貨")) return "DELIVERY";
-        if (containsAny(sentence, "銀行", "帳戶", "匯款", "轉帳", "付款")) return "FINANCIAL";
         if (containsAny(sentence, "驗證碼", "OTP", "密碼", "登入")) return "ACCOUNT_SECURITY";
+        if (containsAny(sentence, "銀行", "帳戶", "匯款", "轉帳", "付款")) return "FINANCIAL";
         if (containsAny(sentence, "中獎", "獲利", "投資")) return "REWARD_OR_INVESTMENT";
         return "GENERAL";
     }
