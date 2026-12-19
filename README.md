@@ -36,6 +36,15 @@ docker build -t scam-truth:local .
 
 The last verified CI run before the launcher follow-up passed Maven tests, Gradle tests, Gradle BootJar, and Docker image build. A fresh CI run validates the follow-up.
 
+
+## API security baseline
+
+All `/api/**` endpoints require HTTP Basic authentication. For local development, Spring Security generates a one-time password at startup unless explicit test/development credentials are configured. Do not expose a development instance to the public internet.
+
+When using the `prod` profile, provide both `SCAMTRUTH_API_USERNAME` and `SCAMTRUTH_API_PASSWORD` through a deployment secret manager; the production profile intentionally fails to resolve these credentials when they are absent. Use TLS at the deployment edge and never send Basic credentials over plaintext HTTP.
+
+This is a single shared service account baseline, **not** per-user or per-case authorization. Multi-tenant deployments must add an identity provider and ownership/tenant checks before exposing case reads to multiple customers.
+
 ## Recovery artifacts
 - `recovery/V4.5_SOURCE_BUNDLE.md` — consolidated text for 93 extracted source entries.
 - `RECOVERY_STATUS.md` — provenance, CI result, and remaining limitations.
