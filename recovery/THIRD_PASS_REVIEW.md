@@ -39,18 +39,19 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - Required: define idempotency semantics and transaction boundaries; use an outbox or transactionally persisted event strategy; test duplicate concurrent submissions and injected database failures.
 
 ### F-04 — Rate limiter is process-local and has unbounded key retention
-- Status: **PARTIAL**
+- Status: **PARTIAL — local safeguards improved**
 - Evidence:
-  - `RateLimitFilter` uses an in-memory `ConcurrentHashMap` keyed by remote address.
-  - No expiry/cleanup of inactive keys is visible; counters are not shared across application instances.
-- Risk: limits can be bypassed by distributing traffic across instances and map entries can accumulate over time. Reverse-proxy address handling also needs deployment-specific validation.
-- Required: use a bounded/expiring shared limiter for multi-instance deployment, define trusted proxy behavior, and add tests for reset, spoofing/proxy cases and memory bounds.
+  - `RateLimitFilter` now initializes the first request at count zero before incrementing, correcting the previous off-by-one behavior.
+  - The in-memory key map now purges stale minute entries at its capacity threshold and uses a shared overflow bucket when the key limit is reached.
+  - `RateLimitFilterTests` covers first-request allowance, limit enforcement and non-API bypass.
+- Remaining risk: limits remain process-local and cannot enforce a unified quota across multiple application instances. Remote address behavior behind proxies still requires deployment-specific configuration.
+- Required: use a shared expiring limiter for multi-instance deployment and verify trusted proxy behavior.
 
 ### F-05 — Current tests do not establish security, resilience or concurrency properties
 - Status: **PARTIAL**
 - Evidence:
   - Reviewed `JudgmentPipelineTests` cover a representative high-risk message, an OTP/package scenario, SEO isolation, and assistive Cargo behavior.
-  - Added one anonymous-access rejection test. No reviewed tests yet establish authenticated cross-case isolation, concurrent idempotency, transaction rollback, event-ledger consistency, rate-limit cleanup, or parser adversarial coverage.
+  - Added anonymous-access rejection coverage and rate-limit boundary tests. No reviewed tests yet establish authenticated cross-case isolation, concurrent idempotency, transaction rollback, event-ledger consistency under failure, or parser adversarial coverage.
 - Required: add tests for all F-01 through F-04, plus benign/ambiguous/negated/adversarial inputs and persistence failure modes.
 
 ### F-06 — Cargo integration is not demonstrated as a live production adapter
@@ -74,6 +75,7 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - SEO keyword metadata is tested not to alter risk judgment.
 - Security headers are set by `SecurityHeadersFilter`.
 - API routes now require HTTP Basic authentication; production credentials are externalized and the CORS allow-list includes `Authorization`.
+- Rate limiting now has a corrected first-request count and bounded in-process key retention, with unit tests for the boundary.
 - CI run 50540306789 succeeded for head 51ebd4dd90aab53401cf1aa592a4e45c71c6d5ed (Maven tests, Gradle tests, BootJar and Docker build as recorded by the workflow run).
 
 ## Review disposition
@@ -83,4 +85,4 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - This report is a source-level review of the recovered text-source branch, not a byte-for-byte verification of the unavailable original ZIP and not an independent clean-room reproduction of every build.
 - No scoring thresholds, safety policies, or judgment rules were changed during this review.
 - Authentication hardening is a baseline only; do not treat the shared account as complete tenant authorization.
-- CI for the latest authentication-hardening commits must complete successfully before this change is considered build-verified.
+- CI for the latest authentication and rate-limit hardening commits must complete successfully before these changes are considered build-verified.
