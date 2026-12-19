@@ -19,7 +19,7 @@ public class WebSecurityConfig {
                 registry.addMapping("/api/**")
                     .allowedOrigins(allowedOrigin)
                     .allowedMethods("GET", "POST")
-                    .allowedHeaders("Content-Type")
+                    .allowedHeaders("Content-Type", "Authorization")
                     .maxAge(3600);
             }
         };
