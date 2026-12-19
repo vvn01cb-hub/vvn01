@@ -1,0 +1,9 @@
+[package]
+name = "scam-truth-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "cargo-scam"
+path = "src/main.rs"
