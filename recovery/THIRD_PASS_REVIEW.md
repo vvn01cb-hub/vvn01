@@ -78,6 +78,10 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - Rate limiting now has a corrected first-request count and bounded in-process key retention, with unit tests for the boundary.
 - CI run 50540306789 succeeded for head 51ebd4dd90aab53401cf1aa592a4e45c71c6d5ed (Maven tests, Gradle tests, BootJar and Docker build as recorded by the workflow run).
 
+## Follow-up CI note
+- Added a per-ref GitHub Actions concurrency group with `cancel-in-progress: true` so stale queued runs are superseded by the latest branch state.
+- This is CI queue management only; it does not change test coverage or the application runtime.
+
 ## Review disposition
 - Merge readiness: **FAIL — keep PR as draft; do not merge**.
 - Production readiness: **NOT ESTABLISHED**.
@@ -85,4 +89,4 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - This report is a source-level review of the recovered text-source branch, not a byte-for-byte verification of the unavailable original ZIP and not an independent clean-room reproduction of every build.
 - No scoring thresholds, safety policies, or judgment rules were changed during this review.
 - Authentication hardening is a baseline only; do not treat the shared account as complete tenant authorization.
-- CI for the latest authentication and rate-limit hardening commits must complete successfully before these changes are considered build-verified.
+- CI workflow now cancels superseded runs on the same ref to prevent a backlog from repeated commits. The latest workflow run for the final review head must still complete successfully before these changes are considered build-verified.
