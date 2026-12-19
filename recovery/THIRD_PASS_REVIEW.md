@@ -1,7 +1,7 @@
 # VVN01 V4.5 Evidence-First — Third-Pass Review
 Date: 2026-12-20
 Reviewed ref: recovery/v4.5-evidence-first
-Reviewed head: 51ebd4dd90aab53401cf1aa592a4e45c71c6d5ed
+Reviewed through: API authentication hardening commits on recovery/v4.5-evidence-first
 Scope: source-level review of pipeline, API boundary, routing, persistence, event ledger, security filters, configuration, migrations and available tests.
 
 ## Executive result
@@ -9,14 +9,16 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 
 ## Findings
 
-### F-01 — API authentication/authorization absent from reviewed API boundary
-- Status: **FAIL**
+### F-01 — API authentication added; per-user/per-case authorization remains absent
+- Status: **PARTIAL**
 - Evidence:
-  - `src/main/java/com/scamtruth/controller/ScamInputController.java` exposes POST `/api/scam/analyze`, GET `/api/scam/{caseId}`, and GET `/api/scam/{caseId}/events`.
-  - `src/main/java/com/scamtruth/controller/WebSecurityConfig.java` configures CORS only; it does not configure authentication or authorization.
-  - No authorization check is visible in the controller methods.
-- Risk: any network-reachable caller may be able to submit analyses and read case/event data, subject to deployment network controls not established by this source review.
-- Required: define identity/authentication, per-case authorization, service-to-service credentials, deny-by-default policy, and tests for anonymous/unauthorized/cross-case access. Do not treat CORS or rate limiting as access control.
+  - Added `spring-boot-starter-security` to both Maven and Gradle builds.
+  - Added `ApiSecurityConfig`: all `/api/**` endpoints require HTTP Basic authentication; API sessions are stateless.
+  - Production profile requires externally supplied `SCAMTRUTH_API_USERNAME` and `SCAMTRUTH_API_PASSWORD`; README documents TLS and secret-manager expectations.
+  - CORS now permits the `Authorization` header.
+  - Added `ApiSecurityConfigTests` to assert anonymous case reads return HTTP 401.
+- Remaining risk: this is one shared service account, not individual identity or per-case ownership enforcement. A valid shared credential can still read any case ID.
+- Required: add an identity provider / service-token model and enforce tenant or case ownership before multi-user exposure. Keep the production credential outside source control.
 
 ### F-02 — Evidence and lens engines are primarily keyword heuristics
 - Status: **PARTIAL**
@@ -48,7 +50,7 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - Status: **PARTIAL**
 - Evidence:
   - Reviewed `JudgmentPipelineTests` cover a representative high-risk message, an OTP/package scenario, SEO isolation, and assistive Cargo behavior.
-  - No reviewed tests establish authorization, cross-case data isolation, concurrent idempotency, transaction rollback, event-ledger consistency, rate-limit cleanup, or parser adversarial coverage.
+  - Added one anonymous-access rejection test. No reviewed tests yet establish authenticated cross-case isolation, concurrent idempotency, transaction rollback, event-ledger consistency, rate-limit cleanup, or parser adversarial coverage.
 - Required: add tests for all F-01 through F-04, plus benign/ambiguous/negated/adversarial inputs and persistence failure modes.
 
 ### F-06 — Cargo integration is not demonstrated as a live production adapter
@@ -71,6 +73,7 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - Pipeline code explicitly treats Cargo AI as assistive, not as evidence or a verdict.
 - SEO keyword metadata is tested not to alter risk judgment.
 - Security headers are set by `SecurityHeadersFilter`.
+- API routes now require HTTP Basic authentication; production credentials are externalized and the CORS allow-list includes `Authorization`.
 - CI run 50540306789 succeeded for head 51ebd4dd90aab53401cf1aa592a4e45c71c6d5ed (Maven tests, Gradle tests, BootJar and Docker build as recorded by the workflow run).
 
 ## Review disposition
@@ -79,3 +82,5 @@ Scope: source-level review of pipeline, API boundary, routing, persistence, even
 - Main branch: must remain unchanged.
 - This report is a source-level review of the recovered text-source branch, not a byte-for-byte verification of the unavailable original ZIP and not an independent clean-room reproduction of every build.
 - No scoring thresholds, safety policies, or judgment rules were changed during this review.
+- Authentication hardening is a baseline only; do not treat the shared account as complete tenant authorization.
+- CI for the latest authentication-hardening commits must complete successfully before this change is considered build-verified.
