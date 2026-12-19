@@ -16,6 +16,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 
 @Component
 public class RateLimitFilter extends OncePerRequestFilter {
+    private static final int MAX_CLIENT_KEYS = 10_000;
+    private static final String OVERFLOW_KEY = "\u0000overflow";
     private record Window(long epochMinute, AtomicInteger count) {}
     private final ConcurrentHashMap<String, Window> windows = new ConcurrentHashMap<>();
     private final int limit;
@@ -33,8 +35,17 @@ public class RateLimitFilter extends OncePerRequestFilter {
         }
         long minute = Instant.now().getEpochSecond() / 60;
         String key = request.getRemoteAddr();
-        Window w = windows.compute(key, (k, old) -> old == null || old.epochMinute() != minute
-                ? new Window(minute, new AtomicInteger(1)) : old);
+        Window w;
+        synchronized (windows) {
+            if (windows.size() >= MAX_CLIENT_KEYS) {
+                windows.entrySet().removeIf(entry -> entry.getValue().epochMinute() != minute);
+                if (windows.size() >= MAX_CLIENT_KEYS) {
+                    key = OVERFLOW_KEY;
+                }
+            }
+            w = windows.compute(key, (k, old) -> old == null || old.epochMinute() != minute
+                    ? new Window(minute, new AtomicInteger()) : old);
+        }
         int count = w.count().incrementAndGet();
         if (count > limit) {
             response.setStatus(HttpStatus.TOO_MANY_REQUESTS.value());
