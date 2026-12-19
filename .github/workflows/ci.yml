@@ -1,8 +1,8 @@
 name: VVN01 V4.5 Evidence-First CI
 
 on:
-  push:
   pull_request:
+    branches: [main]
 
 concurrency:
   group: vvn01-ci-${{ github.ref }}
