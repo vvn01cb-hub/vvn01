@@ -1,0 +1,14 @@
+package com.scamtruth.judge;
+
+public enum ReasonCode {
+    AUTHORITY,
+    URGENCY,
+    ACTION_REQUEST,
+    ISOLATION,
+    FEAR,
+    REWARD,
+    OTP_CREDENTIAL_REQUEST,
+    UNEXPECTED_PACKAGE,
+    LINK_VERIFICATION_REQUIRED,
+    FINANCIAL_ACTION
+}
