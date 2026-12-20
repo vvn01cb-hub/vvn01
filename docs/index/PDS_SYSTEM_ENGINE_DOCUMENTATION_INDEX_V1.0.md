@@ -215,7 +215,7 @@ docs/
 - 文件版本可追溯到確切原始碼與部署版本；
 - 未完成／未驗證資訊有明確標示，不會誤導使用者。
 
-## 9. 文件包範本與逐系統交付規劃
+## 9. 架構確認與原始資料追溯\n\n- [全系統架構確認與來源追溯 V1.0](../architecture/PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)：列出目前 GitHub remediation 分支中可驗證的系統、引擎、Java 類別、UDE 模組、測試與 CI 證據，並分開標示僅有需求／架構文件的系統。\n- TECGC 權威全文：[TECGC V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)；其他同名摘要或舊 TCGC 草案均須標示非權威／歷史版本。\n\n## 10. 文件包範本與逐系統交付規劃
 
 - [系統／引擎文件包範本](../templates/PDS_SYSTEM_ENGINE_DOCUMENTATION_PACK_TEMPLATE_V1.0.md)：包含系統總覽、引擎索引分類、架構分布、服務細項、使用者指南、維修與故障排除、安全隱私、備份復原、API契約、測試驗收及修訂紀錄。
 - 每個系統／引擎必須依此範本建立獨立文件包；不得以一份全域索引取代逐系統手冊。
@@ -224,14 +224,14 @@ docs/
 - 文件交付狀態按系統逐項追蹤：REQUIRED、DRAFT、APPROVED、VERIFIED、STALE、NEEDS_SOURCE_RECOVERY；不得因模板存在而標記完成。
 - 目前本索引及範本已納入 GitHub；逐系統使用者手冊、服務手冊及維修手冊仍須依原始資料逐項盤點與撰寫。
 
-## 10. 創造者接任規劃與權限保全
+## 11. 創造者接任規劃與權限保全
 
 - 接任規則以 [TECGC 第十一章](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md) 為準。
 - 指定的未成年子女僅為未來接任意向人選；目前不取得代理、管理、存取、金鑰或憲章修訂權。
 - 接任須待成年、本人同意、能力與安全訓練、正式法律文件、獨立法律審查、身份驗證及完整交接程序完成。
 - 創造者失能／失聯／死亡而接任未依法確認時，只允許必要保全、唯讀查閱與安全維護；不得自動移轉最高權限。
 
-## 11. 版本與修訂紀錄
+## 12. 版本與修訂紀錄
 
 | 版本 | 日期 | 變更 | 狀態 |
 |---|---|---|---|
