@@ -498,3 +498,10 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 - Mandatory controls: authenticated identity and scoped authorization; authenticated encryption in transit; encryption at rest for sensitive stores/backups; AEAD/signatures as appropriate; expiry/replay/idempotency protection; action envelopes and trace IDs; tamper-evident audit with independently protected signed checkpoints; key/certificate/secret lifecycle; provenance, privacy and lawful retention; human approval/separation of duties for consequential actions; fail-closed behavior and independent verification.
 - This is a governance requirement, not proof that technical controls are deployed. Ecosystem-wide implementation is PARTIAL; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Each system must maintain article-to-control coverage and evidence.
 - Earlier repository records mention TCGC and governance components but the inspected repository search did not locate a prior full-text TCGC charter. V1.0 is therefore recorded as the first located full-text baseline, not as a recovered historical original. Preserve prior references and versions.
+
+## TCGC implementation tracking — action-security coverage matrix
+
+- Initial evidence-bounded matrix: `docs/security/PDS_ACTION_SECURITY_COVERAGE_GAP_MATRIX_V0.1.md`.
+- It covers VVN01 APIs, case/database, terminal ingress, internal engines, UDE ports, PDS, UKRD, queues/handoffs, backups, logs/audit, admin/release actions, learning/simulation, CI/CD and independent security/operations systems.
+- Matrix statuses are evidence-based; NOT_EVIDENCED does not assert a breach. No ecosystem-wide encryption or traceability compliance is claimed.
+- Priorities: VVN01 identity/resource authorization; verified TLS and storage/backup encryption per environment; UDE durable audit/checkpoints/signature/key boundary; replay/idempotency/handoff; secret/key lifecycle; log/backup/admin and per-engine trace coverage.
