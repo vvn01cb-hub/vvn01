@@ -489,3 +489,12 @@ Preserve originals. Remediation is additive and traceable. Never delete or overw
 Current source trace confirms that text containing “官方網站/官方App” can suppress the UnknownEngine source-unknown item without independent verification. CounterEvidenceEngine's finding text says self-claimed official status is not independent verification, but its boolean marks that non-empty finding as sufficient; RiskEngine then applies the -8 counter-evidence adjustment. This violates the established “text claim != verified source” invariant.
 
 Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy approval required before changing core judgment/risk behavior. Acceptance cases are recorded in Ecosystem Integration Blueprint V1.3 Section 18. Do not claim remediation until exact tests pass on the target commit.
+
+## TCGC governance charter — formal full-text baseline
+
+- Canonical document: `docs/governance/TCGC_GOVERNANCE_CHARTER_V1.0.md`.
+- Version: 1.0.0; requirement status: APPROVED; governance text recorded.
+- Scope: all human, service, agent, API, scheduled, automated, administrative, learning/simulation, maintenance/recovery and cross-system actions across PDS, VVN01, UDE and registered independent systems.
+- Mandatory controls: authenticated identity and scoped authorization; authenticated encryption in transit; encryption at rest for sensitive stores/backups; AEAD/signatures as appropriate; expiry/replay/idempotency protection; action envelopes and trace IDs; tamper-evident audit with independently protected signed checkpoints; key/certificate/secret lifecycle; provenance, privacy and lawful retention; human approval/separation of duties for consequential actions; fail-closed behavior and independent verification.
+- This is a governance requirement, not proof that technical controls are deployed. Ecosystem-wide implementation is PARTIAL; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Each system must maintain article-to-control coverage and evidence.
+- Earlier repository records mention TCGC and governance components but the inspected repository search did not locate a prior full-text TCGC charter. V1.0 is therefore recorded as the first located full-text baseline, not as a recovered historical original. Preserve prior references and versions.
