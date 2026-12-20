@@ -7,6 +7,7 @@ import com.scamtruth.integration.IntegrationIntegrityEngine;
 import com.scamtruth.integration.IntegrationLedgerService;
 import com.scamtruth.pipeline.JudgmentPipeline;
 import com.scamtruth.result.AnalysisResult;
+import com.scamtruth.security.SensitiveInputMaskingService;
 import com.scamtruth.terminal.TerminalChannel;
 import org.springframework.stereotype.Service;
 import java.util.List;
@@ -20,15 +21,18 @@ public class InputCenter {
     private final AuditRepository auditRepository;
     private final IntegrationIntegrityEngine integrityEngine;
     private final IntegrationLedgerService integrationLedgerService;
+    private final SensitiveInputMaskingService maskingService;
 
     public InputCenter(JudgmentPipeline judgmentPipeline, CaseRepository caseRepository,
                        AuditRepository auditRepository, IntegrationIntegrityEngine integrityEngine,
-                       IntegrationLedgerService integrationLedgerService) {
+                       IntegrationLedgerService integrationLedgerService,
+                       SensitiveInputMaskingService maskingService) {
         this.judgmentPipeline = judgmentPipeline;
         this.caseRepository = caseRepository;
         this.auditRepository = auditRepository;
         this.integrityEngine = integrityEngine;
         this.integrationLedgerService = integrationLedgerService;
+        this.maskingService = maskingService;
     }
 
     public AnalysisResult analyze(String text) {
@@ -40,19 +44,22 @@ public class InputCenter {
     }
 
     public AnalysisResult analyze(CanonicalInput input) {
-        integrityEngine.validate(input);
-        integrationLedgerService.inputReceived(input);
-        var existing = caseRepository.findById(input.caseId());
+        var masked = maskingService.mask(input.rawText());
+        var safeInput = new CanonicalInput(input.caseId(), input.eventId(), input.traceId(), input.channel(),
+            input.source(), masked.sanitizedText(), input.receivedAt());
+        integrityEngine.validate(safeInput);
+        integrationLedgerService.inputReceived(safeInput);
+        var existing = caseRepository.findById(safeInput.caseId());
         if (existing.isPresent()) {
-            integrationLedgerService.analysisReused(input);
+            integrationLedgerService.analysisReused(safeInput);
             return existing.get();
         }
 
-        var result = judgmentPipeline.analyze(input, List.of());
-        integrityEngine.validate(result, input);
-        integrationLedgerService.analysisCreated(input, result);
-        var saved = caseRepository.save(Objects.requireNonNull(input.caseId()), result);
-        auditRepository.record(input.caseId(), "ANALYSIS_CREATED", saved);
+        var result = judgmentPipeline.analyze(safeInput, List.of());
+        integrityEngine.validate(result, safeInput);
+        integrationLedgerService.analysisCreated(safeInput, result);
+        var saved = caseRepository.save(Objects.requireNonNull(safeInput.caseId()), result);
+        auditRepository.record(safeInput.caseId(), "ANALYSIS_CREATED", saved);
         return saved;
     }
 }
