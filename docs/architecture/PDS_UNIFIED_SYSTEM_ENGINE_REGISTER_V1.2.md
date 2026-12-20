@@ -683,3 +683,16 @@ The following names are now registered as **architecture-level engine requiremen
 6. ESIVS must register and test every engine by exact ID and behavior mapping. A missing source implementation remains REGISTERED_NOT_IMPLEMENTED / NOT_TESTED, never silently omitted or marked passed.
 7. SRTD exercises must run only in authorized isolated environments. ADR must preserve dissent and correction history. AIMG and LearningGovernanceEngine cannot self-approve model/rule publication. SRA cannot waive failed or blocked test gates.
 
+
+
+## 13. 全域引擎缺口與新增引擎登錄（V1.0 addendum）
+
+本清冊的新增引擎判定與責任邊界，依 [PDS 全域引擎缺口與新增引擎登錄 V1.0](PDS_ENGINE_GAP_AND_NEW_ENGINE_REGISTER_V1.0.md) 執行，並由 [PDS 全系統引擎分布圖 V1.0](PDS_ENGINE_DISTRIBUTION_MAP_V1.0.md) 展示。
+
+本次新增登錄：
+- **TACE — Tenant Access Control Engine**（I&A-TACE-001）：租戶、成員、案件所有權與 tenant-scoped authorization；Implementation NOT_FOUND。
+- **DPEE — Data Protection & Egress Enforcement Engine**（SEC-DPEE-001）：資料分類、最小化、遮罩及外送政策執行；現有部分元件，完整引擎 NOT_FOUND。
+- **TGAE — Transaction Graph & Anomaly Engine**（VVN01-TGAE-001）：正規化交易圖、異常候選與對話交叉比對；Implementation NOT_FOUND。
+- **SDLU — Semantic Discovery & Lexicon Update Engine**（LCExt-SDLU-001）：LCExt 子引擎，負責核准來源搜尋、新詞候選、語義漂移與人工審查；Implementation NOT_FOUND。
+
+這四項是新增責任登錄，不代表程式碼已實作、測試、部署或運行，也不改變 VVN01 歷史 18 引擎數。Case Context Graph 與統一詞庫仍歸 LCExt；ESIVS 已是獨立驗證系統；Data Lifecycle、Identity、Key Management、Audit 等既有責任不重複建置。原始 Master Registry 中 AIMG、SRTD、BCDR、DLG、ZTIA、IAG、ADR、SRA、EAE 等名稱保留，須依來源追溯映射到系統／責任域／子引擎，不得因合併清冊而遺失。
