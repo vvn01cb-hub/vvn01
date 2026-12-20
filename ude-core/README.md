@@ -17,6 +17,7 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance and authorization.
 - Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
 - `AuditChainIntegrityService` calculates and verifies deterministic SHA-256 audit-chain entries using versioned, length-prefixed UTF-8 encoding.
+- `AuditChainCheckpointVerifier` checks a complete chain against an independently stored latest signed checkpoint through explicit storage and signature-verification ports.
 - Idempotency claim models and `HandoffIdempotencyStore` port define atomic first-acceptance, duplicate reuse and changed-fingerprint conflict outcomes.
 - `HandoffIdempotencyService` delegates claim decisions to the durable store port and fails closed when no decision is returned.
 - `ExchangePreflightResult` reports blockers and is ready only when every required check passes.
@@ -25,7 +26,7 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 
 The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance, missing approvals, approval-reference mismatches and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
 
-The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. It does not prevent suffix truncation or whole-chain rollback without independently protected checkpoints or signed chain heads. It does not implement append-only storage, key management, digital signatures or distributed sequence allocation.
+The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. The checkpoint verifier can compare its head with a latest signed checkpoint obtained through ports, but no concrete protected checkpoint store, signer, key management or signature algorithm is implemented. Anti-rollback depends on those independent production controls. No append-only storage or distributed sequence allocation is implemented.
 
 ## Port boundary
 
@@ -53,4 +54,4 @@ Historical GitHub Actions Java 17 Maven test runs #22, #26, #29, #30, #32 and #3
 
 Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI and deterministic audit-chain calculation/verification. Each change still requires its corresponding current CI run to pass.
 
-Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, independently protected audit checkpoints/signatures, dependency/static analysis, security review and integration design approval.
+Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, concrete independently protected checkpoint storage/signing/key management, append-only audit storage, dependency/static analysis, security review and integration design approval.
