@@ -25,13 +25,16 @@ class IntegrationIntegrityEngineTests {
     }
 
     @Test
-    void rejectsMissingCaseEventTraceAndRawText() {
-        var missingIds = new CanonicalInput("", "event-1", "trace-1",
-            TerminalChannel.API, "API", "測試內容", Instant.parse("2026-12-20T00:00:00Z"));
-        var missingText = new CanonicalInput("case-1", "event-1", "trace-1",
-            TerminalChannel.API, "API", " ", Instant.parse("2026-12-20T00:00:00Z"));
+    void rejectsMissingRequiredEnvelopeFieldsAtConstruction() {
+        var receivedAt = Instant.parse("2026-12-20T00:00:00Z");
 
-        assertThrows(IllegalArgumentException.class, () -> engine.validate(missingIds));
-        assertThrows(IllegalArgumentException.class, () -> engine.validate(missingText));
+        assertThrows(IllegalArgumentException.class, () -> new CanonicalInput(
+            "", "event-1", "trace-1", TerminalChannel.API, "API", "測試內容", receivedAt));
+        assertThrows(IllegalArgumentException.class, () -> new CanonicalInput(
+            "case-1", "", "trace-1", TerminalChannel.API, "API", "測試內容", receivedAt));
+        assertThrows(IllegalArgumentException.class, () -> new CanonicalInput(
+            "case-1", "event-1", "", TerminalChannel.API, "API", "測試內容", receivedAt));
+        assertThrows(IllegalArgumentException.class, () -> new CanonicalInput(
+            "case-1", "event-1", "trace-1", TerminalChannel.API, "API", " ", receivedAt));
     }
 }
