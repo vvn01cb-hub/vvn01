@@ -252,3 +252,64 @@ Phase 1 is complete only when all are true:
 - Integration/merge/deployment: NOT STARTED.
 
 **Next required input:** provide the VVN01 V4.5.3 ZIP (or its canonical GitHub repository URL) and the UDE source package/repository URL. Also identify the PDS implementation source if it is stored outside the currently accessible repository. Once source is available, perform read-only inventory and checksums before any code change.
+
+
+## 13. Follow-up Repository and Library Search — 2026-12-20
+
+This addendum supersedes the earlier statement that VVN01 source was not present in the accessible GitHub repository. The earlier inspection looked only at `main`; a subsequent branch-wide inspection found a recovery branch.
+
+### 13.1 GitHub repository and branch discovery
+
+The connected GitHub account's repository listing and repository search for `user:vvn01cb-hub` returned one repository:
+- `vvn01cb-hub/vvn01`
+- https://github.com/vvn01cb-hub/vvn01
+
+Branches returned by the GitHub API:
+- `main` — `11d115f10a96a61e2f3d211dae8429bfcccafbf6`
+- `governance/pds-universal-governance-baseline-v1.0` — `abadb313546a7dd6e70e3e1b260ca13f6f26806e`
+- `recovery/v4.5-evidence-first` — `2ba9f4b29038d030901d3b821caa9a568f501033`
+
+The governance branch contains governance documentation only. The recovery branch contains the VVN01 Java project source tree.
+
+Recovery branch recursive tree inspection:
+- 160 total tree entries; 102 file blobs; 68 Java source files; 10 Java test files.
+- Build/configuration files include `pom.xml`, `build.gradle`, `settings.gradle`, lightweight Gradle launchers, Dockerfile, Docker Compose, and GitHub Actions CI.
+- Database migrations: three SQL migration files.
+- Main code includes ScamInputController, InputCenter, JudgmentPipeline, FiveEvidenceEngine, ThreeLensEngine, ScamDnaEngine, RiskEngine, RoutingEngine, JudgeEngine, ResultGenerator, CaseRepository, security, audit, integration ledger, and supporting engines.
+- Branch URL: https://github.com/vvn01cb-hub/vvn01/tree/recovery/v4.5-evidence-first
+
+**Critical provenance qualification:** the branch README and `RECOVERY_STATUS.md` explicitly state that this branch was reconstructed from the Library text export `TEXT_SOURCE_EXPORT.md`, not restored byte-for-byte from the original binary ZIP. The original ZIP was unavailable to that recovery process. It is therefore a recovered VVN01 source candidate, not proof of V4.5.3 equivalence.
+
+The recovery status file records an earlier successful CI run #18 at commit `a9859643f9e3b53148ffdf2c8744e2c453cb811a`, with Maven tests (20 tests, 0 failures, 0 errors), Gradle tests, Gradle BootJar, and Docker build reported successful. The same file says a fresh CI run was triggered by a follow-up and must be checked before claiming the updated branch is revalidated. This report has not independently rerun those builds.
+
+### 13.2 VVN01 archive evidence in the Library
+
+A Library archive named `scam-truth-java-v4.5-evidence-first-benchmark.zip` was materialized and inspected:
+- Size: 633,736 bytes.
+- SHA-256: `4541d95411fef5e327604336cd11fc6cecf99ce44db5d145e4584a9ad190c756`.
+- Archive inventory: 106 files; 65 Java files; 8 Java test source files.
+- This is a V4.5 evidence-first benchmark archive, not the V4.5.3 archive.
+
+The Library listing also contains `alpine-sapher-v4.5.3-dependency-neutral-2026-12-20.zip` and two `alpine-sapher-project-complete-snapshot` archives. Their filenames and sizes are visible, but the Files materialization service rejected raw-byte access for those Project files. Their internal contents, project ownership, hashes, and relationship to PDS therefore remain UNVERIFIED. Do not assume they are PDS source solely from their names.
+
+### 13.3 PDS repository/source search
+
+No separate PDS GitHub repository was found in the connected account's accessible repository list or the scoped repository searches. The `vvn01` repository contains PDS architecture and governance documents, but its inspected branches do not contain an identifiable PDS Java implementation. The `alpine-sapher` archives are candidate Library artifacts only; contents could not be inspected, so PDS source remains UNVERIFIED / SOURCE LOCATION REQUIRED.
+
+### 13.4 UDE repository/source search
+
+No separate UDE repository or UDE source archive was identified in the connected GitHub repository listing, repository searches, or Library search results. The `vvn01` architecture registry describes UDE modules, but the search results did not locate a UDE implementation tree. UDE therefore remains DESIGN KNOWN / SOURCE LOCATION REQUIRED.
+
+### 13.5 Corrected source readiness status
+
+| Project | Source location found | Source contents inspected | Current confidence |
+|---|---|---|---|
+| PDS | No confirmed repository. Candidate `alpine-sapher` Library ZIPs are listed but inaccessible for raw-byte inspection. | No PDS implementation inspected | BLOCKED |
+| VVN01 | `vvn01cb-hub/vvn01`, branch `recovery/v4.5-evidence-first`; plus a materialized V4.5 archive | Yes, branch tree and V4.5 archive inventory | PARTIAL — recovered V4.5, not V4.5.3 |
+| UDE | No confirmed repository or archive located | No UDE implementation inspected | BLOCKED |
+
+Next actions:
+1. Treat the VVN01 recovery branch as a review candidate only; compare it against the user's named V4.5.3 archive before selecting a baseline.
+2. Obtain raw-byte access to the listed `alpine-sapher-v4.5.3-dependency-neutral-2026-12-20.zip` or its canonical GitHub repository so its actual project identity and contents can be established.
+3. Locate the UDE source repository/archive or explicitly classify UDE as specification-only until implementation source is supplied.
+4. Continue to make no source modifications, merges, or releases during Phase 1.
