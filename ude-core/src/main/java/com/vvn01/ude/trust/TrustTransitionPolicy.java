@@ -24,8 +24,11 @@ public final class TrustTransitionPolicy {
         if (from == null || to == null || !ALLOWED.get(from).contains(to)) {
             throw new DomainException("UDE-DOM-006", "Illegal trust-state transition");
         }
-        if (reasonCode == null || reasonCode.isBlank()) {
-            throw new DomainException("UDE-DOM-006", "Transition reason is required");
+        if (occurredAt == null || actorId == null || actorId.isBlank()
+                || reasonCode == null || reasonCode.isBlank()
+                || evidenceReference == null || evidenceReference.isBlank()) {
+            throw new DomainException("UDE-DOM-006",
+                    "Trust transition requires actor, time, reason and evidence");
         }
         if (to == TrustState.SOURCE_VERIFIED && !reasonCode.startsWith("SOURCE_")) {
             throw new DomainException("UDE-DOM-006", "Source verification evidence is required");
