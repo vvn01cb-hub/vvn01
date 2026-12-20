@@ -79,4 +79,11 @@ class AuditChainIntegrityServiceTest {
         assertThrows(IllegalArgumentException.class,
                 () -> service.createLink(1, event("event-1", "actor-a"), "not-a-hash"));
     }
+    @Test
+    void normalizesUppercasePreviousDigestBeforeHashing() {
+        String uppercase = "A".repeat(64);
+        AuditChainLink link = service.createLink(1, event("event-uppercase", "actor-a"), uppercase);
+        assertEquals(uppercase.toLowerCase(java.util.Locale.ROOT), link.previousEntryHash());
+    }
+
 }
