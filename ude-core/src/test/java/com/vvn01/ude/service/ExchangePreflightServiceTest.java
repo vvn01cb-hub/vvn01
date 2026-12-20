@@ -180,5 +180,38 @@ class ExchangePreflightServiceTest {
         assertFalse(result.readyForHandoff());
         assertTrue(result.blockers().contains("PROVENANCE_ASSESSMENT_FAILED"));
     }
+    @Test
+    void mismatchedApprovalReferenceBlocksBeforePolicyEvaluation() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> fail("Policy must not evaluate a mismatched approval reference"));
+
+        ScopedApproval mismatched = new ScopedApproval("different-approval", "human-1",
+                "PURPOSE_TEST", "digest-1", "consumer", "DATA_HANDOFF",
+                Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "policy-1", "approval-evidence-1", false);
+        ExchangePreflightResult result = service.assess(envelope(), mismatched, Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.authorizationAccepted());
+        assertTrue(result.blockers().contains("AUTHORIZATION_REFERENCE_MISMATCH"));
+    }
+
+    @Test
+    void missingApprovalBlocksBeforePolicyEvaluation() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> fail("Policy must not evaluate a missing approval"));
+
+        ExchangePreflightResult result = service.assess(envelope(), null, Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("AUTHORIZATION_REFERENCE_MISMATCH"));
+    }
+
 
 }
