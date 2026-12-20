@@ -313,3 +313,15 @@ Next actions:
 2. Obtain raw-byte access to the listed `alpine-sapher-v4.5.3-dependency-neutral-2026-12-20.zip` or its canonical GitHub repository so its actual project identity and contents can be established.
 3. Locate the UDE source repository/archive or explicitly classify UDE as specification-only until implementation source is supplied.
 4. Continue to make no source modifications, merges, or releases during Phase 1.
+
+
+### 13.6 Fresh CI status check
+
+After the preceding recovery-branch inspection, the GitHub Actions runs endpoint was checked for `recovery/v4.5-evidence-first`. The latest run returned:
+- Run #53, ID `50572813340`
+- Head commit: `2ba9f4b29038d030901d3b821caa9a568f501033`
+- Status: completed
+- Conclusion: success
+- URL: https://github.com/vvn01cb-hub/vvn01/actions/runs/50572813340
+
+This confirms that GitHub Actions reported the recovery branch commit's workflow as successful. It does not establish byte-for-byte restoration of the original ZIP, V4.5.3 equivalence, or production deployment.
