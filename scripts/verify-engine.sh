@@ -34,7 +34,7 @@ case "$mode" in
   counter-evidence) exec mvn -B '-Dtest=EngineContractSmokeTests#counterEvidenceDoesNotTreatOfficialSelfClaimAsIndependentVerification' test --no-transfer-progress ;;
   unknown) exec mvn -B '-Dtest=EngineContractSmokeTests#unknownEngineKeepsSourceAndNoticeUnknownsVisible' test --no-transfer-progress ;;
   confidence) exec mvn -B -Dtest=ConfidenceEngineTests test --no-transfer-progress ;;
-  judge) exec mvn -B -Dtest=JudgmentPipelineTests test --no-transfer-progress ;;
+  judge) exec mvn -B '-Dtest=EngineContractSmokeTests#judgeEngineProducesDecisionFromAnExplicitEvidenceMatrix' test --no-transfer-progress ;;
   attack-chain) exec mvn -B '-Dtest=EngineContractSmokeTests#attackChainEngineBuildsOrderedStagesFromDnaSignals' test --no-transfer-progress ;;
   money-flow) exec mvn -B '-Dtest=EngineContractSmokeTests#moneyFlowEngineSeparatesPaymentFeeAndWithdrawalStages' test --no-transfer-progress ;;
   scam-type) exec mvn -B '-Dtest=EngineContractSmokeTests#scamTypeEngineCanReturnMultipleTypes' test --no-transfer-progress ;;
