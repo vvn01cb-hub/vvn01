@@ -1,12 +1,12 @@
-# Terminal Core Governance Charter (TCGC)
-# 終端核心治理憲章 V1.0
+# Historical TCGC Governance Charter Draft — Superseded by TECGC V1.0.1
+# 歷史 TCGC 憲章草案（保留版本，不作現行權威文件）
 
 - Document ID: TCGC-CHARTER-001
 - Version: 1.0.0
 - Effective record date: 2026-12-20
 - Applies to: Project Data Scanner (PDS), VVN01, UDE and every registered independent system, engine, agent, API, data store, connector, automation, deployment and operational process in the ecosystem.
-- Status: FORMAL GOVERNANCE BASELINE — implementation and enforcement remain subject to independent verification.
-- Supersedes: No prior charter text is superseded by this document. This is the first located full-text charter baseline; preserve all prior source records.
+- Status: HISTORICAL / NON-AUTHORITATIVE — preserved for provenance; current authority is TECGC V1.0.1.
+- Superseded by: [TECGC full governance charter V1.0.1](TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md). Do not use this historical TCGC draft as the current governing text.
 
 ## Preamble
 
