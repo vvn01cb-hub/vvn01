@@ -45,3 +45,18 @@ Each dimension must be independently reported. Missing, unavailable or disputed 
 ## Current implementation boundary
 
 The structural validator is implemented in the framework-neutral core. No concrete source registry, evidence retrieval adapter, signature verifier, trusted timestamp service, transformation attestation service or external provenance provider is implemented. The preflight service requires all three provenance report dimensions to be VERIFIED before it can report readiness, but only a trusted production adapter can responsibly issue those assessments.
+
+
+## Exchange binding boundary
+
+The exchange envelope currently carries a payload reference and integrity metadata, but does not embed `ProvenanceMetadata`. A provenance assessor therefore must not infer provenance from envelope fields. The framework-neutral core now defines `ProvenanceMetadataResolverPort` to retrieve metadata by the exact `ExchangeId`.
+
+Resolver requirements:
+
+- Return metadata only for the exact requested exchange identifier.
+- Return an empty result when no matching metadata exists; absence is incomplete, never verified.
+- Treat returned metadata as untrusted input and pass it through structural assessment.
+- Do not treat successful lookup as source authentication or proof of custody.
+- A resolver implementation must define its persistence consistency and access-control guarantees before production use.
+
+This port defines the missing binding boundary only. It is not a persistence adapter and does not implement the provenance assessment itself.
