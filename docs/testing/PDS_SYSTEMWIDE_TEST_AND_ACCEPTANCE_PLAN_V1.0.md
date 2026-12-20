@@ -169,4 +169,5 @@
 
 | 版本 | 日期 | 修訂內容 | 狀態 |
 |---|---|---|---|
-| 1.0.0 | 2026-12-20 | 建立 VVN01、UDE、PDS、UKRD、NIRA、外部系統、跨系統與跨平台測試補正及驗收順序 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |\n| 1.0.1 | 2026-12-20 | 加入 PDS Universal-Plus connector／parser／fingerprint／provenance 測試工作包及來源回收差異 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
+| 1.0.0 | 2026-12-20 | 建立 VVN01、UDE、PDS、UKRD、NIRA、外部系統、跨系統與跨平台測試補正及驗收順序 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
+| 1.0.1 | 2026-12-20 | 加入 PDS Universal-Plus connector／parser／fingerprint／provenance 測試工作包及來源回收差異 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
