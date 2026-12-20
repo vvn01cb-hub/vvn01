@@ -598,3 +598,14 @@ Language & Context Engine（LCExt）列為 PDS 治理下的獨立語言語境系
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.2.3 | 2026-12-20 | 登錄獨立 Language & Context 系統、案件語料治理與詞彙／句型治理架構 |
+## 24. 統一語言語境、關鍵詞語錄及案件上下文分析（V1.2.4）
+
+Language & Context Engine（LCExt）是所有關鍵詞、關鍵詞語錄、詞組、變體、諧音、縮寫、暗語候選、慣用句及詐騙話術片段的唯一正式詞庫責任系統。Keyword／ScamDna／MoneyFlow／NIRA／UAP 等其他系統只能查詢或提交候選，不得各自發布互不相容的正式詞庫。
+
+LCExt 另須建立 Context Graph／Case Narrative Model，整合說話者、對象、訊息話輪、案件事件、承諾、付款、金流、條件變更、矛盾、反證及未知缺口。分析輸出須回指原始語料或交易紀錄，並附版本、不確定性及替代解釋。
+
+新增 Language Discovery & Update Pipeline：定期搜尋核准來源、比對新舊內容、抽取新詞／變體／語錄、聚類語境、交叉查核來源、建立候選及執行反例回歸。自動化可產生候選與待審清單；正式詞庫發布、高影響語義及風險提示句型變更必須人工審查與版本核准。
+
+完整規格：[PDS Language & Context Database Architecture V1.1](PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.1.md)。
+
+狀態：Requirement APPROVED；Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
