@@ -6,18 +6,35 @@
 
 `AuditChainLink` carries a positive sequence number, event identifier, previous-entry SHA-256 digest, current-entry SHA-256 digest and canonicalization version.
 
-## Verification requirements for adapters
+## Implemented deterministic chain calculation
+
+`AuditChainIntegrityService` implements the in-process hash calculation and verification for one complete chain segment:
+
+- Canonicalization identifier: `SHA-256/UDE_AUDIT_EVENT_V1`.
+- First entry sequence: `1`.
+- Genesis previous hash: 64 lowercase zero characters.
+- Canonical bytes use a fixed field order and UTF-8 length-prefixed strings, with the sequence encoded as a 64-bit integer.
+- The hashed fields are sequence, canonicalization identifier, previous hash, event ID, exchange ID, event code, actor ID, event timestamp and evidence reference.
+- SHA-256 output is lowercase hexadecimal.
+- Verification checks event/link count, event identity, unique event IDs, exact sequence, previous-hash continuity, canonicalization version and recomputed entry hash.
+- Digest comparison uses `MessageDigest.isEqual`.
+
+This deterministic format is versioned. Any change to field order, encoding, timestamp representation or included fields requires a new canonicalization version and compatibility tests.
+
+## Required production adapter protections
 
 A production audit adapter MUST:
 
-1. Canonicalize the complete event using a versioned, deterministic encoding.
-2. Recompute each entry digest and verify it against the stored digest.
-3. Verify that each entry references the immediately preceding entry digest and that sequence numbers are strictly increasing within the defined stream.
-4. Protect the chain head against unauthorized replacement, truncation or rollback. Hash chaining alone does not prevent an attacker with write access from rewriting the entire chain.
-5. Use access-controlled append-only storage and independently protected checkpoints or signed chain heads.
-6. Record verification failures as security/audit incidents; never silently repair or discard conflicting history.
-7. Keep audit retention, privacy minimization and legal holds explicit.
+1. Persist events and links in access-controlled append-only storage.
+2. Verify each stored entry and the chain continuity before relying on it.
+3. Protect the chain head against unauthorized replacement, truncation or rollback. Hash chaining alone does not prevent an attacker with write access from rewriting the entire chain.
+4. Store independently protected checkpoints or signed chain heads, with key management and rotation policy.
+5. Record verification failures as security/audit incidents; never silently repair or discard conflicting history.
+6. Keep audit retention, privacy minimization and legal holds explicit.
+7. Define concurrency and atomic sequence allocation for multiple writers.
 
-## Important limitation
+## Important limitations
 
-The current domain objects validate field shape only. They do NOT calculate digests, verify chain continuity, sign checkpoints, enforce append-only storage, or prove tamper resistance. Those capabilities require a separately tested adapter and key-management design.
+The current service verifies only the chain segment supplied to it, and expects that segment to begin at sequence 1 with the genesis hash. It cannot detect deletion of a valid suffix or whole-chain rollback without an independently protected checkpoint or signed chain head.
+
+The service does NOT provide persistent append-only storage, access control, digital signatures, trusted timestamps, key management, anti-rollback checkpoints or distributed concurrent-writer coordination. It is a hash-chain calculation/verification primitive, not proof of tamper resistance by itself.
