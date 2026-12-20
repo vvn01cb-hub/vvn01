@@ -19,6 +19,8 @@ A failure blocks preflight and the policy port is not called.
 
 ## Authorization adapter responsibilities
 
+The core invokes the authorization-policy adapter only after contract, time-window, schema, provenance and payload-digest prerequisites have all passed. If any technical prerequisite fails, the policy adapter is not called and preflight records `AUTHORIZATION_NOT_EVALUATED_PREREQUISITE_FAILED`.
+
 The adapter must independently verify:
 
 - Authenticity and issuer authority of the approval evidence.
