@@ -47,7 +47,10 @@ public final class AuditChainCheckpointVerifier {
             return false;
         }
         AuditChainLink head = links.get(links.size() - 1);
-        Instant latestEventTime = events.get(events.size() - 1).occurredAt();
+        Instant latestEventTime = events.stream()
+                .map(ExchangeAuditEvent::occurredAt)
+                .max(Instant::compareTo)
+                .orElseThrow();
         return !checkpoint.signedAt().isBefore(latestEventTime)
                 && checkpoint.sequence() == head.sequence()
                 && MessageDigest.isEqual(
