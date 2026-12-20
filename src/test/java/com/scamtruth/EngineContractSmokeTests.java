@@ -1,20 +1,33 @@
 package com.scamtruth;
 
 import com.scamtruth.attackchain.AttackChainEngine;
+import com.scamtruth.cargo.NoopCargoAiGateway;
 import com.scamtruth.collector.EvidenceCollector;
 import com.scamtruth.core.CoreOptimizationEngine;
 import com.scamtruth.dna.ScamDnaEngine;
 import com.scamtruth.evidence.CounterEvidenceEngine;
+import com.scamtruth.evidence.EvidenceMatrix;
+import com.scamtruth.evidence.FiveEvidence;
 import com.scamtruth.evidence.FiveEvidenceEngine;
+import com.scamtruth.integration.CanonicalInput;
+import com.scamtruth.integration.IntegrationIntegrityEngine;
+import com.scamtruth.judge.JudgeEngine;
+import com.scamtruth.confidence.ConfidenceEngine;
 import com.scamtruth.lens.ThreeLensEngine;
 import com.scamtruth.moneyflow.MoneyFlowEngine;
 import com.scamtruth.reference.ReferenceCheckEngine;
+import com.scamtruth.risk.RiskEngine;
+import com.scamtruth.routing.RoutingEngine;
 import com.scamtruth.scamtype.ScamTypeEngine;
+import com.scamtruth.terminal.TerminalChannel;
 import com.scamtruth.unknown.UnknownEngine;
 import com.scamtruth.verification.VerificationActionEngine;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class EngineContractSmokeTests {
 
@@ -86,13 +99,22 @@ class EngineContractSmokeTests {
     }
 
     @Test
+    void evidenceCollectorExtractsIdentifiersAndRequestFlags() {
+        var result = new EvidenceCollector().collect(
+            "網址 https://example.invalid 客服電話 0912345678 LINE ID: helper_123 要求轉帳並提供驗證碼"
+        );
+        assertThat(result.urls()).hasSize(1);
+        assertThat(result.phoneNumbers()).contains("0912345678");
+        assertThat(result.accounts()).contains("helper_123");
+        assertThat(result.moneyRequest()).isTrue();
+        assertThat(result.sensitiveDataRequest()).isTrue();
+    }
+
+    @Test
     void referenceCheckEngineReturnsIdentifiersWithoutClaimingTheyAreVerified() {
         var signals = new EvidenceCollector.CollectedSignals(
-            java.util.List.of("https://example.invalid"),
-            java.util.List.of("0912345678"),
-            java.util.List.of("support_123"),
-            false,
-            false
+            List.of("https://example.invalid"), List.of("0912345678"),
+            List.of("support_123"), false, false
         );
         var result = new ReferenceCheckEngine().check(signals);
         assertThat(result.identifierCount()).isEqualTo(3);
@@ -111,13 +133,62 @@ class EngineContractSmokeTests {
 
     @Test
     void coreOptimizationEngineDetectsUnexpectedPackageOtpScenario() {
-        var engine = new CoreOptimizationEngine();
-        var result = engine.optimize("case-smoke-001", "物流通知包裹異常，請輸入OTP驗證碼");
+        var result = new CoreOptimizationEngine().optimize(
+            "case-smoke-001", "物流通知包裹異常，請輸入OTP驗證碼"
+        );
         assertThat(result.ready()).isTrue();
         assertThat(result.otpDetected()).isTrue();
         assertThat(result.packageDetected()).isTrue();
         assertThat(result.unexpectedOtpPackage()).isTrue();
         assertThat(result.riskBoost()).isPositive();
         assertThat(result.immediateSafetyActions()).isNotEmpty();
+    }
+
+    @Test
+    void judgeEngineProducesDecisionFromAnExplicitEvidenceMatrix() {
+        var five = new FiveEvidence(List.of(), List.of(), List.of(), List.of(), List.of());
+        var matrix = new EvidenceMatrix(
+            five,
+            new ThreeLensEngine.ThreeLensResult(false, false, false),
+            new ScamDnaEngine.ScamDnaResult(false, false, false, false, false, false),
+            new RiskEngine.RiskResult(0, "LOW"),
+            new CounterEvidenceEngine.CounterEvidenceResult(List.of("尚無獨立反證"), true),
+            new EvidenceCollector.CollectedSignals(List.of(), List.of(), List.of(), false, false),
+            new ReferenceCheckEngine.ReferenceResult(List.of("無可查識別資訊"), 0),
+            new ScamTypeEngine.ScamTypeResult(List.of(), false),
+            new AttackChainEngine.AttackChainResult(List.of(), false, false),
+            new MoneyFlowEngine.MoneyFlowResult(List.of(), false, false)
+        );
+
+        var decision = new JudgeEngine(new RoutingEngine(), new ConfidenceEngine()).judge(matrix);
+
+        assertThat(decision.routing()).isEqualTo("AUTO");
+        assertThat(decision.decision()).isEqualTo("AUTO_REVIEW");
+        assertThat(decision.riskScore()).isZero();
+        assertThat(decision.confidenceScore()).isEqualTo(47);
+    }
+
+    @Test
+    void integrationIntegrityEngineAcceptsCanonicalInputAndRejectsNull() {
+        var engine = new IntegrationIntegrityEngine();
+        var input = CanonicalInput.terminal(TerminalChannel.WEB, "ESIVS-INTEGRITY-001", "合成測試文字");
+
+        engine.validate(input);
+
+        assertThatThrownBy(() -> engine.validate((CanonicalInput) null))
+            .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void cargoNoopGatewayIsExplicitlyDisconnectedAndAdvisoryOnly() {
+        var result = new NoopCargoAiGateway().assess(
+            new com.scamtruth.cargo.CargoAiGateway.CargoAiRequest(
+                "ESIVS-CARGO-001", "synthetic", List.of(), List.of(), "LOW"
+            )
+        );
+
+        assertThat(result.status()).isEqualTo("NOT_CONNECTED");
+        assertThat(result.assistiveOnly()).isTrue();
+        assertThat(result.independentlyVerified()).isFalse();
     }
 }
