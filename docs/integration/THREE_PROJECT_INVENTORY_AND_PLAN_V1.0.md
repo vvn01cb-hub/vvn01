@@ -325,3 +325,28 @@ After the preceding recovery-branch inspection, the GitHub Actions runs endpoint
 - URL: https://github.com/vvn01cb-hub/vvn01/actions/runs/50572813340
 
 This confirms that GitHub Actions reported the recovery branch commit's workflow as successful. It does not establish byte-for-byte restoration of the original ZIP, V4.5.3 equivalence, or production deployment.
+
+
+## 11. Owner Confirmation and UDE Architecture-First Baseline (2026-12-20)
+
+The project owner has confirmed that UDE has no independent ZIP archive. Therefore:
+- UDE must not be reported as a missing ZIP that is expected to arrive.
+- UDE remains source-code-unverified; no executable implementation, build, tests, database or deployment are claimed.
+- UDE will proceed from its existing architecture definitions into an explicit, independently versioned contract blueprint before implementation.
+- A new design document has been committed: `docs/architecture/UDE_INDEPENDENT_EXCHANGE_CONTRACT_BLUEPRINT_V1.0.md`.
+- The blueprint defines module boundaries, canonical exchange envelope, trust-state semantics, validation/handoff pipeline, failure/quarantine behavior, security/privacy requirements and minimum acceptance tests.
+- This document is a design artifact only. It is not evidence of Java implementation or runtime behavior.
+
+### Updated source-readiness matrix
+
+| Project | Source/package position | Current workstream | Gate before integration |
+|---|---|---|---|
+| PDS | V4.5.3 archive is expected from owner; not yet inspected in this session | Preserve baseline; inspect archive read-only when supplied | Archive hash, source tree, build and tests |
+| VVN01 | Recovery candidate branch exists; not established as exact V4.5.3 | Keep recovery branch separate from release baseline | Compare exact owner-supplied source/version and rerun tests |
+| UDE | No independent ZIP exists, confirmed by owner; executable source not verified | Architecture-first: finalize contracts and acceptance criteria | Implement in isolated module/repository, then contract/security tests |
+
+### UDE design gate
+
+Before any production handoff is enabled, UDE must pass the acceptance tests in its blueprint, including schema/version rejection, digest/provenance validation, trust-state separation, scoped human approval, replay/idempotency protection, recipient authorization, audit correlation, privacy retention and cross-project contract tests.
+
+No production source code was changed by this inventory update. The UDE blueprint is documentation only; no integration dispatch is active.
