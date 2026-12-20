@@ -479,3 +479,10 @@ Preserve originals. Remediation is additive and traceable. Never delete or overw
 ### 情報藝術學院
 - Requirement: REQUESTED. Implementation: NOT_FOUND. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
 - Exact responsibilities and identity relationship to 腳本藝術學院 have not been recovered. Do not merge, rename or alias the two without original Project Data evidence.
+
+
+## V-24 source audit evidence — confirmed, remediation blocked
+
+Current source trace confirms that text containing “官方網站/官方App” can suppress the UnknownEngine source-unknown item without independent verification. CounterEvidenceEngine's finding text says self-claimed official status is not independent verification, but its boolean marks that non-empty finding as sufficient; RiskEngine then applies the -8 counter-evidence adjustment. This violates the established “text claim != verified source” invariant.
+
+Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy approval required before changing core judgment/risk behavior. Acceptance cases are recorded in Ecosystem Integration Blueprint V1.3 Section 18. Do not claim remediation until exact tests pass on the target commit.
