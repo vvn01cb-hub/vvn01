@@ -1,0 +1,21 @@
+{
+  "contractId": "example.exchange",
+  "schemaVersion": "1.0.0",
+  "exchangeId": "EXAMPLE-1",
+  "correlationId": "corr-1",
+  "idempotencyKey": "idem-1",
+  "createdAt": "2026-12-20T00:00:00Z",
+  "expiresAt": "2026-12-20T01:00:00Z",
+  "producerSystemId": "system-a",
+  "consumerSystemId": "system-b",
+  "purposeCode": "EXAMPLE_PURPOSE",
+  "classificationCode": "INTERNAL",
+  "authorizationRef": "approval-ref",
+  "payloadReference": "opaque:payload",
+  "payloadIntegrity": {
+    "algorithm": "SHA-256",
+    "digestHex": "000000000000000000000000000000000000000000000000000000000000000",
+    "canonicalizationProfile": "CANONICAL_JSON_V1",
+    "createdAt": "2026-12-20T00:00:00Z"
+  }
+}
