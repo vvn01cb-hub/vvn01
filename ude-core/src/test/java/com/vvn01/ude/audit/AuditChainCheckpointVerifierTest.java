@@ -144,4 +144,25 @@ class AuditChainCheckpointVerifierTest {
     }
 
 
+    @Test
+    void rejectsDeletedTailWhenTrustedCheckpointStillCommitsToFullChainHead() {
+        ExchangeAuditEvent first = event();
+        ExchangeAuditEvent second = new ExchangeAuditEvent("event-2",
+                new ExchangeId("exchange-1"), "REVIEWED", "system-1",
+                Instant.parse("2026-12-20T00:02:00Z"), "evidence-2");
+        AuditChainLink firstLink = integrity.createLink(1, first, integrity.genesisHash());
+        AuditChainLink secondLink = integrity.createLink(2, second, firstLink.entryHash());
+        AuditChainCheckpoint trustedFullHead = new AuditChainCheckpoint(
+                secondLink.sequence(), secondLink.entryHash(), "audit-key-1",
+                Instant.parse("2026-12-20T00:03:00Z"), new byte[]{1, 2, 3});
+        AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
+                integrity, () -> trustedFullHead, ignored -> true);
+
+        // Simulate deletion/truncation of the final persisted event and link.
+        assertFalse(verifier.verifyLatest(List.of(first), List.of(firstLink)));
+        assertTrue(verifier.verifyLatest(
+                List.of(first, second), List.of(firstLink, secondLink)));
+    }
+
+
 }

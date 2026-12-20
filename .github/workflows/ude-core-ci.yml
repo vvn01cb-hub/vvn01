@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "ude/**"
+      - "work/pds-ude-parallel-remediation-2026-12-20"
     paths:
       - "ude-core/**"
       - "ude-core/docs/**"
