@@ -582,3 +582,19 @@ UAP 不得自動付款、轉帳、退款、凍結帳戶、報警、向 165 提�
 | Version | Date | Change |
 |---|---|---|
 | 1.2.2 | 2026-12-20 | Register UAP user assistance layer, one-click money-flow anomaly scan and usability/accessibility functions |
+
+## 23. Language & Context 語言語境資料庫
+
+Language & Context Engine（LCExt）列為 PDS 治理下的獨立語言語境系統，擁有獨立資料責任、語料權利治理、詞彙／句型版本及標註審查流程。它不是 UAP 的內部詞典，也不是 VVN01 裁決引擎。
+
+- 架構規格：[PDS Language & Context Database Architecture V1.0](PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.0.md)。
+- 核心資料域：Language、Semantic、Context、Negation & Modality、Quotation & Attribution、Speaker & Role、Intent & Speech Act、Tone & Discourse、Cultural & Regional、Temporal、Domain、Provenance & Rights、Annotation & Review、Lexicon & Phrase Governance、Bias & Quality。
+- 案件來源語料須記錄來源、取得方式、授權／法律依據、原文雜湊、去識別化、案件範圍、保存期限及審查狀態；來源或權利不明者隔離，不進正式語料。
+- 收錄案件來源中的原始用語、俗語、縮寫、諧音、語助詞、語調線索、引用／否定／反問／反諷及角色語境；原文不可被標準化覆蓋。
+- 詞彙制定採「原始表達 → 標準詞彙 → 白話解釋 → 受控句型」四層；模型只能提出候選，正式發布須審查與版本化。
+- UAP 可使用經審查詞彙與白話句型；VVN01 只接收具來源與限制的語境註記，不得把語境推論轉為證據或裁決。
+- Requirement: REQUESTED / APPROVED；Implementation: NOT_FOUND；Verification: NOT_TESTED；Deployment: NOT_DEPLOYED；Runtime: UNKNOWN。
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.2.3 | 2026-12-20 | 登錄獨立 Language & Context 系統、案件語料治理與詞彙／句型治理架構 |
