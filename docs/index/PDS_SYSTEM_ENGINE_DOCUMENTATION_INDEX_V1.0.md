@@ -274,3 +274,8 @@ docs/
 
 - [PDS 全系統引擎分布圖 V1.0](../architecture/PDS_ENGINE_DISTRIBUTION_MAP_V1.0.md)：整合 PDS 16 核心模組、VVN01 18 具名引擎、UDE 14 Ports、NIRA 10 協調能力及獨立治理／安全／營運／監督／專項／學習系統。
 - 分布圖區分「獨立系統責任邊界」與「已獨立部署服務」，不得將架構分組誤認為已完成部署。
+
+## 18. 歷史原始封存檔追溯
+
+- [VVN01 歷史原始封存檔與來源追溯登錄 V1.0](../source-trace/VVN01_ARCHIVE_PROVENANCE_REGISTER_V1.0.md)：登錄 Library 中 39 筆歷史 ZIP 的檔名、大小、SHA-256、entry count 與 testzip 結果，並記錄 V4.5 benchmark archive 與 GitHub 原始分支之檔案數差異。
+- 原始 ZIP raw bytes 尚未全部取得；此登錄表及 TEXT_SOURCE_EXPORT 不取代原始 ZIP，也不證明位元一致。
