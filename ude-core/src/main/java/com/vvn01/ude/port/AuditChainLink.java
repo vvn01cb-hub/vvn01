@@ -21,8 +21,8 @@ public record AuditChainLink(
         requireHash(previousEntryHash, "previousEntryHash");
         requireHash(entryHash, "entryHash");
         require(canonicalizationVersion, "canonicalizationVersion", 64);
-        if (!"SHA-256".equalsIgnoreCase(canonicalizationVersion.split(":", 2)[0])
-                && !canonicalizationVersion.startsWith("SHA-256/")) {
+        if (!canonicalizationVersion.equalsIgnoreCase("SHA-256")
+                && !canonicalizationVersion.regionMatches(true, 0, "SHA-256/", 0, 8)) {
             throw new DomainException("UDE-AUD-001", "Only SHA-256 audit digests are supported");
         }
     }
