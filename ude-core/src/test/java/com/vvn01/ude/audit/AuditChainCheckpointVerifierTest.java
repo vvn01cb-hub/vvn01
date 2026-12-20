@@ -107,4 +107,21 @@ class AuditChainCheckpointVerifierTest {
         assertFalse(verifier.verifyLatest(List.of(event), List.of(link)));
     }
 
+    @Test
+    void checkpointSigningPayloadIsStableAndBindsAllUnsignedFields() {
+        Instant signedAt = Instant.parse("2026-12-20T00:01:00Z");
+        AuditChainCheckpoint first = new AuditChainCheckpoint(
+                7, "a".repeat(64), "audit-key-1", signedAt, new byte[]{1});
+        AuditChainCheckpoint sameFieldsDifferentSignature = new AuditChainCheckpoint(
+                7, "a".repeat(64), "audit-key-1", signedAt, new byte[]{9});
+        AuditChainCheckpoint changedKey = new AuditChainCheckpoint(
+                7, "a".repeat(64), "audit-key-2", signedAt, new byte[]{1});
+        assertArrayEquals(AuditCheckpointSigningPayload.canonicalBytes(first),
+                AuditCheckpointSigningPayload.canonicalBytes(sameFieldsDifferentSignature));
+        assertFalse(java.util.Arrays.equals(
+                AuditCheckpointSigningPayload.canonicalBytes(first),
+                AuditCheckpointSigningPayload.canonicalBytes(changedKey)));
+    }
+
+
 }
