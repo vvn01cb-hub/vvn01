@@ -30,7 +30,7 @@ class EngineContractSmokeTests {
 
     @Test
     void threeLensEngineReturnsIndependentLensSignals() {
-        var result = new ThreeLensEngine().analyze("請立即處理，否則帳戶將停用，不要告訴別人");
+        var result = new ThreeLensEngine().analyze("一定要立即處理，否則帳戶將停用，不要告訴別人");
         assertThat(result.logic()).isTrue();
         assertThat(result.psychology()).isTrue();
         assertThat(result.manipulation()).isTrue();
