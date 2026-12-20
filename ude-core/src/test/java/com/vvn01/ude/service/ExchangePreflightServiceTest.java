@@ -29,7 +29,7 @@ class ExchangePreflightServiceTest {
     }
 
     private ScopedApproval approval() {
-        return new ScopedApproval("approval-1", "human-1", "PURPOSE_TEST", "digest-1",
+        return new ScopedApproval("approval-ref", "human-1", "PURPOSE_TEST", "digest-1",
                 "consumer", "DATA_HANDOFF", Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
                 "policy-1", "approval-evidence-1", false);
     }
