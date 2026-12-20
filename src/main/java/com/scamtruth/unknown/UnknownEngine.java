@@ -12,9 +12,11 @@ public class UnknownEngine {
 
     public UnknownResult analyze(String text, CoreOptimizationResult core) {
         List<String> unknowns = new ArrayList<>();
-        if (!hasAny(text, "官方網站", "官方App", "官方 APP")) unknowns.add("真實官方來源尚未確認");
+        // A phrase in user text is not source authentication. Keep this unknown
+        // until a trusted verifier binds a result to the exact source and time.
+        unknowns.add("真實官方來源尚未確認");
         if (!hasAny(text, "公告", "通知編號", "案件編號", "訂單編號")) unknowns.add("原始通知、公告或訂單依據尚未確認");
-        if (hasAny(text, "http://", "https://", "網址", "連結") && !hasAny(text, "官方網站")) unknowns.add("連結真實目的地尚未確認");
+        if (hasAny(text, "http://", "https://", "網址", "連結")) unknowns.add("連結真實目的地尚未確認");
         if (hasAny(text, "銀行", "客服", "警察", "政府", "法院", "官方") && !hasAny(text, "電話", "客服專線")) unknowns.add("聲稱機構的官方聯絡管道尚未確認");
 
         if (core != null && core.unexpectedOtpPackage()) {
@@ -23,7 +25,6 @@ public class UnknownEngine {
             unknowns.add("簡訊寄件來源與物流／商家之間的真實關聯尚未確認");
         }
 
-        if (unknowns.isEmpty()) unknowns.add("目前沒有額外可由輸入文字判定的未知項目；仍不代表安全已被證實。");
         int coverage = Math.max(0, Math.min(100, 100 - unknowns.size() * 15));
         return new UnknownResult(List.copyOf(unknowns), coverage);
     }
