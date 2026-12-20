@@ -124,4 +124,24 @@ class AuditChainCheckpointVerifierTest {
     }
 
 
+    @Test
+    void checkpointMustFollowMaximumEventTimestampNotJustLastSequence() {
+        ExchangeAuditEvent first = new ExchangeAuditEvent("event-1",
+                new ExchangeId("exchange-1"), "ACCEPTED", "system-1",
+                Instant.parse("2026-12-20T00:05:00Z"), "evidence-1");
+        ExchangeAuditEvent second = new ExchangeAuditEvent("event-2",
+                new ExchangeId("exchange-1"), "REVIEWED", "system-1",
+                Instant.parse("2026-12-20T00:01:00Z"), "evidence-2");
+        AuditChainLink firstLink = integrity.createLink(1, first, integrity.genesisHash());
+        AuditChainLink secondLink = integrity.createLink(2, second, firstLink.entryHash());
+        AuditChainCheckpoint checkpoint = new AuditChainCheckpoint(
+                2, secondLink.entryHash(), "audit-key-1",
+                Instant.parse("2026-12-20T00:02:00Z"), new byte[]{1});
+        AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
+                integrity, () -> checkpoint, ignored -> true);
+        assertFalse(verifier.verifyLatest(
+                List.of(first, second), List.of(firstLink, secondLink)));
+    }
+
+
 }
