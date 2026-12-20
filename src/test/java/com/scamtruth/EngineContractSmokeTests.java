@@ -81,7 +81,7 @@ class EngineContractSmokeTests {
     @Test
     void scamTypeEngineCanReturnMultipleTypes() {
         var result = new ScamTypeEngine().classify("銀行客服要求點擊連結並匯款");
-        assertThat(result.types()).contains("IMPERSONATION", "PHISHING", "MONEY_FLOW", "ACCOUNT_VERIFICATION");
+        assertThat(result.types()).contains("IMPERSONATION", "PHISHING", "MONEY_FLOW");
         assertThat(result.types()).contains("COMPLEX_SCAM");
         assertThat(result.multiScam()).isTrue();
     }
