@@ -10,6 +10,7 @@ import com.scamtruth.result.AnalysisResult;
 import com.scamtruth.security.SensitiveInputMaskingService;
 import com.scamtruth.terminal.TerminalChannel;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -35,14 +36,17 @@ public class InputCenter {
         this.maskingService = maskingService;
     }
 
+    @Transactional
     public AnalysisResult analyze(String text) {
         return analyze(UUID.randomUUID().toString(), text);
     }
 
+    @Transactional
     public AnalysisResult analyze(String caseId, String text) {
         return analyze(CanonicalInput.terminal(TerminalChannel.API, caseId, text));
     }
 
+    @Transactional
     public AnalysisResult analyze(CanonicalInput input) {
         var masked = maskingService.mask(input.rawText());
         var safeInput = new CanonicalInput(input.caseId(), input.eventId(), input.traceId(), input.channel(),
