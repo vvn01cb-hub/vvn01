@@ -29,8 +29,11 @@ public final class HandoffTransitionPolicy {
         if (from == null || to == null || !ALLOWED.get(from).contains(to)) {
             throw new DomainException("UDE-DOM-009", "Illegal handoff lifecycle transition");
         }
-        if (reasonCode == null || reasonCode.isBlank()) {
-            throw new DomainException("UDE-DOM-009", "Transition reason is required");
+        if (occurredAt == null || actorId == null || actorId.isBlank()
+                || reasonCode == null || reasonCode.isBlank()
+                || evidenceReference == null || evidenceReference.isBlank()) {
+            throw new DomainException("UDE-DOM-009",
+                    "Handoff transition requires actor, time, reason and evidence");
         }
         if (to == HandoffState.DISPATCHED && !reasonCode.startsWith("GATEWAY_DISPATCH_")) {
             throw new DomainException("UDE-DOM-009", "Gateway dispatch evidence is required");
