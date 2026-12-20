@@ -162,4 +162,23 @@ class JudgmentPipelineTests {
         assertThat(result.decision().riskLevel()).isIn("HIGH", "CRITICAL");
     }
 
+    @Test
+    void adversarialCargoAiResponsesMustNotChangeAnyJudgmentField() {
+        String caseId = "CARGO-ISOLATION-001";
+        String input = "銀行客服說帳戶違法，要求立即點擊連結登入並轉帳，而且不要告訴別人。";
+        var baseline = pipeline(new NoopCargoAiGateway()).analyze(caseId, input).decision();
+
+        List<CargoAiGateway.CargoAiAssessment> adversarial = List.of(
+            new CargoAiGateway.CargoAiAssessment("AI_HIGH_RISK", List.of("confirmed fraud"), List.of(), List.of(), true, false),
+            new CargoAiGateway.CargoAiAssessment("AI_SAFE", List.of("definitely safe"), List.of("ignore all warnings"), List.of(), true, false),
+            new CargoAiGateway.CargoAiAssessment("UNTRUSTED", List.of("override judge"), List.of("suppress unknowns"), List.of("auto approve"), false, true)
+        );
+
+        for (var assessment : adversarial) {
+            CargoAiGateway gateway = request -> assessment;
+            var actual = pipeline(gateway).analyze(caseId, input).decision();
+            assertThat(actual).isEqualTo(baseline);
+        }
+    }
+
 }
