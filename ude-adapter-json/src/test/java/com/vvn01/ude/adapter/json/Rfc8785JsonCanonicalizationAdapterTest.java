@@ -65,13 +65,60 @@ class Rfc8785JsonCanonicalizationAdapterTest {
     }
 
     @Test
-    void rejectsUnsafeIntegerAndOutOfRangeFloatingPoint() {
-        assertThrows(IllegalArgumentException.class,
-                () -> canonicalText("9007199254740992"));
-        assertThrows(IllegalArgumentException.class,
-                () -> canonicalText("1e400"));
-        assertThrows(IllegalArgumentException.class,
-                () -> canonicalText("1e-4000"));
+    void acceptsRfc8785AppendixBIntegersBeyondJavascriptSafeIntegerGuidance() {
+        assertEquals("9007199254740992", canonicalText("9007199254740992"));
+        assertEquals("295147905179352830000",
+                canonicalText("295147905179352830000"));
+    }
+
+    @Test
+    void matchesRepresentativeRfc8785AppendixBNumberVectors() {
+        assertEquals("5e-324", canonicalText("5e-324"));
+        assertEquals("-5e-324", canonicalText("-5e-324"));
+        assertEquals("1.7976931348623157e+308",
+                canonicalText("1.7976931348623157e+308"));
+        assertEquals("-1.7976931348623157e+308",
+                canonicalText("-1.7976931348623157e+308"));
+        assertEquals("9.999999999999997e+22",
+                canonicalText("9.999999999999997e+22"));
+        assertEquals("1e+23", canonicalText("1e+23"));
+        assertEquals("1.0000000000000001e+23",
+                canonicalText("1.0000000000000001e+23"));
+        assertEquals("999999999999999700000",
+                canonicalText("999999999999999700000"));
+        assertEquals("999999999999999900000",
+                canonicalText("999999999999999900000"));
+        assertEquals("1e+21", canonicalText("1e+21"));
+        assertEquals("9.999999999999997e-7",
+                canonicalText("9.999999999999997e-7"));
+        assertEquals("0.000001", canonicalText("0.000001"));
+        assertEquals("1424953923781206.2",
+                canonicalText("1424953923781206.25"));
+    }
+
+    @Test
+    void followsRfc8785Utf16PropertySortingIncludingSupplementaryCharacters() {
+        String input = "{\\\"\\\\u20ac\\\":\\\"Euro Sign\\\","
+                + "\\\"\\\\r\\\":\\\"Carriage Return\\\","
+                + "\\\"\\\\ufb33\\\":\\\"Hebrew Letter Dalet With Dagesh\\\","
+                + "\\\"1\\\":\\\"One\\\","
+                + "\\\"\\\\ud83d\\\\ude00\\\":\\\"Emoji: Grinning Face\\\","
+                + "\\\"\\\\u0080\\\":\\\"Control\\\","
+                + "\\\"\\\\u00f6\\\":\\\"Latin Small Letter O With Diaeresis\\\"}";
+        String expected = "{\\\"\\\\r\\\":\\\"Carriage Return\\\","
+                + "\\\"1\\\":\\\"One\\\","
+                + "\\\"\\\\u0080\\\":\\\"Control\\\","
+                + "\\\"\\\\u00f6\\\":\\\"Latin Small Letter O With Diaeresis\\\","
+                + "\\\"\\\\u20ac\\\":\\\"Euro Sign\\\","
+                + "\\\"😀\\\":\\\"Emoji: Grinning Face\\\","
+                + "\\\"\\\\ufb33\\\":\\\"Hebrew Letter Dalet With Dagesh\\\"}";
+        assertEquals(expected, canonicalText(input));
+    }
+
+    @Test
+    void rejectsNumbersOutsideTheIJsonBinary64Range() {
+        assertThrows(IllegalArgumentException.class, () -> canonicalText("1e400"));
+        assertThrows(IllegalArgumentException.class, () -> canonicalText("1e-4000"));
     }
 
     @Test
