@@ -48,7 +48,7 @@ class ExchangePreflightServiceTest {
     private ExchangePreflightService service(
             ContractRegistry contracts, SchemaValidationPort schema,
             ProvenanceAssessmentPort provenance, AuthorizationPolicyPort authorization) {
-        return new ExchangePreflightService(contracts, schema, provenance, authorization);
+        return new ExchangePreflightService(contracts, schema, provenance, ignored -> true, authorization);
     }
 
     @Test
@@ -275,6 +275,44 @@ class ExchangePreflightServiceTest {
         ExchangePreflightResult result = service.assess(envelope(), mismatched, Instant.EPOCH);
         assertFalse(result.readyForHandoff());
         assertTrue(result.blockers().contains("AUTHORIZATION_SCOPE_MISMATCH"));
+    }
+
+
+    @Test
+    void payloadDigestMismatchBlocksHandoffReadiness() {
+        ExchangePreflightService service = new ExchangePreflightService(
+                (id, version) -> true, ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                ignored -> false, (env, approval, at) -> { });
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.payloadIntegrityVerified());
+        assertTrue(result.blockers().contains("PAYLOAD_INTEGRITY_NOT_VERIFIED"));
+    }
+
+    @Test
+    void payloadDigestVerifierExceptionFailsClosed() {
+        ExchangePreflightService service = new ExchangePreflightService(
+                (id, version) -> true, ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                ignored -> { throw new IllegalStateException("payload unavailable"); },
+                (env, approval, at) -> { });
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.payloadIntegrityVerified());
+        assertTrue(result.blockers().contains("PAYLOAD_INTEGRITY_VERIFICATION_FAILED"));
+    }
+
+    @Test
+    void compatibilityConstructorCannotReportReadyWithoutDigestVerifier() {
+        ExchangePreflightService service = new ExchangePreflightService(
+                (id, version) -> true, ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> { });
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.payloadIntegrityVerified());
+        assertTrue(result.blockers().contains("PAYLOAD_INTEGRITY_NOT_VERIFIED"));
     }
 
 
