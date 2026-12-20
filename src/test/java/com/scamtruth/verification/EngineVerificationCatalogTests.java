@@ -67,9 +67,11 @@ class EngineVerificationCatalogTests {
     }
 
     @Test
-    void policyBlockedAcceptanceTestsRemainVisibleAndAreNotCountedAsPassed() {
-        assertThat(disabledTestCount("com.scamtruth.DecisionIntegrityAcceptanceTests")).isEqualTo(3);
-        assertThat(disabledTestCount("com.scamtruth.ConfidenceEngineTests")).isEqualTo(1);
+    void decisionAcceptanceSuitesAreActiveAndNotDisabled() {
+        assertThat(testCount("com.scamtruth.DecisionIntegrityAcceptanceTests")).isEqualTo(4);
+        assertThat(testCount("com.scamtruth.ConfidenceEngineTests")).isEqualTo(7);
+        assertThat(disabledTestCount("com.scamtruth.DecisionIntegrityAcceptanceTests")).isZero();
+        assertThat(disabledTestCount("com.scamtruth.ConfidenceEngineTests")).isZero();
     }
 
     @Test
@@ -82,6 +84,11 @@ class EngineVerificationCatalogTests {
     private static Class<?> load(String className) {
         try { return Class.forName(className); }
         catch (ClassNotFoundException ex) { throw new AssertionError("Missing registered class: " + className, ex); }
+    }
+
+    private static long testCount(String className) {
+        return Stream.of(load(className).getDeclaredMethods())
+            .filter(method -> method.isAnnotationPresent(Test.class)).count();
     }
 
     private static long disabledTestCount(String className) {
