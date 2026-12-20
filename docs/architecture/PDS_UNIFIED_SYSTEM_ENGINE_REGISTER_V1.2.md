@@ -509,7 +509,7 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 
 ## 19. TECGC憲章與全系統文件索引（V1.0）
 
-- 最高治理憲章：[TEGC V1.0 — 終端核心倫理與治理憲章](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md)。
+- 最高治理憲章：[TECGC V1.0 — 終端核心倫理與治理憲章](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md)。
 - 系統／引擎文件總索引：[PDS System & Engine Documentation Index V1.0](../index/PDS_SYSTEM_ENGINE_DOCUMENTATION_INDEX_V1.0.md)。
 - 所有登錄系統及引擎均須建立適用的系統總覽、引擎大綱與索引分類、架構／分布圖、服務細項、使用者說明、管理營運手冊、維修手冊、安全隱私手冊、備份復原手冊、API契約、測試驗收與版本修訂紀錄。
 - 文件狀態與實作／驗證／部署／執行狀態必須分開記錄；未查證內容不得推定完成。
