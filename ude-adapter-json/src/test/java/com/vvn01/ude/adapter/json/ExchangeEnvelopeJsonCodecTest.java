@@ -60,4 +60,17 @@ class ExchangeEnvelopeJsonCodecTest {
         String json = codec.encode(sample()).replace("0".repeat(64), "0".repeat(63));
         assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
     }
+    @Test
+    void rejectsOversizedJsonDocument() {
+        assertThrows(IllegalArgumentException.class,
+                () -> codec.decode(" ".repeat(1_048_577)));
+    }
+
+    @Test
+    void rejectsInvalidOffsetEvenWhenOffsetIsPresent() {
+        String json = codec.encode(sample()).replace(
+                "2026-12-20T00:00:00Z", "2026-12-20T00:00:00+99:99");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
 }
