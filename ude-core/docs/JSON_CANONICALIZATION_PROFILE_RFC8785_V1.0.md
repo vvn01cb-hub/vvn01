@@ -2,7 +2,7 @@
 
 ## Status
 
-Design contract only. This document does not claim that a production JCS canonicalizer exists, and it does not activate or alias any existing profile identifier.
+Implementation present; conformance validation remains in progress. The Java 17 `Rfc8785JsonCanonicalizationAdapter` implements `CanonicalizationPort` and exposes the profile identifier below. This does not by itself establish production readiness or full RFC conformance.
 
 Proposed exact profile identifier for a future conforming adapter:
 
@@ -51,7 +51,7 @@ The implementation is not production-ready until tests demonstrate:
 - Exact escaping of control characters, quotation marks and reverse solidus.
 - No Unicode normalization (canonically equivalent but differently encoded strings remain distinct).
 - UTF-16 code-unit property sorting, including supplementary-plane edge cases.
-- Exact number rendering for exponent boundaries, negative zero, rounding boundaries and RFC Appendix B vectors.
+- Exact number rendering for exponent boundaries, negative zero, rounding boundaries and representative RFC Appendix B vectors.
 - Duplicate-key rejection at root and nested levels.
 - Rejection of lone surrogates and non-I-JSON numeric values.
 - Stable output across repeated runs and supported Java runtimes.
@@ -65,9 +65,11 @@ A profile change is a compatibility event. It requires a new profile identifier,
 
 ## Current implementation status
 
-- `CanonicalizationPort`: interface exists.
+- `CanonicalizationPort`: implemented.
+- `Rfc8785JsonCanonicalizationAdapter`: implemented using the Java JCS implementation referenced by RFC 8785 Appendix G, with strict UTF-8, duplicate-name, Unicode, size/depth and numeric preflight checks.
 - `PayloadDigestVerifier`: profile matching and digest recomputation exist.
 - `ResolvedPayloadIntegrityVerifier`: resolver-backed verification orchestration exists.
-- Production RFC 8785 canonicalizer: NOT IMPLEMENTED.
+- Tests: include nested property sorting, array order, scalar roots, duplicate-name rejection, malformed UTF-8, Unicode rejection, numeric boundary checks, representative RFC Appendix B number vectors and the RFC UTF-16 property-order sample.
+- Remaining conformance work: run the full upstream JCS test corpus and independent implementation cross-checks; add broader fuzz/property tests; verify all edge cases on supported Java runtimes.
 - Production payload resolver and its authorization/storage controls: NOT IMPLEMENTED.
-- The identity canonicalizer in tests is a fixture only and MUST NOT be used for production JSON canonicalization.
+- A passing CI run proves the repository test suite passed for that commit; it does not prove full RFC conformance, source authenticity or production readiness.
