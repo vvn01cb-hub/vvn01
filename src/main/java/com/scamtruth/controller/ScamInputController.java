@@ -5,6 +5,7 @@ import com.scamtruth.input.InputCenter;
 import com.scamtruth.integration.IntegrationEvent;
 import com.scamtruth.integration.IntegrationLedgerService;
 import com.scamtruth.result.AnalysisResult;
+import com.scamtruth.security.SensitiveInputMaskingService;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -16,17 +17,21 @@ public class ScamInputController {
     private final InputCenter inputCenter;
     private final CaseRepository caseRepository;
     private final IntegrationLedgerService integrationLedgerService;
+    private final SensitiveInputMaskingService maskingService;
 
     public ScamInputController(InputCenter inputCenter, CaseRepository caseRepository,
-                               IntegrationLedgerService integrationLedgerService) {
+                               IntegrationLedgerService integrationLedgerService,
+                               SensitiveInputMaskingService maskingService) {
         this.inputCenter = inputCenter;
         this.caseRepository = caseRepository;
         this.integrationLedgerService = integrationLedgerService;
+        this.maskingService = maskingService;
     }
 
     @PostMapping("/analyze")
     public AnalysisResult analyze(@Valid @RequestBody ScamRequest request) {
-        return inputCenter.analyze(request.caseId(), request.text());
+        var masked = maskingService.mask(request.text());
+        return inputCenter.analyze(request.caseId(), masked.sanitizedText());
     }
 
     @GetMapping("/{caseId}/events")
