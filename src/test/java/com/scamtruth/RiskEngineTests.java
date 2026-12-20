@@ -35,7 +35,7 @@ class RiskEngineTests {
     @Test
     void mapsRiskThresholdsToExpectedLevels() {
         assertEquals("MEDIUM", engine.calculate(
-            new ThreeLensResult(true, false, false),
+            new ThreeLensResult(true, true, false),
             new ScamDnaResult(false, false, false, false, false, false)
         ).level());
         assertEquals("HIGH", engine.calculate(
