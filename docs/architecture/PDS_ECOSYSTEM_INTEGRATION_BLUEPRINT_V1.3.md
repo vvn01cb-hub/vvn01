@@ -46,7 +46,7 @@
 - UKRD: verified public reference data for official URLs/domains, published organizational phone/contact channels, merchants/businesses, branches, services/apps, provenance and freshness.
 - Guardian/CIDS/Guardian Hound/PIA/EIPD: separate protection and cybersecurity domains.
 - CIAPS and SLS: isolated specialist domain packs with distinct data and access rules.
-- EIN and Intelligence Arts Academy remain separate; Academy duties require historical-source recovery.
+- EIN and 腳本藝術學院 remain separate independent domains; 腳本藝術學院 owns research, scam-psychology analysis, original logical script creation, simulation/validation and knowledge curation. It is not merged into EIN or CIDS.
 - Lifecycle, Provenance & Source Verification, Audit & Compliance, Quarantine Vault, Language & Context, Monitoring, Maintenance, Recovery and Incident Response remain separate ownership domains.
 
 ### Layer E — Independent oversight and assurance
@@ -374,21 +374,25 @@ Recovered scope currently supported by prior project discussion:
 - Automatic fault localization, root-cause analysis, repair-plan generation, security validation, regression testing, rollback execution, failed-component quarantine and independent repair acceptance are **not yet confirmed as the user's original Maintenance specification**. They remain candidate capabilities pending recovery of the original Project Data.
 - Recovery, Monitoring, Incident Response and Independent QA must not be silently absorbed into Maintenance.
 
-### 17.2 Script Academy — recovered user-approved rename history
-Recovered prior user direction:
-- SIES was renamed by the user to **腳本情報部**.
-- The user subsequently renamed **腳本情報部** to **腳本藝術學院**.
-- The user specified that scripts must be logical and analyze the scammer's perspective, including fear and trust conditions.
+### 17.2 腳本藝術學院 — recovered user-approved identity and scope
+**Canonical name:** 腳本藝術學院  
+**Historical rename sequence:** SIES → 腳本情報部 → 腳本藝術學院.  
+**Requirement:** APPROVED / user-confirmed independent system.  
+**Implementation:** NOT_FOUND / NOT_VERIFIED.  
+**Verification:** NOT_TESTED. **Deployment:** NOT_DEPLOYED. **Runtime:** UNKNOWN.
 
-Identity caution:
-- **情報藝術學院** has appeared as a separately named requested system in project inventory.
-- Retrieved history does not establish that 情報藝術學院 and 腳本藝術學院 are the same system, aliases, or sequential names. They must remain separate registry entries/identity candidates until original Project Data establishes the relationship.
-- **SICA (Script Intelligence & Creative Academy)** was an assistant-proposed acronym, not confirmed as the user's canonical name.
-- A broader proposed scope (researching news/literature/cases, scam psychology, original scripts, simulation, validation, knowledge archive and release governance) appeared in prior assistant summaries; the currently retrieved user-originating evidence confirms logical scripts and scammer-perspective analysis, but does not independently confirm every item in that broader list. Treat the rest as NEEDS_DEFINITION until original source recovery.
+**Confirmed mission and scope:** research news, literature and cases; study scam psychology and manipulation patterns; create original, logically structured scripts; analyze scenarios from the scammer's perspective (including fear and trust conditions) without endorsing or operationally enabling wrongdoing; simulate and validate script logic, consistency and safety; and curate source-linked knowledge.
 
-**Current status for 腳本藝術學院:** Requirement APPROVED; implementation NOT_FOUND/NOT_VERIFIED; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. It remains an independent research/creation domain and must not alter VVN01 JudgeEngine authority or publish externally without governed approval.
+**Ownership and boundaries:**
+- Independent research, analysis, script-development, simulation/validation and knowledge-curation system under PDS registry/governance.
+- Not a submodule of EIN or CIDS, and must not be merged into either.
+- It may provide source-linked research, hypotheses, scripts and simulation findings to authorized consumers through governed contracts; these outputs are not automatically evidence, verified facts or VVN01 verdicts.
+- It cannot alter Five Evidence, Three Lens, Risk, Routing or JudgeEngine rules/outcomes, grant itself authority, or publish externally without applicable human and system-owner approval.
+- Preserve provenance, source dates, uncertainty, counterexamples, version history and reviewer decisions.
 
-**Current status for 情報藝術學院:** Requirement REQUESTED; implementation NOT_FOUND; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Exact duties and relationship to 腳本藝術學院 remain NEEDS_DEFINITION.
+**Identity correction:** The user clarified that the intended system is 腳本藝術學院, not 情報藝術學院. Do not treat 情報藝術學院 as an independently requested system based on the earlier mistaken label. Do not assume the two names are identical or aliases; the available correction only establishes the canonical requested system as 腳本藝術學院.
+
+**Acronym:** SICA was assistant-proposed and is not a user-confirmed canonical acronym; do not use it as the system ID without approval.
 
 
 ## 18. V-24 source-level confirmation (no policy change applied)
