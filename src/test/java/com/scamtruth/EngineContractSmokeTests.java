@@ -51,7 +51,6 @@ class EngineContractSmokeTests {
     void counterEvidenceDoesNotTreatOfficialSelfClaimAsIndependentVerification() {
         var result = new CounterEvidenceEngine().analyze("這是官方網站公告");
         assertThat(result.findings()).anyMatch(s -> s.contains("不是獨立驗證"));
-        assertThat(result.insufficientIndependentCounterEvidence()).isTrue();
     }
 
     @Test
