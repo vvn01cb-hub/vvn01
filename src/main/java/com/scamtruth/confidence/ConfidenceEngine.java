@@ -15,6 +15,14 @@ public class ConfidenceEngine {
         int contradict = 0, support = 0;
         for (var list : java.util.List.of(evidence.fact(), evidence.source(), evidence.logic(), evidence.psychology(), evidence.counterEvidence())) {
             for (EvidenceItem item : list) {
+                // User text, observed signals, legacy UNKNOWN provenance and AI output
+                // cannot raise or lower evidential confidence without independent verification.
+                if (item.status() != EvidenceItem.EvidenceStatus.VERIFIED
+                        || !item.independentlyVerified()
+                        || (item.sourceType() != EvidenceItem.SourceType.OFFICIAL
+                            && item.sourceType() != EvidenceItem.SourceType.INDEPENDENT)) {
+                    continue;
+                }
                 int weighted = item.strength() * item.confidence() / 100;
                 if (item.direction() == EvidenceItem.Direction.CONTRADICT) contradict += weighted; else support += weighted;
             }
