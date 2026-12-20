@@ -23,7 +23,7 @@ jobs:
           cache: gradle
       - name: Test with Maven
         run: mvn -B test --no-transfer-progress
-      - name: Dedicated Engine Verification Platform Gate
+      - name: ESIVS Engine Catalog Completeness Gate
         run: bash scripts/verify-engine.sh --catalog
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
