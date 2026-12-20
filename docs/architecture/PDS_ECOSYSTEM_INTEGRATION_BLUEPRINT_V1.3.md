@@ -300,3 +300,58 @@ Authorized within the existing remediation scope: source inventory, architecture
 Not authorized by this document: merging original branches, production deployment, production data/APIs/credentials, new repositories, new independent services/databases, paid resources, branch-protection changes or unapproved changes to core judgment/risk/routing policy.
 
 Preserve original branches and evidence. This blueprint is a contract target; implementation must proceed incrementally, with independent ownership and acceptance.
+
+## 16. Approved independent system: Performance & Optimization Engine (POE)
+
+**Requirement:** APPROVED  
+**Implementation:** NOT_FOUND (architecture definition only)  
+**Verification:** NOT_TESTED  
+**Deployment:** NOT_DEPLOYED  
+**Runtime:** UNKNOWN  
+**Ownership:** Independent system-level performance domain; coordinated by PDS, not owned as a VVN01 judgment sub-engine.
+
+### 16.1 Purpose and responsibility
+POE is responsible for measurable end-to-end performance of the governed ecosystem, including:
+- request latency (p50/p95/p99), throughput, queue wait and task completion time;
+- CPU, memory, storage I/O, network and connection-pool utilization;
+- workload scheduling, bounded parallelism, backpressure, queue prioritization and load distribution;
+- cache effectiveness, resource contention and bottleneck diagnosis;
+- capacity forecasting, cost/performance trade-offs and graceful degradation recommendations;
+- reproducible performance simulation, benchmark comparison, regression detection and rollback recommendations.
+
+POE observes and optimizes execution efficiency. It does not determine whether evidence is true, whether a scam occurred, or whether a case may be routed to AUTO.
+
+### 16.2 Separation from existing engines
+- **CoreOptimizationEngine (VVN01 internal):** input preflight, normalization and signal extraction within the VVN01 analysis pipeline.
+- **POE (independent):** ecosystem-wide runtime performance measurement and optimization.
+- **SEB:** analyzes system/authority/workload/resource balance and recommends balance changes; it is not the performance executor.
+- **Maintenance:** performs separately authorized repair and upkeep; POE does not repair components itself.
+
+The existing CoreOptimizationEngine must not be renamed, replaced or expanded into POE without a separate approved change.
+
+### 16.3 Allowed interfaces and collaboration
+- Read telemetry and resource metrics through authenticated, purpose-scoped, versioned contracts.
+- Publish performance findings, benchmark reports, capacity forecasts and proposed optimization plans to PDS.
+- Coordinate with Monitoring, SEB, Maintenance, Learning/Simulation, BCDR and Independent QA through UDE contracts.
+- Submit candidate configuration/scheduling/cache changes for isolated simulation and independent evaluation.
+- Require owner-system acceptance and human approval for consequential or cross-system changes.
+
+### 16.4 Prohibited authority
+POE must not:
+- change Five Evidence, Three Lens, Scam DNA, counterevidence, confidence, risk, routing or JudgeEngine policy;
+- increase AUTO eligibility, lower human-review thresholds or change decision outcomes;
+- bypass I&A, KMS/KV, UDE, Guardian, audit, provenance or approval gates;
+- erase, rewrite, suppress or downgrade evidence, audit records, unknowns or dissent;
+- self-grant permissions, self-approve candidates, deploy changes or modify another system's production configuration;
+- optimize by disabling required security, integrity, privacy, safety or recovery controls.
+
+### 16.5 Acceptance gates
+1. Baseline metrics and workload profiles are versioned and reproducible.
+2. Telemetry is authenticated, scoped, minimized and protected against spoofing.
+3. Load, burst, concurrency, queue saturation, dependency outage and resource-exhaustion simulations are isolated.
+4. Performance gains are measured against a fixed baseline and include correctness, security and reliability non-regression.
+5. Every candidate has owner approval, independent QA evidence, human approval where required, signed versioning and rollback target.
+6. Optimization failure degrades safely and preserves audit/evidence and unaffected services.
+7. No POE action can alter VVN01 judgment or routing semantics.
+
+POE remains an approved requirement only. This section does not authorize creation of a new repository, service, database, cloud resource or production deployment.
