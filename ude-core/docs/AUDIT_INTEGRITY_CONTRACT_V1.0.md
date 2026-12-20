@@ -28,6 +28,8 @@ The core also defines:
 - `AuditChainCheckpoint`: sequence, lowercase SHA-256 chain-head hash, key identifier, signing time and defensively copied signature bytes.
 - `AuditCheckpointStore`: returns the latest checkpoint from an independently protected store.
 - `AuditCheckpointSignatureVerifier`: verifies the checkpoint against an externally managed trusted key set.
+- `AuditCheckpointSigningPayload`: defines the exact signature input as version `UDE_AUDIT_CHECKPOINT_V1`, sequence (64-bit integer), chain-head hash, key ID and signing timestamp, encoded with UTF-8 length-prefixed strings. The signature bytes are excluded from the signed payload. Signers and verifiers MUST use these exact bytes.
+- Checkpoint freshness is compared against the maximum event timestamp in the supplied chain, not merely the final sequence entry.
 - `AuditChainCheckpointVerifier`: verifies the supplied complete chain, verifies the checkpoint signature, requires the supplied chain head sequence/hash to equal the latest checkpoint, and rejects a checkpoint signed before the latest event. Checkpoint-store or signature-verifier runtime failures return verification failure.
 
 These are ports and verification orchestration only. No concrete key provider, signature algorithm, checkpoint signer, protected checkpoint store or rotation implementation is included. Anti-rollback protection is only as strong as the independent checkpoint store and trusted-key implementation.
