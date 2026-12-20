@@ -29,7 +29,8 @@ class ExchangePreflightServiceTest {
     }
 
     private ScopedApproval approval() {
-        return new ScopedApproval("approval-ref", "human-1", "PURPOSE_TEST", "digest-1",
+        return new ScopedApproval("approval-ref", "human-1", "PURPOSE_TEST",
+                envelope().payloadIntegrity().digestHex(),
                 "consumer", "DATA_HANDOFF", Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
                 "policy-1", "approval-evidence-1", false);
     }
@@ -211,6 +212,69 @@ class ExchangePreflightServiceTest {
 
         assertFalse(result.readyForHandoff());
         assertTrue(result.blockers().contains("AUTHORIZATION_REFERENCE_MISMATCH"));
+    }
+
+
+    @Test
+    void contractRegistryExceptionFailsClosed() {
+        ExchangePreflightService service = service(
+                (id, version) -> { throw new IllegalStateException("registry unavailable"); },
+                ignored -> fail("Schema validation must not run when contract registry is unavailable"),
+                ignored -> fail("Provenance must not run when contract registry is unavailable"),
+                (env, approval, at) -> fail("Authorization must not run when contract registry is unavailable"));
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.contractSupported());
+        assertEquals(List.of("CONTRACT_REGISTRY_UNAVAILABLE"), result.blockers());
+    }
+
+    @Test
+    void approvalPayloadDigestMismatchBlocksBeforePolicyEvaluation() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> fail("Policy must not run for a payload digest mismatch"));
+        ScopedApproval mismatched = new ScopedApproval("approval-ref", "human-1",
+                "PURPOSE_TEST", "f".repeat(64), "consumer", "DATA_HANDOFF",
+                Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "policy-1", "approval-evidence-1", false);
+        ExchangePreflightResult result = service.assess(envelope(), mismatched, Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.authorizationAccepted());
+        assertTrue(result.blockers().contains("AUTHORIZATION_SCOPE_MISMATCH"));
+    }
+
+    @Test
+    void approvalPurposeMismatchBlocksBeforePolicyEvaluation() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> fail("Policy must not run for a purpose mismatch"));
+        ScopedApproval mismatched = new ScopedApproval("approval-ref", "human-1",
+                "PURPOSE_OTHER", envelope().payloadIntegrity().digestHex(),
+                "consumer", "DATA_HANDOFF", Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "policy-1", "approval-evidence-1", false);
+        ExchangePreflightResult result = service.assess(envelope(), mismatched, Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("AUTHORIZATION_SCOPE_MISMATCH"));
+    }
+
+    @Test
+    void approvalRecipientMismatchBlocksBeforePolicyEvaluation() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> fail("Policy must not run for a recipient mismatch"));
+        ScopedApproval mismatched = new ScopedApproval("approval-ref", "human-1",
+                "PURPOSE_TEST", envelope().payloadIntegrity().digestHex(),
+                "other-consumer", "DATA_HANDOFF", Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "policy-1", "approval-evidence-1", false);
+        ExchangePreflightResult result = service.assess(envelope(), mismatched, Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("AUTHORIZATION_SCOPE_MISMATCH"));
     }
 
 
