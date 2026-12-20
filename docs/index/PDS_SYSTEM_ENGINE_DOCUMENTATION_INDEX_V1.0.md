@@ -265,3 +265,7 @@ docs/
 
 - [VVN01 內部引擎服務細項目錄 V1.0](../manuals/VVN01_ENGINE_SERVICE_CATALOG_V1.0.md)：逐一列出 16 個內部模組與 Risk/Routing 獨立系統級邊界的公開入口、輸入輸出型別、來源檔案及測試狀態。
 - 該目錄不代表每個引擎已拆成獨立服務；使用者透過 VVN01 系統入口使用分析流程，內部模組不應被當作獨立 API。
+
+## 16. PDS Universal-Plus 核心模組
+
+- [PDS Universal-Plus 核心模組目錄 V1.0](../architecture/PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)：包含 16 個 PDS 核心模組、package baseline、具體能力索引、唯讀與 PDS → UDE → VVN01 整合方向。
