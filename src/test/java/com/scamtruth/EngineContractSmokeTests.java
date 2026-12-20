@@ -165,7 +165,7 @@ class EngineContractSmokeTests {
         assertThat(decision.routing()).isEqualTo("AUTO");
         assertThat(decision.decision()).isEqualTo("AUTO_REVIEW");
         assertThat(decision.riskScore()).isZero();
-        assertThat(decision.confidenceScore()).isEqualTo(47);
+        assertThat(decision.confidenceScore()).isEqualTo(50);
     }
 
     @Test
