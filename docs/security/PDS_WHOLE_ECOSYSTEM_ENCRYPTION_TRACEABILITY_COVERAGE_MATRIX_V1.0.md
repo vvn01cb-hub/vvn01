@@ -1,6 +1,6 @@
 # PDS Whole-Ecosystem Encryption & Traceability Coverage Matrix V1.0
 
-**Governance authority:** TECGC V1.0.0 — docs/governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md  
+**Governance authority:** TECGC V1.0.1 — docs/governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md  
 **Scope:** PDS, VVN01, UDE, UKRD and every registered independent system/engine.  
 **Status:** Source-backed gap inventory and acceptance plan; not proof of cryptographic or runtime coverage.  
 **Baseline:** 2026-12-20  
