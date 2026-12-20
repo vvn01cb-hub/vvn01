@@ -98,20 +98,20 @@ class Rfc8785JsonCanonicalizationAdapterTest {
 
     @Test
     void followsRfc8785Utf16PropertySortingIncludingSupplementaryCharacters() {
-        String input = "{\\\"\\\\u20ac\\\":\\\"Euro Sign\\\","
-                + "\\\"\\\\r\\\":\\\"Carriage Return\\\","
-                + "\\\"\\\\ufb33\\\":\\\"Hebrew Letter Dalet With Dagesh\\\","
-                + "\\\"1\\\":\\\"One\\\","
-                + "\\\"\\\\ud83d\\\\ude00\\\":\\\"Emoji: Grinning Face\\\","
-                + "\\\"\\\\u0080\\\":\\\"Control\\\","
-                + "\\\"\\\\u00f6\\\":\\\"Latin Small Letter O With Diaeresis\\\"}";
-        String expected = "{\\\"\\\\r\\\":\\\"Carriage Return\\\","
-                + "\\\"1\\\":\\\"One\\\","
-                + "\\\"\\\\u0080\\\":\\\"Control\\\","
-                + "\\\"\\\\u00f6\\\":\\\"Latin Small Letter O With Diaeresis\\\","
-                + "\\\"\\\\u20ac\\\":\\\"Euro Sign\\\","
-                + "\\\"😀\\\":\\\"Emoji: Grinning Face\\\","
-                + "\\\"\\\\ufb33\\\":\\\"Hebrew Letter Dalet With Dagesh\\\"}";
+        String input = "{\"€\":\"Euro Sign\","
+                + "\"\\r\":\"Carriage Return\","
+                + "\"דּ\":\"Hebrew Letter Dalet With Dagesh\","
+                + "\"1\":\"One\","
+                + "\"😀\":\"Emoji: Grinning Face\","
+                + "\"\":\"Control\","
+                + "\"ö\":\"Latin Small Letter O With Diaeresis\"}";
+        String expected = "{\"\\r\":\"Carriage Return\","
+                + "\"1\":\"One\","
+                + "\"\":\"Control\","
+                + "\"ö\":\"Latin Small Letter O With Diaeresis\","
+                + "\"€\":\"Euro Sign\","
+                + "\"😀\":\"Emoji: Grinning Face\","
+                + "\"דּ\":\"Hebrew Letter Dalet With Dagesh\"}";
         assertEquals(expected, canonicalText(input));
     }
 
