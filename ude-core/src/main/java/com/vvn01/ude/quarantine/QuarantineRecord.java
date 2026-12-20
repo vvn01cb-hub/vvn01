@@ -31,6 +31,16 @@ public record QuarantineRecord(
         custodyEvents = List.copyOf(Objects.requireNonNull(custodyEvents, "custodyEvents"));
         Objects.requireNonNull(state, "state");
 
+        Instant previousCustodyTime = null;
+        for (CustodyEvent event : custodyEvents) {
+            Objects.requireNonNull(event, "custodyEvents cannot contain null entries");
+            if (previousCustodyTime != null && event.occurredAt().isBefore(previousCustodyTime)) {
+                throw new DomainException("UDE-DOM-010",
+                        "Custody events must be ordered by nondecreasing occurrence time");
+            }
+            previousCustodyTime = event.occurredAt();
+        }
+
         if (triggeringValidationReferences.isEmpty() || triggeringValidationReferences.stream()
                 .anyMatch(value -> value == null || value.isBlank())) {
             throw new DomainException("UDE-DOM-010", "At least one validation reference is required");
