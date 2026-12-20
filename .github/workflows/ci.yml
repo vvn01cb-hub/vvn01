@@ -23,6 +23,8 @@ jobs:
           cache: gradle
       - name: Test with Maven
         run: mvn -B test --no-transfer-progress
+      - name: Dedicated Engine Verification Platform Gate
+        run: bash scripts/verify-engine.sh --catalog
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
