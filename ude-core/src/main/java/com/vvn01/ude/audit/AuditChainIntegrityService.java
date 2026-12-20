@@ -48,7 +48,8 @@ public final class AuditChainIntegrityService {
      * genesis hash. Returns false for any gap, reordering, mismatch or mutation.
      */
     public boolean verify(List<ExchangeAuditEvent> events, List<AuditChainLink> links) {
-        if (events == null || links == null || events.size() != links.size()) return false;
+        if (events == null || links == null || events.isEmpty()
+                || events.size() != links.size()) return false;
         String previousHash = GENESIS_HASH;
         Set<String> eventIds = new HashSet<>();
         for (int i = 0; i < events.size(); i++) {
