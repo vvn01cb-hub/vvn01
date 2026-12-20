@@ -36,12 +36,14 @@ public final class ExchangeEnvelopeJsonCodec {
             "algorithm", "digestHex", "canonicalizationProfile", "createdAt");
 
     private final ObjectMapper mapper;
+    private final ExchangeEnvelopeJsonSchemaValidator schemaValidator;
 
     public ExchangeEnvelopeJsonCodec() {
         JsonFactory factory = JsonFactory.builder()
                 .enable(StreamReadFeature.STRICT_DUPLICATE_DETECTION)
                 .build();
         this.mapper = new ObjectMapper(factory);
+        this.schemaValidator = new ExchangeEnvelopeJsonSchemaValidator();
     }
 
     public ExchangeEnvelope decode(String json) {
@@ -53,6 +55,7 @@ public final class ExchangeEnvelopeJsonCodec {
         }
         try {
             JsonNode root = mapper.readTree(json);
+            schemaValidator.validate(root);
             requireObject(root, "envelope");
             rejectUnknown(root, ENVELOPE_FIELDS, "envelope");
             JsonNode integrity = required(root, "payloadIntegrity");
