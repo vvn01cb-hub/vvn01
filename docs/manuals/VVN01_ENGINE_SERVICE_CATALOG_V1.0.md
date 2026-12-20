@@ -83,3 +83,11 @@ IntegrationIntegrityEngine 是歷史 18 引擎清單中的整合完整性引擎�
 | 版本 | 日期 | 內容 | 狀態 |
 |---|---|---|---|
 | 1.0.0 | 2026-12-20 | 依 18 個 Java 類別原始碼及測試檔建立服務入口、型別、測試狀態與補正優先序 | SOURCE-TRACED |
+
+## 6. UAP 與 MoneyFlowEngine 使用者服務整合要求
+
+UAP 一鍵掃描不直接取代 MoneyFlowEngine。它負責交易明細匯入、欄位確認、正規化、白話引導及結果呈現；MoneyFlowEngine 負責經核准擴充後的金流階段／模式線索分析。原始交易資料、使用者陳述、模型線索、官方查證與人工確認必須分層保存。
+
+新增交易明細能力尚未在目前 MoneyFlowEngine 原始碼中證實，故不得把 UAP 規格寫成已實作功能。後續須先定義 TransactionRecord 契約、幣別／時區／退款／轉帳語義，再補獨立單元與整合測試。
+
+參照：[UAP 架構與服務規格 V1.0](../architecture/PDS_USER_ASSISTANCE_PACK_SPEC_V1.0.md)。
