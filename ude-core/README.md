@@ -8,7 +8,7 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Exchange identity, semantic contract version and immutable exchange envelope.
 - Payload digest metadata with defensive copying.
 - Validation issue/report models and validation consistency invariants.
-- Provenance source and transformation records, immutable metadata and evidence-based reports.
+- Provenance source and transformation records, immutable metadata, evidence-based reports, and a structural-only metadata validator (no authenticity claims).
 - Independent trust dimensions and evidence-bearing trust transition policy.
 - Exact-scope, time-bounded and revocable human approval model.
 - Handoff lifecycle and receipt models separating dispatch, receipt and processing.
