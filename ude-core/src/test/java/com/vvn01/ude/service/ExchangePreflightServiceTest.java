@@ -51,6 +51,22 @@ class ExchangePreflightServiceTest {
         return new ExchangePreflightService(contracts, schema, provenance, ignored -> true, authorization);
     }
 
+
+    @Test
+    void defaultConstructorDeniesAuthorizationWhenNoPolicyProviderIsConfigured() {
+        ExchangePreflightService service = new ExchangePreflightService(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                ignored -> true);
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.authorizationAccepted());
+        assertTrue(result.blockers().contains("AUTHORIZATION_NOT_CONFIRMED"));
+    }
+
     @Test
     void fullyVerifiedPreflightIsReadyButDoesNotDispatch() {
         ExchangePreflightService service = service(
