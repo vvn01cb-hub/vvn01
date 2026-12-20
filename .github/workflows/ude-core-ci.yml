@@ -6,6 +6,7 @@ on:
       - "ude/**"
     paths:
       - "ude-core/**"
+      - "ude-core/docs/**"
       - "ude-adapter-json/**"
       - ".github/workflows/ude-core-ci.yml"
   pull_request:
