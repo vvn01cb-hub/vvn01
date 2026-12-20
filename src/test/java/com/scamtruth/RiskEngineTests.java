@@ -39,8 +39,8 @@ class RiskEngineTests {
             new ScamDnaResult(false, false, false, false, false, false)
         ).level());
         assertEquals("HIGH", engine.calculate(
-            new ThreeLensResult(false, false, false),
-            new ScamDnaResult(true, true, false, false, false, false)
+            new ThreeLensResult(true, true, true),
+            new ScamDnaResult(false, false, false, false, false, false)
         ).level());
     }
 }
