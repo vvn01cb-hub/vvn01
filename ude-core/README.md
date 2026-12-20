@@ -36,9 +36,13 @@ Run from this directory with a Java 17+ JDK and Maven:
 mvn -q test
 ```
 
-The test sources are committed. Maven is unavailable in the current execution environment; the GitHub Actions run is the verification path. Do not treat a queued or missing CI run as a pass.
+GitHub Actions Java 17 Maven test workflow passed:
+- Run #12: successful unit-test job for the source and test changes through commit `756ee9b`.
+- Run #13: successful unit-test job after the README update, including checkout, Java 17 setup and `mvn test`.
+
+This confirms the CI test workflow for these commits; it does not establish deployment or runtime integration.
 
 ## Status
 
-Domain foundation, quarantine transition safeguards and adapter port contracts are committed on branch `ude/core-domain-v1.0`.
-Pending: CI result, broader invariant tests, API/serialization contract tests, concrete adapters, dependency/static analysis, security review and integration design approval.
+Domain foundation, quarantine transition safeguards, adapter port contracts and CI test execution are complete for this isolated increment.
+Pending: broader invariant tests, API/serialization contract tests, concrete adapters, dependency/static analysis, security review and integration design approval.
