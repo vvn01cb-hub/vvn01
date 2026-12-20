@@ -1,6 +1,9 @@
 name: VVN01 V4.5 Evidence-First CI
 
 on:
+  push:
+    branches:
+      - "work/pds-vvn01-parallel-remediation-2026-12-20"
   pull_request:
     branches: [main]
 
