@@ -20,8 +20,16 @@ class RoutingEngineTests {
     }
 
     @Test
-    void routesLowRiskToAutoUnderCurrentRiskOnlyContract() {
-        assertEquals("AUTO", engine.route("LOW"));
+    void lowRiskWithoutDecisionContextCannotEnterAuto() {
+        assertEquals("HUMAN_REVIEW", engine.route("LOW"));
+    }
+
+    @Test
+    void lowRiskRequiresAtLeastHighConfidenceFullCoverageAndIndependentCounterEvidenceForAuto() {
+        assertEquals("AUTO", engine.route("LOW", 70, 100, true));
+        assertEquals("HUMAN_REVIEW", engine.route("LOW", 69, 100, true));
+        assertEquals("HUMAN_REVIEW", engine.route("LOW", 90, 99, true));
+        assertEquals("HUMAN_REVIEW", engine.route("LOW", 90, 100, false));
     }
 
     @Test
