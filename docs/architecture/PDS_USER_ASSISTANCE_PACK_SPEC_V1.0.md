@@ -199,3 +199,17 @@ UAP 不得直接寫入其他系統資料庫，不得越過 UDE 契約，不得�
 | 版本 | 日期 | 變更 | 來源／證據 | 狀態 |
 |---|---|---|---|---|
 | 1.0.0 | 2026-12-20 | 建立使用者輔助配件包、異常金流一鍵掃描、一鍵優化、白話引導、無障礙、維修交接與驗收規格 | 使用者本輪需求；VVN01 MoneyFlowEngine 服務目錄；PDS／UKRD／UDE 架構文件 | REQUESTED / ARCHITECTURE BASELINE |
+
+## 10. Language & Context 語言語境整合（V1.0.1補充）
+
+UAP 的白話引導、專業詞彙解釋、錯誤提示、風險說明與查證步驟，必須使用 Language & Context Engine 提供的經審查詞彙及受控句型。完整架構見 [PDS 語言語境資料庫與詞彙詞句治理架構 V1.0](PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.0.md)。
+
+整合要求：
+- 原始案件用語、標準詞彙、白話解釋及系統生成句必須分欄呈現，不能混成同一來源。
+- 保留原文、說話者、引用、否定、時間、案件階段與語境；無法確定者標 UNKNOWN。
+- 句型不得把「可能／疑似／聲稱／待查」改寫為確定事實。
+- 使用者可選擇專業／白話模式；不得因方言、錯字、語言能力或表達習慣推定可信度或個人能力。
+- 個人語言偏好只供該使用者介面使用，不得自動成為案件語料或跨使用者訓練資料。
+- LCExt 不可改變 MoneyFlowEngine 分析結果、五證狀態、Confidence／Risk／Routing 或 JudgeEngine。
+
+狀態：Language & Context 架構已登錄；Engine／DB／API／UAP UI 尚未實作或驗證。
