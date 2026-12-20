@@ -1,6 +1,7 @@
 package com.vvn01.ude.authorization;
 
 import com.vvn01.ude.common.DomainException;
+import com.vvn01.ude.contract.ExchangeEnvelope;
 import java.time.Instant;
 
 /** Human approval bound to an exact payload, purpose, recipient and action scope. */
@@ -43,6 +44,23 @@ public record ScopedApproval(
         if (!purposeCode.equals(purpose) || !payloadDigest.equals(digest)
                 || !recipientSystemId.equals(recipient) || !actionClass.equals(action)) {
             throw new DomainException("UDE-DOM-007", "Approval scope does not match requested handoff");
+        }
+    }
+
+    /**
+     * Checks the approval dimensions directly derivable from an exchange envelope.
+     * Action-class and policy-specific constraints remain the policy adapter's duty.
+     */
+    public void assertMatchesExchange(ExchangeEnvelope envelope, Instant now) {
+        if (envelope == null || !isValidAt(now)) {
+            throw new DomainException("UDE-DOM-008",
+                    "Approval is missing, expired, revoked or not yet effective");
+        }
+        if (!purposeCode.equals(envelope.purposeCode())
+                || !payloadDigest.equals(envelope.payloadIntegrity().digestHex())
+                || !recipientSystemId.equals(envelope.consumerSystemId())) {
+            throw new DomainException("UDE-DOM-007",
+                    "Approval purpose, payload digest or recipient does not match exchange");
         }
     }
 
