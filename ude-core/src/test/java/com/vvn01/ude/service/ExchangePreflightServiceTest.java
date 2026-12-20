@@ -316,4 +316,22 @@ class ExchangePreflightServiceTest {
     }
 
 
+    @Test
+    void technicalPreflightFailurePreventsAuthorizationPolicyEvaluation() {
+        ExchangePreflightService service = new ExchangePreflightService(
+                (id, version) -> true,
+                ignored -> { throw new IllegalStateException("schema unavailable"); },
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                ignored -> true,
+                (env, approval, at) -> fail(
+                        "Authorization policy must not run after technical preflight failure"));
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+        assertFalse(result.readyForHandoff());
+        assertFalse(result.authorizationAccepted());
+        assertTrue(result.blockers().contains("SCHEMA_VALIDATION_FAILED"));
+        assertTrue(result.blockers().contains(
+                "AUTHORIZATION_NOT_EVALUATED_PREREQUISITE_FAILED"));
+    }
+
+
 }
