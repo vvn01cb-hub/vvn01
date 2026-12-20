@@ -16,6 +16,7 @@ import java.time.format.DateTimeParseException;
 import java.util.HexFormat;
 import java.util.Iterator;
 import java.util.Set;
+import java.util.regex.Pattern;
 
 /**
  * Strict v1 JSON boundary codec. It parses and maps envelopes only; it does not
@@ -23,7 +24,7 @@ import java.util.Set;
  * persist idempotency, or dispatch exchanges.
  */
 public final class ExchangeEnvelopeJsonCodec {
-    private static final Set<String> ENVELOPE_FIELDS = Set.of(
+    private static final int MAX_JSON_CHARS = 1_048_576;\n    private static final Pattern RFC3339_OFFSET = Pattern.compile(\n            "^\\\\d{4}-\\\\d{2}-\\\\d{2}T\\\\d{2}:\\\\d{2}:\\\\d{2}(\\\\.\\\\d+)?(Z|[+-]\\\\d{2}:\\\\d{2})$");\n    private static final Set<String> ENVELOPE_FIELDS = Set.of(
             "contractId", "schemaVersion", "exchangeId", "correlationId",
             "idempotencyKey", "createdAt", "expiresAt", "producerSystemId",
             "consumerSystemId", "purposeCode", "classificationCode",
