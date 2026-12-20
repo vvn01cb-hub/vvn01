@@ -7,13 +7,15 @@ libraries and transport frameworks.
 ## Implemented
 
 - Encode and decode the v1 `ExchangeEnvelope` JSON representation.
+- Execute the Draft 2020-12 JSON Schema bundled in `ude-core` before domain mapping.
+- Keep the JSON Schema validator dependency isolated to this adapter; `ude-core` remains framework-neutral.
 - Reject duplicate object member names.
 - Reject unknown fields and non-object envelope/integrity values.
 - Enforce required nonblank string fields through mapping and domain constructors.
 - Require explicit RFC 3339 timestamp offsets and validate the timestamp shape.
 - Enforce a 1 Mi-character JSON document limit.
 - Enforce lowercase hexadecimal digest lengths and algorithm-specific byte lengths.
-- Unit tests cover round-trip mapping and malformed boundary inputs.
+- Unit tests cover round-trip mapping, schema rejection cases, domain invariants, and malformed boundary inputs.
 
 ## Not implemented
 
