@@ -162,8 +162,8 @@ class EngineContractSmokeTests {
 
         var decision = new JudgeEngine(new RoutingEngine(), new ConfidenceEngine()).judge(matrix);
 
-        assertThat(decision.routing()).isEqualTo("AUTO");
-        assertThat(decision.decision()).isEqualTo("AUTO_REVIEW");
+        assertThat(decision.routing()).isEqualTo("HUMAN_REVIEW");
+        assertThat(decision.decision()).isEqualTo("VERIFY");
         assertThat(decision.riskScore()).isZero();
         assertThat(decision.confidenceScore()).isEqualTo(50);
     }
