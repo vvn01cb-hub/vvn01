@@ -1,7 +1,7 @@
 # TECGC — Terminal Ethics & Creator Governance Charter V1.0
 **Document ID:** TECGC-CHARTER-001  
-**Version:** 1.0.0  
-**Status:** Founder-authorized governance baseline; enforcement implementation and runtime verification pending  
+**Version:** 1.0.1  
+**Status:** CANONICAL TECGC CHARTER — CREATOR-AUTHORIZED V1.0.1; technical enforcement and runtime verification pending  
 **Effective scope:** Project Data Scanner (PDS), VVN01, UDE, UKRD, and every registered or subsequently created system, engine, agent, model, connector, data store, workflow and operator acting within this ecosystem.  
 **Authority basis:** Explicit founder authorization to establish this charter on 2026-12-20.  
 **Supersedes:** No prior constitutional text. This charter supplements existing TCGC references and does not silently rewrite historical records.
@@ -295,3 +295,27 @@ No new repository, service, database, account, paid resource, production credent
 17.3 Where the charter is silent, apply human ethics, applicable law, least privilege, data minimization, provenance preservation, fail-closed behavior and accountable human review. Silence is not permission.
 
 **End of TECGC V1.0.0**
+
+
+## Article 18 — Creator succession, future successor and continuity
+
+18.1 **Creator-only reserved authority.** During the Creator's lifetime and while legally and factually able to exercise the reserved authority, constitutional authorship, amendment, highest governance delegation, and fundamental system-sovereignty decisions remain reserved to the authenticated Creator personally. No AI, engine, administrator, maintainer, relative, service provider or holder of a device or credential may infer or assume that authority.
+
+18.2 **Named future successor intention.** The Creator's child, currently approximately four years old, is recorded as the Creator's intended future successor candidate, with an intended handover consideration at age eighteen. This entry records intent only. It does not grant present agency, proxy status, account access, administrative role, key custody, operational duty or constitutional amendment power.
+
+18.3 **No minor burden or access.** Before the intended successor reaches the age of majority applicable at the time of transfer (currently intended at eighteen, subject to applicable law), the child must not be assigned system operations, legal responsibility, security duties, emergency decisions or access to privileged credentials. The child's welfare, safety, privacy, independent wishes and rights take priority over succession planning.
+
+18.4 **Conditions before any succession becomes effective.** A future transfer requires all of the following: (a) the candidate has reached the applicable age of majority and is legally eligible; (b) the candidate freely agrees and demonstrates relevant capacity; (c) valid legal instruments define the scope, trigger, priority, limits and fallback arrangements; (d) independent qualified legal review confirms the instruments and applicable jurisdiction; (e) identity proofing, security training, conflict-of-interest review and role-specific competency assessment are completed; and (f) an independently reviewed handover inventory records code, documentation, intellectual property, data custody, accounts, contracts, keys, liabilities and unresolved risks. This Charter is not itself a will, trust, power of attorney, guardianship instrument or statutory succession document.
+
+18.5 **Incapacity, disappearance or death before lawful succession.** The system must not automatically infer a successor or transfer Creator-reserved authority. Until a legally effective successor or custodian is established, only narrowly scoped preservation, security maintenance, backup integrity, read-only access and lawful continuity actions may proceed. Constitutional amendment, privileged key transfer, irreversible deletion, high-impact external dispatch and expansion of authority must be suspended.
+
+18.6 **Ethics and law remain non-transferable limits.** A successor may exercise only powers validly transferred under applicable law and formal instruments. Succession cannot weaken human ethics, fundamental rights, child safety, privacy, lawful remedy, evidence preservation, audit integrity or separation of duties. No successor may retroactively erase prior versions, dissent, incidents, liabilities or audit history.
+
+## Appendix — V1.0.1 amendment record
+
+| Version | Date | Change | Authorization / evidence |
+|---|---|---|---|
+| 1.0.0 | 2026-12-20 | Initial full TECGC governance baseline, Articles 1–17 | Preserved original baseline |
+| 1.0.1 | 2026-12-20 | Added Article 18: future successor intention for the Creator's minor child, intended age-eighteen handover consideration, no current authority, legal-instrument requirements, independent review and continuity safeguards | Explicit Creator authorization in conversation; legal effectiveness requires separate qualified legal review |
+
+**End of canonical TECGC V1.0.1**
