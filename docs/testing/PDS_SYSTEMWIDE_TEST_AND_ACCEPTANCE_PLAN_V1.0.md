@@ -174,4 +174,4 @@
 | 1.0.0 | 2026-12-20 | 建立 VVN01、UDE、PDS、UKRD、NIRA、外部系統、跨系統與跨平台測試補正及驗收順序 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
 | 1.0.1 | 2026-12-20 | 加入 PDS Universal-Plus connector／parser／fingerprint／provenance 測試工作包及來源回收差異 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
 | 1.0.2 | 2026-12-20 | 更新 UDE 最新 CI #208 成功與 VVN01 CI #144 待完成狀態 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
-| 1.0.3 | 2026-12-20 | 更正 VVN01 CI #144 已取消、最新 HEAD 尚無 workflow run 的狀態 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
+| 1.0.3 | 2026-12-20 | 更正 VVN01 CI #144 已取消、最新 HEAD 尚無 workflow run 的狀態 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |\n| 1.0.4 | 2026-12-20 | 新增 UAP 一鍵金流線索掃描、易用性、無障礙、隱私及外部查證驗收工作包 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
