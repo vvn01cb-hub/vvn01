@@ -60,3 +60,16 @@ A production audit adapter MUST:
 The current service verifies only the chain segment supplied to it, and expects that segment to begin at sequence 1 with the genesis hash. It cannot detect deletion of a valid suffix or whole-chain rollback without an independently protected checkpoint or signed chain head. Even with a signed checkpoint, coordinated rollback remains undetectable unless the checkpoint's latest-version claim is independently anchored.
 
 The hash service does NOT provide persistent append-only storage, access control, checkpoint signing, trusted timestamps, key management, independent monotonic state or distributed concurrent-writer coordination. The checkpoint verifier can validate a supplied signature through its port, but does not create or securely store checkpoints or prove that the returned checkpoint is globally latest. These components are not proof of tamper resistance without production adapters and independent controls.
+
+
+## Payload integrity adapter boundary
+
+The core defines `PayloadBytesResolverPort` for retrieving actual bytes associated with an exact `ExchangeEnvelope`. The JSON adapter provides `ResolvedPayloadIntegrityVerifier`, which:
+
+- passes the complete envelope to the resolver so the implementation can enforce exact exchange and payload-reference binding;
+- fails closed when bytes are unavailable or empty;
+- requires the injected canonicalizer's exact versioned profile to match the envelope metadata;
+- delegates canonicalization and digest recomputation to `PayloadDigestVerifier`;
+- returns true only when the recomputed digest matches the declared digest.
+
+The resolver is an SPI only. No concrete object-store/database resolver or access-control implementation is included. The canonicalizer must be a conforming implementation of the declared profile; the test identity canonicalizer is only a test fixture and MUST NOT be used as a production canonical JSON implementation. A matching digest proves byte-level consistency with the supplied digest metadata, not producer identity, authorization, provenance or factual truth.
