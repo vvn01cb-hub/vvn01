@@ -19,8 +19,8 @@ public record HandoffReceipt(
         require(recipientSystemId, "recipientSystemId");
         require(receiptReference, "receiptReference");
         if (receivedAt == null) throw new DomainException("UDE-DOM-009", "receivedAt is required");
-        if (processingSucceeded && (processingReference == null || processingReference.isBlank()
-                || processingCompletedAt == null)) {
+        if (processingReference != null) require(processingReference, "processingReference");
+        if (processingSucceeded && (processingReference == null || processingCompletedAt == null)) {
             throw new DomainException("UDE-DOM-009", "Successful processing requires completion evidence");
         }
         if (processingCompletedAt != null && processingCompletedAt.isBefore(receivedAt)) {
