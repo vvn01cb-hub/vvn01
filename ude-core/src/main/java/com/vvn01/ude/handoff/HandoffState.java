@@ -1,0 +1,15 @@
+package com.vvn01.ude.handoff;
+
+public enum HandoffState {
+    VALIDATION_PENDING,
+    BLOCKED,
+    REJECTED,
+    QUARANTINED,
+    DISPATCH_PENDING,
+    DISPATCHED,
+    RECEIPT_CONFIRMED,
+    PROCESSING_CONFIRMED,
+    PROCESSING_FAILED,
+    EXPIRED,
+    CANCELLED
+}
