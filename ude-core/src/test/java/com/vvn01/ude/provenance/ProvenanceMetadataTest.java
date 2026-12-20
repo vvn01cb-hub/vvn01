@@ -17,8 +17,7 @@ class ProvenanceMetadataTest {
 
     @Test
     void suppliedSourceDoesNotBecomeVerifiedWithoutAssessment() {
-        SourceReference source = new SourceReference(
-                "source-1", "USER_PROVIDED", "ref-1", "sha256:abc", Instant.EPOCH);
+        SourceReference source = new SourceReference("source-1", "USER_PROVIDED", "collector-1");
         ProvenanceMetadata metadata = new ProvenanceMetadata(
                 List.of(source), "USER_SUBMISSION", Instant.EPOCH, List.of(), List.of());
 
@@ -32,15 +31,14 @@ class ProvenanceMetadataTest {
         ProvenanceMetadata metadata = new ProvenanceMetadata(
                 sources, "IMPORT", Instant.EPOCH, transformations, List.of());
 
-        sources.add(new SourceReference(
-                "source-2", "USER_PROVIDED", "ref-2", "sha256:def", Instant.EPOCH));
+        sources.add(new SourceReference("source-2", "USER_PROVIDED", "collector-2"));
         assertTrue(metadata.sources().isEmpty());
         assertThrows(UnsupportedOperationException.class,
                 () -> metadata.sources().add(new SourceReference(
-                        "source-3", "USER_PROVIDED", "ref-3", "sha256:ghi", Instant.EPOCH)));
+                        "source-3", "USER_PROVIDED", "collector-3")));
         assertThrows(UnsupportedOperationException.class,
                 () -> metadata.transformations().add(new TransformationRecord(
-                        "TRANSFORM_1", "1.0", "actor-1", Instant.EPOCH,
-                        "input-ref", "output-ref", "evidence-ref")));
+                        "process-1", "NORMALIZE", Instant.EPOCH,
+                        "input-digest-ref", "output-digest-ref")));
     }
 }
