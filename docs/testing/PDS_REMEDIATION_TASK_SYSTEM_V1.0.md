@@ -126,8 +126,145 @@ Not implemented:
 
 These remain explicit future tasks and must not be presented as active features.
 
-## 9. Revision history
+
+## 10. MVP Scope Lock — Article 15 / 16 constrained remediation
+
+**Status:** ACTIVE SCOPE FREEZE — 2026-12-20
+
+This remediation window is restricted to the existing VVN01 and UDE remediation branches:
+- VVN01: `work/pds-vvn01-parallel-remediation-2026-12-20`
+- UDE: `work/pds-ude-parallel-remediation-2026-12-20`
+
+No new system, engine family, repository, service, database, external account, paid resource, production credential, certificate, KMS/HSM or production deployment is authorized by this scope lock. Do not expand other registered governance, security, learning or ecosystem systems; keep them recorded as NOT_FOUND / NOT_IN_SCOPE and do not implement them in this remediation window.
+
+The governing Article 15 requirements are mandatory:
+- Maintain separate requirement, implementation, verification, deployment and runtime states.
+- A document, commit, build, unit test, mock or prior SHA is not proof of end-to-end enforcement.
+- Every status claim must cite exact source path, branch, commit, test evidence and CI run; deployment/runtime claims additionally require environment evidence.
+- Unresolved high-risk gaps remain blockers; never report them as protected or complete.
+
+Article 16 mandatory implementation priorities are mapped into the existing VVN01/UDE work only. This scope lock does not authorize new infrastructure or production release.
+
+## 11. MVP work breakdown — executable work vs human approval
+
+### 11.1 VVN01 P0 — decision integrity (V-24 / V-26 / Routing)
+
+**User-approved acceptance expectations for this MVP:**
+1. Text claims such as “official website”, “official app” or “official announcement” cannot clear source Unknown or create a risk reduction.
+2. Unverified, observed-only, user-supplied or non-independent evidence cannot contribute to Confidence.
+3. LOW-risk cases cannot route to AUTO when confidence is below the existing threshold, evidence coverage is incomplete, independent counter-evidence is insufficient, or decision context is absent.
+4. Quoted, negated, hypothetical and third-party claims remain unverified without trusted verifier evidence.
+
+**Current source observation at VVN01 `78c29cb139d64f06001957f44e454d3fd622acd6`:**
+- `UnknownEngine` always retains “真實官方來源尚未確認”; a phrase in user text is not source authentication.
+- `CounterEvidenceEngine` marks all text-derived findings as insufficient independent counter-evidence; RiskEngine therefore does not apply the -8 counter-evidence reduction from text-only claims.
+- `ConfidenceEngine` accepts only VERIFIED + independentlyVerified items from OFFICIAL or INDEPENDENT source types.
+- `RoutingEngine` retains the current 70 confidence threshold, requires 100 evidence coverage and sufficient independent counter-evidence for LOW-risk AUTO; the compatibility entry point without context fails closed.
+- V-24 has 4 active tests; V-26 has 7 active tests; Routing has direct boundary tests.
+
+**Verification state:** At `78c29cb139d64f06001957f44e454d3fd622acd6`, Maven ran 96 tests with 1 failure in ESIVS catalog assertion; V-24/V-26/Routing suites themselves passed. Failure cause: catalog gate expected 3 and 1 disabled tests although both suites are now active. Test-only correction committed as `ccb4f03030017aade65fbdd1f0aed951bfbed310`; exact-commit CI run 50620201271 was queued when this register was updated. Do not report it passed until the run completes.
+
+**Frozen policy boundary:** Keep the current numeric AUTO threshold at 70 for this MVP. No threshold, weight, Five Evidence, Three Lens, Risk, Routing or Judge semantic change without separate explicit approval.
+
+### 11.2 VVN01 P0 — tenant and resource authorization
+
+**Executable work:**
+- Add synthetic-principal negative tests for cross-user, cross-tenant, cross-case and insufficient-role reads/writes.
+- Cover case, event, audit, attachment, export and terminal ingress paths.
+- Deny by default and avoid revealing whether another tenant's case exists.
+- Propagate one trusted authorization context across API and terminal entry points.
+
+**Human approval blockers:**
+- Trusted identity issuer and immutable subject claim.
+- Tenant membership and multi-tenant user semantics.
+- Role matrix and service-account permissions.
+- Legacy case/event ownership reconciliation.
+- Retention, legal hold, export, delegation and ownership-transfer policy.
+
+No ownership may be inferred from caseId, IP, channel or request body. Do not perform production identity-provider connection, production migration, owner backfill or deployment.
+
+### 11.3 VVN01 P1 — concurrent request idempotency
+
+**Executable work:**
+- Real JDBC integration tests for concurrent first requests, identical retries, conflicting payload reuse, timeout/unknown outcome, transaction rollback and restart.
+- Guarantee one canonical durable result and prevent duplicate/overwritten event and audit side effects.
+- Use deterministic concurrency coordination rather than timing-only tests.
+
+**Human decision blocker:** Confirm idempotency key tuple, retention and conflict semantics before schema is fixed. Do not assume caseId is globally unique across tenants.
+
+### 11.4 VVN01 P1 — Docker Compose production-profile activation
+
+**Executable work:**
+- Production profile must be explicit and non-default.
+- Automated config validation must show local/test mode does not silently activate production settings.
+- Missing required production secrets/config must fail closed.
+- Document safe validation commands only.
+
+**Boundary:** Configuration validation only; no deployment, real credential insertion or production service start.
+
+### 11.5 UDE P1 — signed audit checkpoint
+
+**Executable work:**
+- Verify checkpoint store and signature-verifier ports are backed by real test adapters, not only mocks.
+- Test valid/invalid signature, altered checkpoint, wrong key ID, checkpoint rollback, tail deletion and store outage.
+- Fail closed on missing checkpoint or verifier failure.
+
+**Human approval blockers:** Signature format/algorithm, trust root, key custody, rotation/revocation and independent checkpoint-store boundary. No KMS/HSM or new service is authorized.
+
+### 11.6 UDE P1 — atomic handoff idempotency
+
+**Executable work:**
+- Implement and integration-test a durable `HandoffIdempotencyStore` adapter within the existing UDE modules.
+- Test atomic uniqueness, identical duplicate, changed-fingerprint conflict, concurrent duplicate, restart, multi-instance, rollback and replay.
+- No dispatch before durable claim; ambiguous outcome requires reconciliation.
+
+**Human approval blocker:** Key tuple, retention, expiry and retry/reconciliation semantics.
+
+### 11.7 UDE P1 — quarantine custody and isolation
+
+**Executable work:**
+- Confirm concrete durable `QuarantineRepository` implementation; interface-only is not completion.
+- Test persistence across restart, immutable custody event sequence, tenant/recipient isolation, unauthorized release, retention/legal-hold state, release approval, tamper and recovery.
+- Persistence failure blocks protected handoff.
+
+**Human approval blockers:** Tenant identity source, custody roles, retention/legal hold and release authority.
+
+## 12. MVP PRTS issue mapping
+
+| Work | Class | Issue |
+|---|---|---|
+| V-24 / V-26 active regression and policy acceptance | P0 decision integrity | [#5](https://github.com/vvn01cb-hub/vvn01/issues/5) |
+| VVN01 tenant/resource authorization | P0 security boundary | [#8](https://github.com/vvn01cb-hub/vvn01/issues/8) |
+| VVN01 concurrent request idempotency | P1 executable code/tests + key policy gate | [#10](https://github.com/vvn01cb-hub/vvn01/issues/10) |
+| UDE signed audit checkpoint | P1 executable tests + cryptographic approval gate | [#11](https://github.com/vvn01cb-hub/vvn01/issues/11) |
+| UDE durable handoff idempotency | P1 executable code/tests + key semantics gate | [#12](https://github.com/vvn01cb-hub/vvn01/issues/12) |
+| UDE quarantine custody/isolation | P1 executable tests + custody policy gate | [#13](https://github.com/vvn01cb-hub/vvn01/issues/13) |
+| VVN01 Compose explicit production profile | P1 configuration/test | [#14](https://github.com/vvn01cb-hub/vvn01/issues/14) |
+
+All listed issues remain OPEN. No issue is closed by this plan update.
+
+## 13. Reproducible execution protocol for 8 GB RAM macOS
+
+1. Run one repository/module test workload at a time; do not run VVN01 and UDE heavy builds concurrently.
+2. Pin the branch and exact commit before every run; record Java version, Gradle/Maven wrapper, Docker version, OS/architecture and test command.
+3. Save sanitized stdout/stderr, test reports and CI run URL under the exact commit record. Never include secrets or raw personal data.
+4. After any source change, re-read branch HEAD and run tests against that exact SHA. A result from a parent SHA does not certify the child SHA.
+5. Sequence local execution: targeted test → module suite → repository suite → Compose config validation → CI. Stop at first failure and preserve its log before proceeding.
+6. Record resource constraints, exit code, elapsed time and whether a process was cancelled/OOM-killed.
+7. No local test or Docker build implies deployment or runtime health.
+
+## 14. Current baseline evidence and blockers
+
+- VVN01 `78c29cb139d64f06001957f44e454d3fd622acd6`: CI run 50620096453 FAILED in Maven because the ESIVS gate still expected disabled V-24/V-26 tests. The V-24/V-26/Routing test classes reported no failures in that run.
+- VVN01 `ccb4f03030017aade65fbdd1f0aed951bfbed310`: test-only ESIVS expectation correction; CI run 50620201271 was QUEUED at register update. Verification remains NOT_TESTED / PENDING for this exact SHA until run completion.
+- UDE `1722cd1a8c9ab7cf292c0d246185bb9cb0486672`: CI run 50611893788 completed SUCCESS for UDE core and JSON adapter suites. This certifies that exact commit's existing tests only; it does not certify real persistence adapters or production cryptographic key custody.
+- UDE source audit: `AuditCheckpointStore`, `AuditCheckpointSignatureVerifier`, `HandoffIdempotencyStore` and `QuarantineRepository` are ports. The inspected tree contains core policy/services and tests, but no concrete durable adapters for these ports. Existing idempotency tests use lambda stores; audit-chain unit tests validate hash-chain segments, not external signed checkpoint persistence. These remain NOT_IMPLEMENTED / BLOCKED pending approved adapter contracts.
+- VVN01 tenant-scoped case/event repositories and ownership checks remain NOT_IMPLEMENTED.
+- VVN01 concurrent InputCenter flow currently performs read-before-analysis-before-save; it is not demonstrated as an atomic idempotent operation.
+
+## 15. Revision history
 
 | Version | Date | Change |
 |---|---|---|
 | 1.0.0 | 2026-12-20 | Establish PRTS ownership, issue-backed work queue, lifecycle, evidence contract, closure gates and initial seven remediation tasks |
+| 1.1.0 | 2026-12-20 | Freeze MVP to existing VVN01/UDE remediation branches; map Article 15/16 boundaries; split executable code/tests from human approval gates; add concurrency, signed audit, quarantine, Compose and reproducibility work items |
