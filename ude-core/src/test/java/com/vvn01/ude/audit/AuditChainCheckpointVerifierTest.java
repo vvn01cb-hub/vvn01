@@ -152,7 +152,9 @@ class AuditChainCheckpointVerifierTest {
                 Instant.parse("2026-12-20T00:02:00Z"), "evidence-2");
         AuditChainLink firstLink = integrity.createLink(1, first, integrity.genesisHash());
         AuditChainLink secondLink = integrity.createLink(2, second, firstLink.entryHash());
-        AuditChainCheckpoint trustedFullHead = checkpoint(secondLink);
+        AuditChainCheckpoint trustedFullHead = new AuditChainCheckpoint(
+                secondLink.sequence(), secondLink.entryHash(), "audit-key-1",
+                Instant.parse("2026-12-20T00:03:00Z"), new byte[]{1, 2, 3});
         AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
                 integrity, () -> trustedFullHead, ignored -> true);
 
