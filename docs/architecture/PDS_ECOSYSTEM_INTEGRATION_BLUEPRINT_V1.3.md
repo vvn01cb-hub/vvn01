@@ -10,7 +10,7 @@
 
 1. Project Data Scanner (PDS) is the integration governance and coordination core: registry, capability catalogue, dependency graph, contract catalogue, provenance, integration planning, acceptance ledger and gap tracking.
 2. PDS is not a universal superuser, final judge, owner of every database, or substitute for specialist systems.
-3. Human ethical authority and accountable human approval remain supreme for consequential decisions. TCGC defines the common constitutional and policy baseline.
+3. Human ethical authority and accountable human approval remain supreme for consequential decisions. TECGC defines the common constitutional and policy baseline.
 4. NIRA interprets intent, decomposes tasks, discovers capabilities, plans collaboration and monitors execution. It cannot grant authority, approve high-impact actions, override specialist judgment or bypass human approval.
 5. Each independent system owns its code, data lifecycle, identity, permissions, secrets, version, CI, runtime, backup/recovery and acceptance.
 6. VVN01 remains the anti-scam evidence-analysis and judgment product. Its internal engines remain in one controlled judgment boundary unless an approved extraction decision exists. RiskEngine and RoutingEngine are independent system-level boundaries, with transitional in-repository implementations allowed.
@@ -23,7 +23,7 @@
 
 ### Layer A — Human and constitutional governance
 - Human Ethics Governance / accountable human decision owner / dual approval where required.
-- TCGC: Founder Intent, immutable policy/version registry, integrity/signature checks, authority boundaries, anti-tampering, recovery protection and governance history.
+- TECGC: Founder Intent, immutable policy/version registry, integrity/signature checks, authority boundaries, anti-tampering, recovery protection and governance history.
 - I&A: identity, role, scoped approvals, revocation, separation of duties and approval evidence.
 - KMS/KV: key custody, signing, rotation, revocation and recovery; private keys are not stored in ordinary databases.
 
@@ -72,7 +72,7 @@
 ```text
                  HUMAN ETHICS / ACCOUNTABLE APPROVAL
                                |
-                              TCGC
+                              TECGC
                                |
                 +--------------+--------------+
                 |                             |
