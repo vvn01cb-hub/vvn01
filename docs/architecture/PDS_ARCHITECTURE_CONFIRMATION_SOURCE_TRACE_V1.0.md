@@ -61,6 +61,8 @@ VVN01 與 UDE 目前仍在同一 GitHub repository 的不同分支；分支隔�
 旁接學習品質：Learning / Simulation / Evaluation / QA
 ```
 
+標準資料治理方向明確為 **PDS → UDE → VVN01**：PDS 負責發現／解析／指紋／正規化／來源追溯；UDE 負責契約、來源、完整性、授權與受控交接；VVN01 只依自身專業政策處理經核准的輸入。NIRA 可協調，不得授權高風險操作或繞過 UDE／人工核准。
+
 此圖是責任與資料流架構，不代表所有連線已在執行環境建立。
 
 ## 3. PDS：已確認的 Universal-Plus 核心模組
