@@ -48,6 +48,9 @@ public final class ExchangeEnvelopeJsonCodec {
         if (json == null || json.isBlank()) {
             throw invalid("JSON document is required");
         }
+        if (json.length() > MAX_JSON_CHARS) {
+            throw invalid("JSON document exceeds the configured size limit");
+        }
         try {
             JsonNode root = mapper.readTree(json);
             requireObject(root, "envelope");
@@ -139,6 +142,9 @@ public final class ExchangeEnvelopeJsonCodec {
 
     private static Instant timestamp(JsonNode node, String field) {
         String value = text(node, field);
+        if (!RFC3339_OFFSET.matcher(value).matches()) {
+            throw invalid(field + " must be RFC 3339 with an explicit UTC offset");
+        }
         return OffsetDateTime.parse(value).toInstant();
     }
 
