@@ -13,7 +13,7 @@ class TrustRecordTest {
         TrustRecord record = new TrustRecord(
                 new ExchangeId("exchange-1"),
                 TrustState.SOURCE_VERIFIED,
-                TrustState.INCOMPLETE,
+                TrustState.CONTENT_VALIDATED,
                 TrustState.UNKNOWN,
                 TrustState.DISPUTED,
                 TrustState.UNKNOWN,
@@ -21,7 +21,7 @@ class TrustRecordTest {
                 "policy-1", "assessor-1", Instant.EPOCH, Instant.EPOCH.plusSeconds(60));
 
         assertEquals(TrustState.SOURCE_VERIFIED, record.sourceIdentityState());
-        assertEquals(TrustState.INCOMPLETE, record.contentValidationState());
+        assertEquals(TrustState.CONTENT_VALIDATED, record.contentValidationState());
         assertEquals(TrustState.UNKNOWN, record.authorizationState());
         assertEquals(TrustState.DISPUTED, record.disputeState());
         assertEquals(TrustState.UNKNOWN, record.humanApprovalState());
