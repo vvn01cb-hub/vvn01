@@ -37,8 +37,9 @@ public final class AuditChainIntegrityService {
         if (sequence < 1) {
             throw new IllegalArgumentException("UDE-AUDIT-001: sequence must be positive");
         }
-        String entryHash = hash(canonicalBytes(sequence, event, previousEntryHash));
-        return new AuditChainLink(sequence, event.eventId(), previousEntryHash,
+        String normalizedPreviousHash = previousEntryHash.toLowerCase(java.util.Locale.ROOT);
+        String entryHash = hash(canonicalBytes(sequence, event, normalizedPreviousHash));
+        return new AuditChainLink(sequence, event.eventId(), normalizedPreviousHash,
                 entryHash, CANONICALIZATION_VERSION);
     }
 
