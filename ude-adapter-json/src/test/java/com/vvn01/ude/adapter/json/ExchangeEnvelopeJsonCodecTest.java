@@ -7,6 +7,7 @@ import com.vvn01.ude.contract.ExchangeEnvelope;
 import com.vvn01.ude.identity.ExchangeId;
 import com.vvn01.ude.integrity.PayloadIntegrity;
 import java.time.Instant;
+import java.io.IOException;
 import org.junit.jupiter.api.Test;
 
 class ExchangeEnvelopeJsonCodecTest {
@@ -113,6 +114,34 @@ class ExchangeEnvelopeJsonCodecTest {
                 "\"expiresAt\":\"2026-12-20T01:00:00Z\"",
                 "\"expiresAt\":\"2026-12-20T00:00:00Z\"");
         assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
+    private String fixture(String name) throws IOException {
+        try (var input = getClass().getResourceAsStream("/wire/v1/" + name)) {
+            assertNotNull(input, "Missing fixture: " + name);
+            return new String(input.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+        }
+    }
+
+    @Test
+    void acceptsValidVersionedWireFixture() throws IOException {
+        assertNotNull(codec.decode(fixture("valid-envelope.json")));
+    }
+
+    @Test
+    void rejectsInvalidVersionedWireFixtures() throws IOException {
+        String[] invalidFixtures = {
+                "invalid-missing-required-field.json",
+                "invalid-unknown-field.json",
+                "invalid-digest-length.json",
+                "invalid-timestamp-no-offset.json",
+                "invalid-same-producer-consumer.json",
+                "invalid-expiry-before-created.json"
+        };
+        for (String name : invalidFixtures) {
+            assertThrows(IllegalArgumentException.class,
+                    () -> codec.decode(fixture(name)), name);
+        }
     }
 
 }
