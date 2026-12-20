@@ -5,7 +5,7 @@
 - 狀態：APPROVED PLAN / EXECUTION EVIDENCE PENDING
 - 適用範圍：PDS、VVN01、UDE、UKRD、NIRA、全部登錄獨立系統、外部介面與跨平台環境
 - 治理依據：TECGC V1.0.1
-- 架構來源：[PDS 全系統架構確認與原始資料追溯 V1.0](../architecture/PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)
+- 架構來源：[PDS 全系統架構確認與原始資料追溯 V1.0.1](../architecture/PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)
 
 ## 1. 驗收原則
 
@@ -151,11 +151,11 @@
 | iOS | 待執行 | 待執行 | 待執行 | 待執行 | 待執行 | NOT_TESTED |
 | Cloud / container runtime | 待執行 | 待執行 | 待執行 | 待執行 | 待執行 | Docker build CI 不等於部署驗收 |
 
-## 10. 現有 CI 證據（基準）
+## 10. 現有 CI 證據（基準與最新分支狀態）
 
 - VVN01 commit 36f8bed031f94f9032d2a54a25eded32bef3be92：CI run 50611103049 completed success；Maven、Gradle、BootJar、Docker build 均成功。只代表該 commit。
 - UDE commit 18f0f641d219be850835be3cea3cc25fcdda7bd8：CI run 50609790592 completed success；Java17 core test/install、JSON adapter tests 成功。只代表該 commit。
-- 後續文件提交或原始碼變更必須重新查詢對應 commit 的 CI；不得沿用舊 run 宣稱新 HEAD 通過。
+- UDE 最新 remediation HEAD 1722cd1a8c9ab7cf292c0d246185bb9cb0486672：CI run 50611893788（#208）completed success，涵蓋 Java 17 core test/install 與 JSON adapter tests。\n- VVN01 最新 remediation HEAD 659225d94ab7f5c724b1310bf99ff937e0b31241：CI run 50612929952（#144）當時為 pending/queued；未取得完成結果，不得宣稱最新 HEAD 通過。\n- 後續文件提交或原始碼變更必須重新查詢對應 commit 的 CI；不得沿用舊 run 宣稱新 HEAD 通過。
 
 ## 11. 本計畫不自動授權的事項
 
