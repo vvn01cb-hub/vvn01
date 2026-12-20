@@ -23,4 +23,20 @@ class TrustTransitionPolicyTest {
                 TrustState.REJECTED, TrustState.SOURCE_VERIFIED, "reviewer",
                 "SOURCE_CHECK_PASSED", "evidence-2", Instant.EPOCH));
     }
+
+    @Test
+    void everyTrustTransitionRequiresActorTimeReasonAndEvidence() {
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                TrustState.UNKNOWN, TrustState.SOURCE_VERIFIED, "validator",
+                "SOURCE_CHECK_PASSED", "evidence-3", null));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                TrustState.UNKNOWN, TrustState.SOURCE_VERIFIED, " ",
+                "SOURCE_CHECK_PASSED", "evidence-3", Instant.EPOCH));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                TrustState.UNKNOWN, TrustState.SOURCE_VERIFIED, "validator",
+                " ", "evidence-3", Instant.EPOCH));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                TrustState.UNKNOWN, TrustState.SOURCE_VERIFIED, "validator",
+                "SOURCE_CHECK_PASSED", " ", Instant.EPOCH));
+    }
 }
