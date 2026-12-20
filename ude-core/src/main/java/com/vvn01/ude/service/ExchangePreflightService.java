@@ -41,7 +41,14 @@ public final class ExchangePreflightService {
         Objects.requireNonNull(evaluatedAt, "evaluatedAt");
         List<String> blockers = new ArrayList<>();
 
-        if (!contracts.supports(envelope.contractId(), envelope.schemaVersion())) {
+        final boolean contractSupported;
+        try {
+            contractSupported = contracts.supports(envelope.contractId(), envelope.schemaVersion());
+        } catch (RuntimeException exception) {
+            blockers.add("CONTRACT_REGISTRY_UNAVAILABLE");
+            return new ExchangePreflightResult(false, null, null, false, blockers);
+        }
+        if (!contractSupported) {
             blockers.add("CONTRACT_UNSUPPORTED");
             return new ExchangePreflightResult(false, null, null, false, blockers);
         }
@@ -88,10 +95,17 @@ public final class ExchangePreflightService {
             blockers.add("AUTHORIZATION_REFERENCE_MISMATCH");
         } else {
             try {
-                authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
-                authorized = true;
+                approval.assertMatchesExchange(envelope, evaluatedAt);
             } catch (RuntimeException exception) {
-                blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+                blockers.add("AUTHORIZATION_SCOPE_MISMATCH");
+            }
+            if (!blockers.contains("AUTHORIZATION_SCOPE_MISMATCH")) {
+                try {
+                    authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
+                    authorized = true;
+                } catch (RuntimeException exception) {
+                    blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+                }
             }
         }
 
