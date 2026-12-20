@@ -65,6 +65,33 @@ HUMAN ETHICS / ACCOUNTABLE HUMAN APPROVAL
 
 This is a responsibility and trust-boundary map, not a claim that all boxes are deployed services.
 
+### 3.1 PDS Universal-Plus core module architecture
+
+The user-approved PDS 1.0 baseline is Universal-Plus: Files, Database, API, Code and Cloud sources; Java 17+, Spring Boot, Gradle, PostgreSQL target; Modular Monolith; Adapter + Domain Pack; read-only source discovery/intake by default; Anti-Scam is the first domain pack.
+
+The 16 core modules and package baselines are recorded in [PDS Universal-Plus Core Module Catalog V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md):
+
+1. Core — com.pds.core
+2. Discovery — com.pds.discovery
+3. Connectors — com.pds.connector
+4. Ingestion — com.pds.ingestion
+5. Parser — com.pds.parser
+6. Fingerprint — com.pds.fingerprint
+7. Normalizer — com.pds.normalizer
+8. Classifier — com.pds.classifier
+9. Relationship — com.pds.relationship
+10. Conflict — com.pds.conflict
+11. Version — com.pds.version
+12. Provenance — com.pds.provenance
+13. Integration — com.pds.integration
+14. Security — com.pds.security
+15. Reporting — com.pds.reporting
+16. Anti-Scam Domain Pack — com.pds.domain.antiscam
+
+The concrete capability index includes ProjectDiscovery, SourceRegistry, ConnectorManager, ArchiveScanner, IngestionEngine, ContentParser, SchemaDetector, FileFingerprint/SHA-256, DataNormalizer, DataClassifier, RelationshipEngine, ConflictDetector, MissingDataDetector, SourceTraceEngine, VersionEngine, IntegrationEngine and ScanReportEngine. These names are architecture-level capability declarations; implementation is not verified in this branch.
+
+PDS preserves original data and history, does not silently overwrite conflicts, and does not convert discovered content into VVN01 evidence automatically. The standard integration direction is PDS → UDE → VVN01. NIRA may coordinate discovery and task decomposition but cannot authorize high-impact operations or bypass UDE/human approval.
+
 ## 4. VVN01 anti-scam system
 
 ### 4.1 Required request and judgment flow
@@ -97,9 +124,9 @@ Confidence   Risk Engine (independent system boundary)
 
 RiskEngine and RoutingEngine are independent system-level engines by explicit founder decision. They must have separate responsibility, interface/contract, versioning, tests, authorization boundaries and eventual deployment ownership. Their existing Java classes may remain embedded as transitional adapters/implementations inside the VVN01 repository until a separately approved extraction plan, stable contract, failure policy and independent acceptance exist. Do not falsely report that separate services or repositories already exist.
 
-### 4.2 VVN01 internal computational modules
+### 4.2 VVN01 internal engines and output module
 
-These 16 remain internal VVN01 modules at the current architecture stage; each retains a separate responsibility and test surface:
+The current service catalogue contains 15 internal specialist/decision engines plus ResultGenerator as a distinct output module. Each retains a separate responsibility and test surface:
 
 1. FiveEvidenceEngine — 事證、源證、理證、心證、反證.
 2. ThreeLensEngine — 邏輯、犯罪心理、操控／行為意圖分析；不作人格診斷.
@@ -109,14 +136,14 @@ These 16 remain internal VVN01 modules at the current architecture stage; each r
 6. UnknownEngine — 缺失資訊、未驗證資訊與查證缺口.
 7. ConfidenceEngine — 證據支持、矛盾、未知覆蓋與信心評估.
 8. JudgeEngine — 整合分析結果並產生系統內部判斷.
-9. ResultGenerator — 輸出可解釋報告，不得改寫判斷或代替人工決定.
+9. ResultGenerator（output module; not counted as an engine）— 輸出可解釋報告，不得改寫判斷或代替人工決定。
 10. AttackChainEngine — 攻擊步驟及控制鏈分析.
 11. MoneyFlowEngine — 金流資訊整理；區分陳述、交易紀錄與獨立驗證資料.
 12. ScamTypeEngine — 詐騙類型分類.
 13. KeywordEngine — 關鍵訊號辨識；關鍵字不是證據.
 14. ReferenceCheckEngine — 來源參照及查證狀態檢查.
 15. VerificationActionEngine — 查證行動規劃；與 UnknownEngine 協作但保留獨立子責任、介面及測試.
-16. CoreOptimizationEngine — 輸入前置檢查、正規化及高價值訊號擷取；已在 VVN01 原始碼中找到 @Service 並由 JudgmentPipeline 呼叫，不得重新設計成不存在的引擎.
+15. CoreOptimizationEngine — 輸入前置檢查、正規化及高價值訊號擷取；已在 VVN01 原始碼中找到 @Service 並由 JudgmentPipeline 呼叫，不得重新設計成不存在的引擎。\n\n**Historical 18-engine count reconciliation:** 15 internal specialist/decision engines + RiskEngine + RoutingEngine + IntegrationIntegrityEngine = 18 named VVN01 engines. ResultGenerator is the report/output module and is not included in that 18-engine count. RiskEngine and RoutingEngine are independent system-level boundaries; IntegrationIntegrityEngine remains a VVN01-local integration adapter/engine pending exact UDE/Audit contract mapping. This reconciles the earlier user-approved 18-engine inventory without dropping ResultGenerator or double-counting modules.
 
 ### 4.3 VVN01 orchestration and adapters (not independent domain engines)
 
@@ -127,7 +154,7 @@ These 16 remain internal VVN01 modules at the current architecture stage; each r
 - SafetyGateway: 165 report preparation; user confirmation required; no automatic submission.
 - CargoAiGateway / NoopCargoAiGateway: optional assistive AI adapter; AI output cannot become evidence, risk override or verdict.
 - IntegrationLedgerService: VVN01-local application service; does not replace independently governed Audit & Compliance.
-- IntegrationIntegrityEngine: VVN01-local adapter/module pending a precise UDE/Audit contract mapping.
+- IntegrationIntegrityEngine: one of the historically named 18 VVN01 engines; currently a VVN01-local integration adapter/module pending precise UDE/Audit contract mapping. It is not a separately deployed domain service.
 
 ## 5. Independent system domains
 
