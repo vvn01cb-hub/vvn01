@@ -34,6 +34,14 @@ The core also defines:
 
 These are ports and verification orchestration only. No concrete key provider, signature algorithm, checkpoint signer, protected checkpoint store or rotation implementation is included. Anti-rollback protection is only as strong as the independent checkpoint store and trusted-key implementation.
 
+## Anti-rollback trust boundary
+
+The verifier treats the value returned by `AuditCheckpointStore.latestCheckpoint()` as the authoritative latest checkpoint. A valid signature proves that the checkpoint fields were signed by a trusted key; it does not prove that the returned checkpoint is the newest checkpoint ever issued.
+
+If an attacker can roll back or replace both the audit chain and the checkpoint store with an older, internally consistent chain/checkpoint pair, this core verifier alone cannot detect that coordinated rollback. The `signedAt` field is included in the signed payload and checked against event timestamps, but it is not an independently trusted timestamp or monotonic counter.
+
+A production checkpoint adapter MUST therefore provide an independent anti-rollback anchor, such as protected monotonic version state or an independently administered transparency/anchor service. It MUST reject stale checkpoint versions, detect checkpoint replacement, and define key rotation/revocation and recovery procedures. The anchor's trust and availability assumptions must be documented and tested. A database snapshot or backup under the same administrative and compromise boundary as the audit chain is not an independent anchor.
+
 ## Required production adapter protections
 
 A production audit adapter MUST:
@@ -42,12 +50,13 @@ A production audit adapter MUST:
 2. Verify each stored entry and the chain continuity before relying on it.
 3. Protect the chain head against unauthorized replacement, truncation or rollback. Hash chaining alone does not prevent an attacker with write access from rewriting the entire chain.
 4. Store independently protected checkpoints or signed chain heads, with key management and rotation policy.
-5. Record verification failures as security/audit incidents; never silently repair or discard conflicting history.
-6. Keep audit retention, privacy minimization and legal holds explicit.
-7. Define concurrency and atomic sequence allocation for multiple writers.
+5. Provide an anti-rollback anchor independent of the audit-chain storage and checkpoint retrieval failure domain.
+6. Record verification failures as security/audit incidents; never silently repair or discard conflicting history.
+7. Keep audit retention, privacy minimization and legal holds explicit.
+8. Define concurrency and atomic sequence allocation for multiple writers.
 
 ## Important limitations
 
-The current service verifies only the chain segment supplied to it, and expects that segment to begin at sequence 1 with the genesis hash. It cannot detect deletion of a valid suffix or whole-chain rollback without an independently protected checkpoint or signed chain head.
+The current service verifies only the chain segment supplied to it, and expects that segment to begin at sequence 1 with the genesis hash. It cannot detect deletion of a valid suffix or whole-chain rollback without an independently protected checkpoint or signed chain head. Even with a signed checkpoint, coordinated rollback remains undetectable unless the checkpoint's latest-version claim is independently anchored.
 
-The hash service does NOT provide persistent append-only storage, access control, checkpoint signing, trusted timestamps, key management or distributed concurrent-writer coordination. The checkpoint verifier can validate a supplied signature through its port, but does not create or securely store checkpoints. These components are not proof of tamper resistance without production adapters and independent controls.
+The hash service does NOT provide persistent append-only storage, access control, checkpoint signing, trusted timestamps, key management, independent monotonic state or distributed concurrent-writer coordination. The checkpoint verifier can validate a supplied signature through its port, but does not create or securely store checkpoints or prove that the returned checkpoint is globally latest. These components are not proof of tamper resistance without production adapters and independent controls.
