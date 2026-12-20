@@ -107,3 +107,21 @@ The following points were rechecked against the current branch source:
 ### Safe next action
 
 Proceed only after the system owner supplies the trusted identity/tenant contract and the authoritative frontend/attachment repository location. In parallel, outbound integrations must be inventoried by their actual adapter/call site; each discovered outbound call must be wrapped by the egress policy and tested for deny-by-default behavior. Until those call sites exist, keep the egress policy marked NOT WIRED and do not represent it as a complete external-data boundary.
+
+
+## Follow-up outbound adapter trace — 2026-12-20
+
+The current remediation branch was checked at HEAD `c818034f3b5a9e6ef5775d9916e668c36935bf9f`.
+
+1. `JudgmentPipeline` injects and invokes `CargoAiGateway.assess(...)` during analysis.
+2. The only concrete implementation found in the current source tree is `NoopCargoAiGateway`, which returns `NOT_CONNECTED`. No concrete HTTP client, SDK client, remote Cargo adapter, webhook sender, or external AI transport was found in the inspected Java source and build dependencies.
+3. `CargoAiRequest` includes `caseId`, `normalizedText`, extracted claims, unknowns and risk level. If a real remote adapter is introduced later, this request must not be forwarded until its classification, minimization, purpose, endpoint identity and approval are validated.
+4. The existing `ExternalDataEgressPolicy` is not invoked by `JudgmentPipeline` or by `CargoAiGateway` in the inspected call path. Therefore the current runtime remains local/no-op for Cargo AI, but the policy does not yet enforce future implementations automatically.
+5. The 165 SafetyGateway only returns a user-facing official URL and instructions; no automatic outbound submission or external HTTP request was found in that class.
+
+### Updated egress disposition
+
+- **Cargo AI transport:** NOT CONNECTED (only Noop implementation found).
+- **External egress policy:** IMPLEMENTED AS A POLICY PRIMITIVE; NOT WIRED TO THE CARGO GATEWAY CALL SITE.
+- **Current external transmission through Cargo AI:** no transport path identified in the inspected source; this is a source finding, not a network-level runtime test.
+- **Required acceptance before enabling any remote adapter:** adapter must fail closed when policy denies; test allowlisted and unapproved endpoint IDs, missing purpose, unmasked/unsanitized text, raw attachments, confidential/restricted classifications, timeouts, retries, logging redaction and error fallback. Do not add a real endpoint or enable transmission without explicit endpoint/workspace approval.
