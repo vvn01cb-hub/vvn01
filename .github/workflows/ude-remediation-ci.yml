@@ -1,0 +1,28 @@
+name: UDE Remediation Serial CI
+
+on:
+  push:
+    branches:
+      - "work/pds-ude-parallel-remediation-2026-12-20"
+  pull_request:
+    branches:
+      - "work/pds-ude-parallel-remediation-2026-12-20"
+
+concurrency:
+  group: ude-remediation-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ude-serial-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: Install and test UDE Core (serial)
+        run: mvn -B -f ude-core/pom.xml install --no-transfer-progress
+      - name: Test UDE JSON Adapter (serial)
+        run: mvn -B -f ude-adapter-json/pom.xml verify --no-transfer-progress
