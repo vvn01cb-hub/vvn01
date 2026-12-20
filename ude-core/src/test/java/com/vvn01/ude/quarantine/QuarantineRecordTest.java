@@ -29,6 +29,26 @@ class QuarantineRecordTest {
                 List.of(), QuarantineState.RELEASED, "reviewer-1", "approval-1", Instant.EPOCH));
     }
 
+
+    @Test
+    void custodyEventsMustRemainInChronologicalOrder() {
+        CustodyEvent earlier = new CustodyEvent(
+                Instant.parse("2026-12-20T10:00:00Z"), "custodian-1",
+                "PRESERVE", "sha256:abc", "evidence-1");
+        CustodyEvent later = new CustodyEvent(
+                Instant.parse("2026-12-20T11:00:00Z"), "custodian-2",
+                "TRANSFER", "sha256:abc", "evidence-2");
+
+        assertDoesNotThrow(() -> new QuarantineRecord(
+                "q-5", new ExchangeId("ex-5"), "POLICY_BLOCK",
+                List.of("validation-5"), "artifact-5", "sha256:abc",
+                List.of(earlier, later), QuarantineState.OPEN, null, null, null));
+        assertThrows(IllegalArgumentException.class, () -> new QuarantineRecord(
+                "q-6", new ExchangeId("ex-6"), "POLICY_BLOCK",
+                List.of("validation-6"), "artifact-6", "sha256:abc",
+                List.of(later, earlier), QuarantineState.OPEN, null, null, null));
+    }
+
     @Test
     void validationAndCustodyListsAreImmutableSnapshots() {
         List<String> validations = new ArrayList<>(List.of("validation-4"));
