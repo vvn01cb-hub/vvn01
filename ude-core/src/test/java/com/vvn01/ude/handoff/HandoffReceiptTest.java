@@ -33,4 +33,14 @@ class HandoffReceiptTest {
                 new ExchangeId("ex-4"), "recipient-4", "receipt-4",
                 Instant.EPOCH.plusSeconds(10), "processing-4", Instant.EPOCH, true));
     }
+
+    @Test
+    void optionalProcessingReferenceMustBeBoundedAndNonBlankWhenPresent() {
+        assertThrows(IllegalArgumentException.class, () -> new HandoffReceipt(
+                new ExchangeId("ex-5"), "recipient-5", "receipt-5",
+                Instant.EPOCH, " ", null, false));
+        assertThrows(IllegalArgumentException.class, () -> new HandoffReceipt(
+                new ExchangeId("ex-6"), "recipient-6", "receipt-6",
+                Instant.EPOCH, "x".repeat(257), null, false));
+    }
 }
