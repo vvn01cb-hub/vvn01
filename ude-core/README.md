@@ -46,8 +46,9 @@ Verified GitHub Actions Java 17 Maven test runs:
 - Run #26: complete test suite passed after aligning provenance fixtures with domain constructors.
 - Runs #29 and #30: preflight service and envelope-validity implementation passed.
 - Run #32: complete suite passed with envelope expiry and not-yet-effective safeguards.
+- Run #33: complete suite passed with fail-closed behavior for schema/provenance adapter exceptions and the latest preflight tests.
 
-Later commits add additional fail-closed preflight exception tests; their CI result must be checked separately before claiming those newest tests pass.
+The README-only update's workflow run is separate; it does not change the Java source or test suite.
 
 ## Status
 
