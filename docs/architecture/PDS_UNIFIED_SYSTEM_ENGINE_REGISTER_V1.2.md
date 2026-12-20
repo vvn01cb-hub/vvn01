@@ -143,7 +143,9 @@ The current service catalogue contains 15 internal specialist/decision engines p
 13. KeywordEngine — 關鍵訊號辨識；關鍵字不是證據.
 14. ReferenceCheckEngine — 來源參照及查證狀態檢查.
 15. VerificationActionEngine — 查證行動規劃；與 UnknownEngine 協作但保留獨立子責任、介面及測試.
-16. CoreOptimizationEngine — 輸入前置檢查、正規化及高價值訊號擷取；已在 VVN01 原始碼中找到 @Service 並由 JudgmentPipeline 呼叫，不得重新設計成不存在的引擎。\n\n**Historical 18-engine count reconciliation:** 15 internal specialist/decision engines + RiskEngine + RoutingEngine + IntegrationIntegrityEngine = 18 named VVN01 engines. ResultGenerator is the report/output module and is not included in that 18-engine count. RiskEngine and RoutingEngine are independent system-level boundaries; IntegrationIntegrityEngine remains a VVN01-local integration adapter/engine pending exact UDE/Audit contract mapping. This reconciles the earlier user-approved 18-engine inventory without dropping ResultGenerator or double-counting modules.
+16. CoreOptimizationEngine — 輸入前置檢查、正規化及高價值訊號擷取；已在 VVN01 原始碼中找到 @Service 並由 JudgmentPipeline 呼叫，不得重新設計成不存在的引擎。
+
+**Historical 18-engine count reconciliation:** 15 internal specialist/decision engines + RiskEngine + RoutingEngine + IntegrationIntegrityEngine = 18 named VVN01 engines. ResultGenerator is the report/output module and is not included in that 18-engine count. RiskEngine and RoutingEngine are independent system-level boundaries; IntegrationIntegrityEngine remains a VVN01-local integration adapter/engine pending exact UDE/Audit contract mapping. This reconciles the earlier user-approved 18-engine inventory without dropping ResultGenerator or double-counting modules.
 
 ### 4.3 VVN01 orchestration and adapters (not independent domain engines)
 
