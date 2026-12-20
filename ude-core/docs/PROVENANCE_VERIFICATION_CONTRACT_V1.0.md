@@ -60,3 +60,17 @@ Resolver requirements:
 - A resolver implementation must define its persistence consistency and access-control guarantees before production use.
 
 This port defines the missing binding boundary only. It is not a persistence adapter and does not implement the provenance assessment itself.
+
+
+## Implemented structural assessment adapter
+
+`StructuralProvenanceAssessmentAdapter` resolves metadata through `ProvenanceMetadataResolverPort`, checks the explicit `BoundProvenanceMetadata.exchangeId` against the envelope exchange ID, and runs the structural validator.
+
+Its outcome is intentionally conservative:
+
+- Missing metadata, a mismatched exchange binding or resolver failure yields `INCOMPLETE` for all three dimensions.
+- Structurally invalid metadata yields `INCOMPLETE` chain completeness.
+- Structurally complete metadata still yields `NOT_VERIFIED` for source verification, chain completeness and integrity.
+- The adapter never emits `VERIFIED` and does not claim to authenticate evidence references.
+
+This is a framework-neutral reference adapter for safe preflight behavior, not a production source-authentication implementation. A production implementation must replace or augment it with independently verifiable source, custody, transformation and digest evidence.
