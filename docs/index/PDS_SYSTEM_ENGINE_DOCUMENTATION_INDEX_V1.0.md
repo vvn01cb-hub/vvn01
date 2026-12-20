@@ -288,3 +288,7 @@ docs/
 - [BUILD.md](../../BUILD.md)：Gradle／Maven dual-build contract；屬 V4.3.1 文件版本，需與最新 CI 同步追蹤。
 - [DEPLOYMENT.md](../../DEPLOYMENT.md)：原始 V4.2 Gradle-only 部署說明；與 BUILD.md／README 的 dual-build 說明有版本差異，已列為文件一致性補正項。
 - 這些文件已存在於 remediation branch；內容長度與版本不同，仍須逐份補齊使用者操作、維修、回復、環境差異與驗收證據。
+
+## 20. 原始資料回收缺口
+
+- [PDS 原始資料來源回收與缺口登錄 V1.0](../source-trace/PDS_SOURCE_RECOVERY_GAP_REGISTER_V1.0.md)：明確區分 VVN01 archive inventory、TEXT_SOURCE_EXPORT、PDS 原始 source archive、NIRA blueprint、UDE source 與尚未找到的獨立系統原始資料。
