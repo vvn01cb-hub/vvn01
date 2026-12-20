@@ -505,3 +505,14 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 - It covers VVN01 APIs, case/database, terminal ingress, internal engines, UDE ports, PDS, UKRD, queues/handoffs, backups, logs/audit, admin/release actions, learning/simulation, CI/CD and independent security/operations systems.
 - Matrix statuses are evidence-based; NOT_EVIDENCED does not assert a breach. No ecosystem-wide encryption or traceability compliance is claimed.
 - Priorities: VVN01 identity/resource authorization; verified TLS and storage/backup encryption per environment; UDE durable audit/checkpoints/signature/key boundary; replay/idempotency/handoff; secret/key lifecycle; log/backup/admin and per-engine trace coverage.
+
+
+## 19. TECGC憲章與全系統文件索引（V1.0）
+
+- 最高治理憲章：[TEGC V1.0 — 終端核心倫理與治理憲章](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md)。
+- 系統／引擎文件總索引：[PDS System & Engine Documentation Index V1.0](../index/PDS_SYSTEM_ENGINE_DOCUMENTATION_INDEX_V1.0.md)。
+- 所有登錄系統及引擎均須建立適用的系統總覽、引擎大綱與索引分類、架構／分布圖、服務細項、使用者說明、管理營運手冊、維修手冊、安全隱私手冊、備份復原手冊、API契約、測試驗收與版本修訂紀錄。
+- 文件狀態與實作／驗證／部署／執行狀態必須分開記錄；未查證內容不得推定完成。
+- 維修須採最小範圍隔離、證據保全、核准修復、獨立驗收及受控恢復，確保主要任務在安全條件下持續或可恢復。
+- 憲章級修訂、最高權限與重大跨系統治理決策，僅由經身份驗證的創造者本人核准；人類倫理、基本人權及適用法律仍為不可逾越的最高限制。
+- 上述文件建立的是正式治理與文件要求，不代表各引擎手冊、加密設施、權限系統或維修程序已完成實作與驗證。
