@@ -129,11 +129,15 @@ public final class ExchangePreflightService {
                 blockers.add("AUTHORIZATION_SCOPE_MISMATCH");
             }
             if (!blockers.contains("AUTHORIZATION_SCOPE_MISMATCH")) {
-                try {
-                    authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
-                    authorized = true;
-                } catch (RuntimeException exception) {
-                    blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+                if (!blockers.isEmpty()) {
+                    blockers.add("AUTHORIZATION_NOT_EVALUATED_PREREQUISITE_FAILED");
+                } else {
+                    try {
+                        authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
+                        authorized = true;
+                    } catch (RuntimeException exception) {
+                        blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+                    }
                 }
             }
         }
