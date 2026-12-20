@@ -40,6 +40,19 @@ public final class ExchangePreflightService {
     }
 
     /**
+     * Safe default constructor. When no authorization policy provider is
+     * supplied, authorization is denied by the built-in fail-closed adapter.
+     */
+    public ExchangePreflightService(
+            ContractRegistry contracts,
+            SchemaValidationPort schemaValidator,
+            ProvenanceAssessmentPort provenanceAssessor,
+            PayloadIntegrityVerificationPort payloadIntegrityVerifier) {
+        this(contracts, schemaValidator, provenanceAssessor, payloadIntegrityVerifier,
+                new com.vvn01.ude.authorization.DenyAllAuthorizationPolicyAdapter());
+    }
+
+    /**
      * Compatibility constructor that deliberately denies readiness when no
      * payload verifier is configured. Use the five-argument constructor for
      * a production preflight.
