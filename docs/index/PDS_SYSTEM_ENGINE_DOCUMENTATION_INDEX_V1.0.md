@@ -299,3 +299,16 @@ docs/
 |---|---|---|
 | 1.0.0 | 2026-12-20 | 初始系統／引擎文件索引、文件包規範與狀態要求 |
 | 1.0.1 | 2026-12-20 | 加入架構追溯、PDS Universal-Plus 模組、VVN01/UDE 手冊、全系統分布圖、外部測試計畫、歷史 archive provenance 與原始資料回收缺口 |
+
+## 22. 使用者輔助配件包（UAP）
+
+- [UAP 架構與服務規格 V1.0](../architecture/PDS_USER_ASSISTANCE_PACK_SPEC_V1.0.md)：包含一鍵異常金流線索掃描、一鍵資料整理、一鍵安全優化、白話逐步引導、無障礙操作、安全確認及維修交接。
+- [UAP 使用者操作指南 V1.0](../manuals/PDS_USER_ASSISTANCE_PACK_USER_GUIDE_V1.0.md)：預定操作流程；UAP UI 尚未實作，不能視為已上線畫面說明。
+- UAP 是使用者體驗／任務輔助層，不是裁決引擎或銀行服務；一鍵掃描結果只提供待查證線索。
+- 狀態：Requirement REQUESTED；Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
+
+## 23. 索引修訂紀錄
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.2 | 2026-12-20 | 新增 UAP 使用者輔助配件包架構規格及使用者指南索引 |
