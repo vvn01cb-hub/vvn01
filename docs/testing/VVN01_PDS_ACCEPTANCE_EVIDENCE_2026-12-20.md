@@ -2,16 +2,17 @@
 
 - Repository: vvn01cb-hub/vvn01
 - Branch: `work/pds-vvn01-parallel-remediation-2026-12-20`
-- Previous tested source commit: `2d546abb0d6b4160decced665c57fb6136fdc5eb`
-- Branch HEAD at report preparation: `c1cac63478b7c0298058fcf38f829d3b21a24978`
-- CI run: [50615963853](https://github.com/vvn01cb-hub/vvn01/actions/runs/50615963853), attempt 2
-- CI result for tested source commit: SUCCESS
+- VVN01 tested source commit: `e95dac7569bc12a4d78909a59219c1a157397f3c`
+- CI run: [50616336732](https://github.com/vvn01cb-hub/vvn01/actions/runs/50616336732), attempt 2
+- VVN01 CI conclusion: SUCCESS
+- UDE tested source commit: `1722cd1a8c9ab7cf292c0d246185bb9cb0486672`
+- UDE CI run: [50611893788](https://github.com/vvn01cb-hub/vvn01/actions/runs/50611893788)
 - Deployment/runtime: NOT DEPLOYED / UNKNOWN
 - This report distinguishes automated repository CI from end-to-end, external-system, production and independent security acceptance.
 
-## 1. Exact CI evidence
+## 1. Exact VVN01 CI evidence
 
-Run 50615963853, head SHA `2d546abb0d6b4160decced665c57fb6136fdc5eb`, completed with conclusion `success`.
+Run 50616336732, attempt 2, head SHA `e95dac7569bc12a4d78909a59219c1a157397f3c`, completed with conclusion `success`.
 
 Observed successful steps:
 - Maven: `mvn -B test --no-transfer-progress`
@@ -19,9 +20,23 @@ Observed successful steps:
 - Spring Boot packaging: `gradle bootJar --no-daemon`
 - Container image build: `docker build -t scam-truth:${{ github.sha }} .`
 
-This is build/test evidence for the exact SHA above. It does not certify the later documentation-only commit `c1cac63478b7c0298058fcf38f829d3b21a24978` or any subsequent HEAD until a CI run for that exact SHA succeeds.
+Maven summary:
+- 47 tests, 0 failures, 0 errors, 4 skipped.
+- Skips: three V-24 tests in `DecisionIntegrityAcceptanceTests`, one V-26 test in `ConfidenceEngineTests`.
+- Maven, Gradle, BootJar and Docker build steps all succeeded on the exact SHA above.
 
-## 2. Test inventory found in repository
+The first attempt of this same run failed before test execution because Maven Central returned HTTP 429 while resolving the Spring Boot parent POM. Attempt 2 succeeded; the transient repository rate-limit failure is not counted as a source test failure.
+
+## 2. UDE CI evidence
+
+Run 50611893788 for UDE source commit `1722cd1a8c9ab7cf292c0d246185bb9cb0486672` completed successfully.
+- UDE Core Maven test suite: 114 tests, 0 failures, 0 errors, 0 skipped.
+- UDE JSON Adapter Maven test suite: 47 tests, 0 failures, 0 errors, 0 skipped.
+- Total observed UDE tests: 161, all passed.
+
+This proves those two UDE modules on that exact commit only; it is not a blanket acceptance of every repository, branch or cross-system integration.
+
+## 3. Test inventory found in VVN01 repository
 
 Existing automated test classes include:
 - ConfidenceEngineTests
@@ -41,12 +56,13 @@ Existing automated test classes include:
 - SensitiveInputMaskingServiceTests
 - TerminalIngressServiceTests
 
-Maven and Gradle test tasks both completed successfully in the recorded CI run. This does not imply every engine has a dedicated isolated contract suite or every test has independent review.
+Maven and Gradle test tasks completed successfully on VVN01 SHA `e95dac7569bc12a4d78909a59219c1a157397f3c`. This does not imply every engine has a dedicated isolated contract suite or every test has independent review.
 
-## 3. Explicit disabled / incomplete acceptance
+## 4. Explicit disabled / incomplete acceptance
 
 - `DecisionIntegrityAcceptanceTests` contains three disabled V-24 tests. They require an approved trusted-source verification and counter-evidence policy. They were not executed and are not counted as passed.
-- V-26 decision-integrity cases remain policy-blocked; no change to Confidence, Five Evidence, Three Lens, Risk, Routing or Judge policy is authorized by this test run.
+- `ConfidenceEngineTests` contains one disabled V-26 test. It requires an approved evidence-confidence policy. It was not executed and is not counted as passed.
+- No change to Confidence, Five Evidence, Three Lens, Risk, Routing or Judge policy is authorized by this test run.
 - Egress policy tests verify the standalone policy primitive only. No outbound adapter call site was found, so no actual network egress interception has been proven.
 - DLP tests cover selected heuristic text patterns only. Browser-side DLP, OCR, images, PDF, audio, QR, archives and encrypted attachments are not verified.
 - InputCenter tests verify masked text is absent from the tested AnalysisResult path. Full data-retention lifecycle, legacy record migration/purge, evidence-vault separation and database-level controls are not verified.
@@ -56,27 +72,28 @@ Maven and Gradle test tasks both completed successfully in the recorded CI run. 
 - The 165 gateway entry does not establish a complete, versioned bank/customer-service official-source directory.
 - No frontend application/static/template entry point was found in this repository tree at the inspected HEAD; frontend masking cannot be accepted from this repository alone.
 
-## 4. Scope not covered by this CI
+## 5. Scope not covered by these CI runs
 
-The run does not prove:
-- PDS/UDE/UKRD/NIRA and all separately owned systems pass their own exact-commit CI;
+The runs do not prove:
+- all PDS/UDE/UKRD/NIRA and separately owned systems pass their own exact-commit CI;
 - cross-repository or sandbox integration;
 - macOS Apple Silicon, Windows, Linux ARM64, Android or iOS runtime compatibility;
 - database migration, backup/restore, concurrency, tenant isolation or disaster recovery;
 - penetration testing, threat modeling sign-off, legal/privacy review or bank vendor-risk approval;
 - deployment, production health, monitoring or operational readiness.
 
-## 5. Acceptance status
+## 6. Acceptance status
 
 | Area | Status | Evidence / blocker |
 |---|---|---|
-| Existing VVN01 unit/integration suite | PASSED on tested SHA | Maven + Gradle test tasks successful |
-| BootJar | PASSED on tested SHA | CI step successful |
-| Docker build | PASSED on tested SHA | CI step successful |
-| Standalone egress policy primitive | PASSED on tested SHA | ExternalDataEgressPolicyTests included in test tasks |
-| Selected server-side masking | PASSED on tested SHA | SensitiveInputMaskingServiceTests and InputCenter test included |
+| VVN01 unit/integration suite | PASSED on tested SHA | Maven + Gradle test tasks successful; 4 tests skipped |
+| VVN01 BootJar | PASSED on tested SHA | CI step successful |
+| VVN01 Docker build | PASSED on tested SHA | CI step successful |
+| UDE Core + JSON Adapter tests | PASSED on tested SHA | 161 tests, 0 failures/errors/skips |
+| Standalone egress policy primitive | PASSED on VVN01 tested SHA | ExternalDataEgressPolicyTests included in test tasks |
+| Selected server-side masking | PASSED on VVN01 tested SHA | SensitiveInputMaskingServiceTests and InputCenter test included |
 | V-24 policy acceptance | BLOCKED | Three tests disabled pending approved policy/verification contract |
-| V-26 policy acceptance | BLOCKED / NOT VERIFIED | No approved change to core decision policy |
+| V-26 policy acceptance | BLOCKED / NOT VERIFIED | One test disabled pending approved policy |
 | Actual outbound egress interception | NOT IMPLEMENTED / NOT TESTED | No outbound adapter call site |
 | Frontend DLP | NOT FOUND | Frontend repository/entry point not identified |
 | Attachment scanning/quarantine | NOT FOUND | No upload pipeline |
@@ -86,9 +103,9 @@ The run does not prove:
 | Cross-system acceptance | BLOCKED | Separate system repos/contracts and sandbox evidence required |
 | Production/bank readiness | NOT ACCEPTED | Independent security, privacy, legal and vendor review outstanding |
 
-## 6. Governance
+## 7. Governance
 
 - This work remains on the remediation branch.
 - No original branch merge, production deployment, production database mutation, external API connection or core decision-policy change is authorized by this report.
 - Unknown, blocked and untested states are not treated as safe or passed.
-- The next verification target is a CI run on the exact current branch HEAD, followed by targeted implementation and tests for the blockers above.
+- A successful repository CI is not a production security certification.
