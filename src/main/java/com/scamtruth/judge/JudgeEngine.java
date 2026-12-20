@@ -22,7 +22,10 @@ public class JudgeEngine {
 
     public JudgeDecision judge(EvidenceMatrix matrix, UnknownResult unknowns, CounterEvidenceResult counter, CoreOptimizationResult core) {
         var confidence = confidenceEngine.calculate(matrix.risk(), matrix.fiveEvidence(), unknowns, counter);
-        String routing = routingEngine.route(matrix.risk().level());
+        int coverage = unknowns == null ? 0 : unknowns.evidenceCoverageScore();
+        boolean independentCounterEvidenceSufficient = counter != null && !counter.insufficientIndependentCounterEvidence();
+        String routing = routingEngine.route(matrix.risk().level(), confidence.score(), coverage,
+                independentCounterEvidenceSufficient);
         List<ReasonCode> reasons = new ArrayList<>(); var dna = matrix.scamDna();
         if (dna.authority()) reasons.add(ReasonCode.AUTHORITY); if (dna.urgency()) reasons.add(ReasonCode.URGENCY);
         if (dna.action()) reasons.add(ReasonCode.ACTION_REQUEST); if (dna.isolation()) reasons.add(ReasonCode.ISOLATION);
