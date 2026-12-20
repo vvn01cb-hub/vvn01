@@ -352,3 +352,10 @@ docs/
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.5 | 2026-12-20 | 登錄 ESIVS 測試驗收系統與 PRTS 缺失補正追蹤系統，明確區分測試、修復與治理責任 |
+
+
+## 20. 全域引擎缺口與新增引擎登錄
+
+- [PDS 全域引擎缺口與新增引擎登錄 V1.0](../architecture/PDS_ENGINE_GAP_AND_NEW_ENGINE_REGISTER_V1.0.md)：依原始 Master Registry、VVN01 原始碼、UAP／LCExt 架構與安全缺口，登錄 TACE、DPEE、TGAE 三個獨立責任引擎及 LCExt-SDLU 子引擎。
+- 同文件列明不新增重複引擎的歸屬（Case Context Graph／詞庫歸 LCExt；驗證歸 ESIVS；生命週期歸 LCE；身份／金鑰歸 I&A／KMS-KV），並保留 AIMG、SRTD、BCDR、DLG、ZTIA、IAG、ADR、SRA、EAE 等原始 Master Registry 名稱。
+- 新增登錄僅代表責任與架構基線；四項新增引擎均未宣稱已實作、測試、部署或運行。全域總數仍待 Project Data 原始資料與各系統原始碼完成去重。
