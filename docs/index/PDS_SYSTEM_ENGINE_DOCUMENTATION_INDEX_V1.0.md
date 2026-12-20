@@ -269,3 +269,8 @@ docs/
 ## 16. PDS Universal-Plus 核心模組
 
 - [PDS Universal-Plus 核心模組目錄 V1.0](../architecture/PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)：包含 16 個 PDS 核心模組、package baseline、具體能力索引、唯讀與 PDS → UDE → VVN01 整合方向。
+
+## 17. 全系統引擎分布圖
+
+- [PDS 全系統引擎分布圖 V1.0](../architecture/PDS_ENGINE_DISTRIBUTION_MAP_V1.0.md)：整合 PDS 16 核心模組、VVN01 18 具名引擎、UDE 14 Ports、NIRA 10 協調能力及獨立治理／安全／營運／監督／專項／學習系統。
+- 分布圖區分「獨立系統責任邊界」與「已獨立部署服務」，不得將架構分組誤認為已完成部署。
