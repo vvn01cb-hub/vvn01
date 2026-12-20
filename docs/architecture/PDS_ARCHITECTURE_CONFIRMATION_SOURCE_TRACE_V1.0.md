@@ -92,7 +92,7 @@ PDS 1.0 是 Universal-Plus，來源範圍 Files／Database／API／Code／Cloud�
 | 15 | VerificationActionEngine | src/main/java/com/scamtruth/verification/VerificationActionEngine.java | JudgmentPipelineTests；缺獨立專項測試 | 程式碼存在 |
 | 16 | CoreOptimizationEngine | src/main/java/com/scamtruth/core/CoreOptimizationEngine.java | JudgmentPipelineTests | 已找到 @Service 並由 pipeline 使用 |
 
-### 3.1 VVN01 獨立系統級邊界（目前仍有同 repository Java 實作）
+### 4.1 VVN01 獨立系統級邊界（目前仍有同 repository Java 實作）
 
 | 引擎 | 原始碼 | 專項測試 | 架構狀態 |
 |---|---|---|---|
@@ -107,7 +107,7 @@ PDS 1.0 是 Universal-Plus，來源範圍 Files／Database／API／Code／Cloud�
 - 安全：ApiSecurityConfig、RateLimitFilter、SecurityHeadersFilter、SafetyGateway。
 - Cargo AI：CargoAiGateway、CargoLearningPolicy、NoopCargoAiGateway。這些是 gateway／policy 元件，不等於已完成外部 AI 服務整合。
 
-## 4. UDE：獨立交換核心與 JSON adapter
+## 5. UDE：獨立交換核心與 JSON adapter
 
 UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始碼、契約文件及測試。已追溯的 14 個 ports：
 
@@ -137,11 +137,11 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 - ude-core/src/main/java/com/vvn01/ude/port/
 - ude-adapter-json/src/main/java/com/vvn01/ude/adapter/json/
 
-## 5. 已列入 PDS 架構登錄、但本次分支未證實獨立實作／部署的系統
+## 6. 已列入 PDS 架構登錄、但本次分支未證實獨立實作／部署的系統
 
 下列項目是架構登錄與需求範圍，不得因為本次找不到獨立服務原始碼就刪除需求。除非另有指定來源證據，狀態統一記為「架構已登錄；本次分支未找到可證實的獨立執行實作；部署與 runtime 未驗證」。
 
-### 5.1 核心獨立責任域
+### 6.1 核心獨立責任域
 - PDS Governance & Orchestration
 - Guardian Engine
 - Lifecycle Engine（LCE）
@@ -153,7 +153,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 - Quarantine Vault（QV）
 - UKRD — Universal Knowledge & Reference Database
 
-### 5.2 安全、維修、復原與營運
+### 6.2 安全、維修、復原與營運
 - DESTROYER／破壞者引擎
 - Maintenance Engine／維修引擎
 - Recovery Engine
@@ -169,7 +169,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 - ANPAE／EPDE
 - Independent QA
 
-### 5.3 監督、教育、研究與法務
+### 6.3 監督、教育、研究與法務
 - NOD
 - IRRS
 - SOE
@@ -181,7 +181,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 - Human Ethics Governance
 - TECGC governance components：GovernanceConstitution、FounderIntentRegistry、ImmutablePolicyRegistry、ConstitutionalVersionRegistry、IntegrityVerification、SignatureVerification、AntiTampering、RecoveryProtection、PolicyEnforcement、AuthorityBoundaryGuard、CrossPlatformGovernanceGuard、ImmutableAuditLedger、GovernanceChangeHistory。
 
-### 5.4 學院與專項領域
+### 6.4 學院與專項領域
 - 腳本藝術學院：正式名稱及獨立系統身分已確認；歷史命名 SIES → 腳本情報部 → 腳本藝術學院。已確認職責：新聞／文獻／案例研究、詐騙心理、原創邏輯腳本、情境分析、模擬驗證、知識典藏。詳細部門、來源文件及服務介面仍須追溯。
 - CIAPS：兒童安全與私密影像濫用防護專項域；高度限制資料處理。
 - SLS：高齡生活與長照支援專項域。
@@ -189,7 +189,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 
 名稱更正：「情報藝術學院」是先前誤植，不是已確認的使用者需求，不得再作為獨立核准系統，也不得與腳本藝術學院互相改名或合併。
 
-### 5.5 學習、模擬、品質與效能
+### 6.5 學習、模擬、品質與效能
 - AdaptiveLearningEngine
 - SimulationEngine / SimulationOrchestrator
 - EvaluationEngine
@@ -214,7 +214,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 - EUVL
 - POE — Performance & Optimization Engine：已核准為獨立系統級效能領域；與 VVN01 內部 CoreOptimizationEngine 不同。POE 實作未找到，未測試、未部署。
 
-## 6. NIRA 與歷史架構文件的跨分支追溯
+## 7. NIRA 與歷史架構文件的跨分支追溯
 
 在 GitHub 預設 main 分支基線 e3fee62040b73c32a0072358c569922f9af5acef 已找到下列架構文件；它們不是本次 VVN01 remediation 分支的同一份文件，不得假裝已經合併：
 
@@ -228,7 +228,7 @@ UDE 在獨立 remediation branch 中已有 Java 17 core 與 JSON adapter 原始�
 
 這些文件是重要的歷史／跨分支來源。後續要逐段差異比對、版本追溯與適用性標註，不直接覆蓋原始文件或把它們視為已在 remediation branch 整合。
 
-## 7. VVN01 測試現況與 CI 證據
+## 8. VVN01 測試現況與 CI 證據
 
 本次檢查到 14 個測試檔案，合計 39 個 @Test 標記，其中 4 個標記為 @Disabled，因此不能把 39 全部報成已執行通過。
 
@@ -243,7 +243,7 @@ VVN01 CI：
 - 已完成步驟：Maven tests、Gradle tests、BootJar、Docker build。
 - 範圍限制：只證明該 commit 的 CI workflow 成功，不證明外部服務、跨系統 handoff、加密 runtime、正式部署或使用者端到端驗收。
 
-## 8. UDE 測試與 CI 證據
+## 9. UDE 測試與 CI 證據
 
 UDE remediation branch：
 - Commit：18f0f641d219be850835be3cea3cc25fcdda7bd8
@@ -252,7 +252,7 @@ UDE remediation branch：
 - 已完成步驟：Java 17 core test/install、JSON adapter tests。
 - 範圍限制：不證明 durable production adapters、資料庫持久化、跨程序併發、真實傳輸、簽章金鑰生命週期或 production handoff 已完成。
 
-## 9. 架構缺口與測試補正優先序
+## 10. 架構缺口與測試補正優先序
 
 ### P0 — 決策安全與身份／授權
 1. V-24：官方網站／App 字串可能壓掉來源未知，反證充分性可能被自述內容影響。
@@ -279,7 +279,7 @@ UDE remediation branch：
 16. macOS、Windows、Linux、Android、iOS、Cloud 的跨平台安全與相容性矩陣尚未執行。
 17. 腳本藝術學院逐部門／逐服務來源追溯與文件包待完成。
 
-## 10. 文件與維修交付規則
+## 11. 文件與維修交付規則
 
 每個系統／引擎逐一建立文件包，至少包括：
 - 系統總覽、唯一 ID、所有權與權限邊界；
@@ -296,7 +296,7 @@ UDE remediation branch：
 
 任何尚未由來源驗證的操作命令、資料庫變更、金鑰操作、服務端點或部署步驟，必須標記 NOT_VERIFIED / NOT_APPROVED_FOR_EXECUTION。
 
-## 11. 修訂紀錄
+## 12. 修訂紀錄
 
 | 版本 | 日期 | 修訂內容 | 證據 |
 |---|---|---|---|
