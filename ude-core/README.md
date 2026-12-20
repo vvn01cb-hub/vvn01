@@ -17,9 +17,11 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance, actual payload digest verification and authorization.
 - Core-enforced approval binding to the exact exchange purpose, payload digest and recipient, before the authorization-policy adapter is called.
 - Preflight cannot report READY unless a configured `PayloadIntegrityVerificationPort` confirms byte-level digest recomputation; the compatibility constructor deliberately denies readiness.
+- Authorization policy evaluation is gated behind successful contract, time-window, schema, provenance and payload-integrity checks; failed technical prerequisites prevent the policy adapter from being called.
 - Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
 - `AuditChainIntegrityService` calculates and verifies deterministic SHA-256 audit-chain entries using versioned, length-prefixed UTF-8 encoding.
 - `AuditChainCheckpointVerifier` checks a complete chain against an independently stored latest signed checkpoint through explicit storage and signature-verification ports.
+- `AuditCheckpointSigningPayload` defines deterministic, versioned signature input for checkpoint sequence, head hash, key ID and signing timestamp.
 - Idempotency claim models and `HandoffIdempotencyStore` port define atomic first-acceptance, duplicate reuse and changed-fingerprint conflict outcomes.
 - `HandoffIdempotencyService` delegates claim decisions to the durable store port and fails closed when no decision is returned.
 - `ExchangePreflightResult` reports blockers and is ready only when every required check passes.
@@ -52,10 +54,10 @@ Run from this directory with Java 17+ and Maven:
 mvn -q test
 ```
 
-Historical GitHub Actions Java 17 Maven test runs #22, #26, #29, #30, #32 and #33 passed at their respective commits. They are historical snapshots, not verification of the latest source.
+GitHub Actions Java 17 Maven CI is configured for the isolated UDE branch. The latest passing run before the current checkpoint-signing and authorization-gate additions is run #141; later commits must be verified by their own CI run.
 
 ## Status
 
 Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI and deterministic audit-chain calculation/verification. Each change still requires its corresponding current CI run to pass.
 
-Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, concrete independently protected checkpoint storage/signing/key management, append-only audit storage, dependency/static analysis, security review and integration design approval.
+Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, concrete independently protected checkpoint storage/signing/key management, dependency/static analysis, security review and integration design approval.
