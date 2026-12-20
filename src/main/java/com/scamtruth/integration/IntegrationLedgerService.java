@@ -18,7 +18,7 @@ public class IntegrationLedgerService {
 
     public void inputReceived(CanonicalInput input) {
         append(input, input.eventId(), IntegrationEvent.EventType.INPUT_RECEIVED,
-            "raw-preserved=true");
+            "raw-preserved=false;input-sanitized=true");
     }
 
     public void analysisCreated(CanonicalInput input, AnalysisResult result) {
