@@ -41,6 +41,16 @@ public final class ExchangePreflightService {
         Objects.requireNonNull(evaluatedAt, "evaluatedAt");
         List<String> blockers = new ArrayList<>();
 
+        if (evaluatedAt.isBefore(envelope.createdAt())) {
+            blockers.add("EXCHANGE_NOT_YET_EFFECTIVE");
+            return new ExchangePreflightResult(false, null, null, false,
+                    List.of("CONTRACT_UNSUPPORTED", "EXCHANGE_NOT_YET_EFFECTIVE"));
+        }
+        if (!evaluatedAt.isBefore(envelope.expiresAt())) {
+            return new ExchangePreflightResult(false, null, null, false,
+                    List.of("CONTRACT_UNSUPPORTED", "EXCHANGE_EXPIRED"));
+        }
+
         if (!contracts.supports(envelope.contractId(), envelope.schemaVersion())) {
             blockers.add("CONTRACT_UNSUPPORTED");
             return new ExchangePreflightResult(false, null, null, false, blockers);
