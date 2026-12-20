@@ -73,4 +73,24 @@ class ExchangeEnvelopeJsonCodecTest {
         assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
     }
 
+    @Test
+    void rejectsMissingRequiredFieldThroughSchemaValidation() {
+        String json = codec.encode(sample()).replace("\"correlationId\":\"corr-1\",", "");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
+    @Test
+    void rejectsInvalidSemanticVersionThroughSchemaValidation() {
+        String json = codec.encode(sample()).replace(
+                "\"schemaVersion\":\"1.0.0\"", "\"schemaVersion\":\"v1\"");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
+    @Test
+    void rejectsUnsupportedDigestAlgorithmThroughSchemaValidation() {
+        String json = codec.encode(sample()).replace(
+                "\"algorithm\":\"SHA-256\"", "\"algorithm\":\"MD5\"");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
 }
