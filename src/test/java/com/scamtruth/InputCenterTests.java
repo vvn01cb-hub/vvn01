@@ -30,6 +30,16 @@ class InputCenterTests {
         assertThat(second.originalText()).isEqualTo("請透過官方網站查看公開資訊");
     }
 
+
+    @Test
+    void sensitiveInputIsMaskedBeforeAnalysisAndPersistence() {
+        String caseId = "CASE-DLP-001";
+        var result = inputCenter.analyze(caseId, "請核對身分證 A123456789，OTP: 839201");
+        assertThat(result.originalText()).doesNotContain("A123456789", "839201");
+        var loaded = inputCenter.analyze(caseId, "different text must not replace the first result");
+        assertThat(loaded.originalText()).doesNotContain("A123456789", "839201");
+    }
+
     @Test
     void blankCaseIdIsRejected() {
         org.assertj.core.api.Assertions.assertThatThrownBy(() -> inputCenter.analyze("", "測試"))
