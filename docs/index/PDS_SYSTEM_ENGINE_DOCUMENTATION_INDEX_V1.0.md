@@ -254,3 +254,8 @@ docs/
 - [UKRD 多功能知識與參考資料庫指南 V1.0](../manuals/UKRD_DATA_GOVERNANCE_AND_OPERATIONS_GUIDE_V1.0.md)：來源核實、資料生命週期與更新要求；資料庫及 connectors 未建立。
 - [腳本藝術學院系統指南 V1.0](../manuals/SCRIPT_ARTS_ACADEMY_SYSTEM_GUIDE_V1.0.md)：正式名稱、歷史命名與已確認職責；詳細部門與原始資料追溯仍待完成。
 - 上述文件依證據分為 SOURCE-VERIFIED、ARCHITECTURE-ONLY 或 REQUIREMENT-VERIFIED；不得把指南存在當成系統已部署。
+
+## 15. VVN01 引擎服務細項
+
+- [VVN01 內部引擎服務細項目錄 V1.0](../manuals/VVN01_ENGINE_SERVICE_CATALOG_V1.0.md)：逐一列出 16 個內部模組與 Risk/Routing 獨立系統級邊界的公開入口、輸入輸出型別、來源檔案及測試狀態。
+- 該目錄不代表每個引擎已拆成獨立服務；使用者透過 VVN01 系統入口使用分析流程，內部模組不應被當作獨立 API。
