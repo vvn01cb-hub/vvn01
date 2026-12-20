@@ -17,8 +17,11 @@ public record ExchangePreflightResult(
         if (blockers.stream().anyMatch(value -> value == null || value.isBlank())) {
             throw new DomainException("UDE-DOM-001", "Blocker codes must be non-blank");
         }
-        if (!contractSupported && !blockers.contains("CONTRACT_UNSUPPORTED")) {
-            throw new DomainException("UDE-DOM-001", "Unsupported contract must be recorded as a blocker");
+        if (!contractSupported
+                && !blockers.contains("CONTRACT_UNSUPPORTED")
+                && !blockers.contains("CONTRACT_REGISTRY_UNAVAILABLE")) {
+            throw new DomainException("UDE-DOM-001",
+                    "Unsupported or unavailable contract registry must be recorded as a blocker");
         }
     }
 
