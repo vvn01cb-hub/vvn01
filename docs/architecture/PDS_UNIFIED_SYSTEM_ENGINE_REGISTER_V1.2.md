@@ -429,3 +429,31 @@ Authorized now: read-only audit, remediation planning, edits/tests on the existi
 Not authorized by this register: merging original branches, production deployment, production data/API/credentials, creating new repositories, creating new independent services/databases, purchasing paid services/hardware, changing branch protection or altering core judgment/risk/routing policy without explicit approval.
 
 Preserve originals. Remediation is additive and traceable. Never delete or overwrite original evidence or baselines.
+
+
+## Approved system addendum — Performance & Optimization Engine (POE)
+
+**Canonical name:** Performance & Optimization Engine  
+**Abbreviation:** POE  
+**Requirement status:** APPROVED  
+**Implementation status:** NOT_FOUND (architecture definition only)  
+**Verification status:** NOT_TESTED  
+**Deployment status:** NOT_DEPLOYED  
+**Runtime status:** UNKNOWN  
+**System boundary:** Independent system-level performance domain under PDS ecosystem governance.
+
+**Purpose:** Measure, diagnose and improve end-to-end ecosystem performance: latency, throughput, queue wait, task completion time, CPU/memory/storage/network utilization, scheduling, bounded parallelism, backpressure, load distribution, cache effectiveness, bottlenecks, capacity forecasting, graceful degradation, benchmark simulation and performance regression.
+
+**Owns:** Performance telemetry contracts, benchmark baselines, workload profiles, performance analysis, capacity forecasts, candidate optimization plans and performance acceptance evidence.
+
+**Collaborates with:** PDS (registry/dependency/acceptance), Monitoring (telemetry), SEB (balance recommendations), Maintenance (separately authorized repairs), Learning & Simulation (isolated candidate testing), BCDR (continuity/failover drills), Independent QA (non-regression acceptance), and system owners through UDE contracts.
+
+**Does not own:** VVN01 evidence or case data, specialist system configuration, identity/keys, security enforcement, audit truth, risk/judgment/routing policy, or production release authority.
+
+**Explicit distinction:** CoreOptimizationEngine remains a VVN01 internal input preflight/normalization/signal-extraction component. POE is an ecosystem-wide performance system. SEB recommends balance; Maintenance performs approved repair. These responsibilities must not be conflated.
+
+**Authority restrictions:** POE is read-only by default. It may generate recommendations and isolated candidate configurations, but cannot self-approve, self-deploy, self-grant permissions, bypass I&A/KMS/UDE/Guardian/audit/provenance gates, disable security/safety controls, erase evidence/audit, or modify Five Evidence/Three Lens/Scam DNA/CounterEvidence/Confidence/Risk/Routing/Judge policies or AUTO eligibility.
+
+**Acceptance requirements:** authenticated and scoped telemetry; reproducible baselines; isolated load/burst/concurrency/queue-saturation/dependency-outage/resource-exhaustion simulations; correctness/security/reliability non-regression; owner approval; independent QA; human approval where consequential; signed release; rollback; safe degradation and auditable change history.
+
+**External resources:** No new external app, paid service, account, device, database, repository or runtime is approved or required for this architecture-recording phase. Later implementation must inventory any proposed resource, purpose, necessity, phase, alternatives, licensing/cost, permission/security risk and availability before use.
