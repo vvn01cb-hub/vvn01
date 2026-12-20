@@ -553,3 +553,32 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 |---|---|---|
 | 1.2.0 | 2026-12-20 | Consolidated PDS/VVN01/UDE architecture and independent system registry |
 | 1.2.1 | 2026-12-20 | Added PDS Universal-Plus 16-module architecture, reconciled historical VVN01 18-engine count, corrected Script Arts Academy identity, and aligned canonical TECGC charter reference |
+
+## 21. 使用者輔助配件包（UAP）
+
+UAP（User Assistance Pack）是跨系統使用者體驗與任務輔助層，掛接 PDS 文件索引／來源追溯、NIRA 意圖理解、UDE 受控交換、VVN01 MoneyFlowEngine／五證與未知資訊、UKRD 官方來源參照及 Guardian／TECGC 安全治理。
+
+功能要求：
+- 一鍵異常金流線索掃描；
+- 一鍵資料整理及欄位校驗；
+- 一鍵安全操作優化（僅可逆、低風險、經授權的 UI／流程偏好可自動套用）；
+- 白話逐步引導、錯誤預防、進度暫存及恢復；
+- 無障礙、多語言預留、螢幕閱讀器、字體縮放、鍵盤操作；
+- 結果解釋、可能正常原因、未知資訊、官方查證指引；
+- 維修狀態、診斷摘要遮罩及主要任務交接。
+
+UAP 不得自動付款、轉帳、退款、凍結帳戶、報警、向 165 提交、存取銀行憑證或修改 VVN01 核心判斷政策。金流掃描只產生異常線索，不等同詐欺或犯罪認定。不得把使用者上傳的交易資料用於未經授權的跨使用者訓練。
+
+- 架構規格：[UAP V1.0](PDS_USER_ASSISTANCE_PACK_SPEC_V1.0.md)
+- 使用者指南：[UAP User Guide V1.0](../manuals/PDS_USER_ASSISTANCE_PACK_USER_GUIDE_V1.0.md)
+- Requirement: REQUESTED
+- Implementation: NOT_FOUND
+- Verification: NOT_TESTED
+- Deployment: NOT_DEPLOYED
+- Runtime: UNKNOWN
+
+## 22. Register revision record
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.2 | 2026-12-20 | Register UAP user assistance layer, one-click money-flow anomaly scan and usability/accessibility functions |
