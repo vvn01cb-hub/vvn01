@@ -79,3 +79,31 @@ Before coding tenant ownership into repositories, obtain and document:
 
 Do not infer these values from case IDs, IP addresses, request bodies, or the current single Basic-auth user. Until this contract exists, do not add a guessed tenant migration or silently assign legacy cases. Keep API access authenticated and fail closed for any newly introduced scoped endpoint.
 
+
+
+## Follow-up source audit — current remediation HEAD 2026-12-20
+
+**Audited branch HEAD:** `0890fe5022a7ed1e15ecdc6f5980b4d57f475537`
+
+The following points were rechecked against the current branch source:
+
+1. `ApiSecurityConfig` still uses stateless HTTP Basic and authenticates `/api/**`; no tenant-aware authorization manager, user-to-tenant membership resolver, or per-resource authorization check is present in the inspected API path.
+2. `ScamInputController` exposes case and event reads by caller-supplied `caseId`, then invokes repository/ledger methods that scope only by that ID. `TerminalController` accepts a caller-supplied `caseId` and routes analysis through `TerminalIngressService` / `InputCenter`, where existing-case reuse is also by case ID only.
+3. `JdbcCaseRepository` persists the complete `AnalysisResult` payload, which still contains the masked case text. Therefore the current masking/audit changes do not yet satisfy a strict “store only deidentified risk features and results” requirement. Existing legacy rows have not been migrated or purged.
+4. `JdbcAuditRepository` now writes a metadata-only projection rather than serializing the complete `AnalysisResult`; this is a meaningful reduction, but the schema-level retention, access controls, tamper evidence and privacy review are still outstanding.
+5. `ExternalDataEgressPolicy` is present as a default-deny policy primitive with endpoint allowlist, purpose, sanitized-payload, attachment and classification checks. In the inspected source tree no outbound AI/API adapter or HTTP client call site was identified that invokes this policy. It is therefore **PARTIAL / NOT WIRED**, not an end-to-end egress control. No external endpoint is approved or connected by this change.
+6. The inspected source tree still contains no browser frontend entry point, upload controller, attachment quarantine/scanning pipeline or tenant-aware identity provider integration.
+
+### Current disposition
+
+- **P0 — tenant/resource authorization:** BLOCKED; do not invent tenant IDs, assign legacy ownership, or ship a guessed identity contract.
+- **P0 — external data egress:** PARTIAL; policy primitive exists and has unit tests, but no outbound adapter is wired to it. Default-deny at the primitive does not protect a call path that bypasses it.
+- **P0 — strict data minimization:** PARTIAL; raw input is masked before canonical processing and audit payload is metadata-only, but case payload still stores masked conversation text.
+- **P1 — frontend DLP and attachment controls:** NOT FOUND in this backend repository.
+- **P1 — service identities and least-privilege database access:** NOT VERIFIED / NOT IMPLEMENTED in the inspected configuration.
+- **P1 — distributed tenant-aware rate limiting:** PARTIAL; existing in-memory per-process limiting is not a distributed quota.
+- **P0 decision-integrity cases V-24/V-26:** remain skipped pending explicit policy approval; do not unskip or change decision rules merely to increase the passing-test count.
+
+### Safe next action
+
+Proceed only after the system owner supplies the trusted identity/tenant contract and the authoritative frontend/attachment repository location. In parallel, outbound integrations must be inventoried by their actual adapter/call site; each discovered outbound call must be wrapped by the egress policy and tested for deny-by-default behavior. Until those call sites exist, keep the egress policy marked NOT WIRED and do not represent it as a complete external-data boundary.
