@@ -125,3 +125,35 @@ The current remediation branch was checked at HEAD `c818034f3b5a9e6ef5775d9916e6
 - **External egress policy:** IMPLEMENTED AS A POLICY PRIMITIVE; NOT WIRED TO THE CARGO GATEWAY CALL SITE.
 - **Current external transmission through Cargo AI:** no transport path identified in the inspected source; this is a source finding, not a network-level runtime test.
 - **Required acceptance before enabling any remote adapter:** adapter must fail closed when policy denies; test allowlisted and unapproved endpoint IDs, missing purpose, unmasked/unsanitized text, raw attachments, confidential/restricted classifications, timeouts, retries, logging redaction and error fallback. Do not add a real endpoint or enable transmission without explicit endpoint/workspace approval.
+
+
+## Follow-up source audit — exact remediation baseline fb22ddc8d5c21167c9ebce3a09ccbe8fc0363698 (2026-12-20)
+
+**Audited source ref:** `fb22ddc8d5c21167c9ebce3a09ccbe8fc0363698` on `work/pds-vvn01-parallel-remediation-2026-12-20`.
+
+The current source still confirms the P0 gap:
+
+1. `src/main/java/com/scamtruth/casefile/CaseRepository.java` exposes only `findById(caseId)` and `save(caseId, result)`; no principal, subject, tenant, role, or authorization context is accepted.
+2. `src/main/java/com/scamtruth/casefile/JdbcCaseRepository.java` selects, updates, and inserts using `case_id` only. No tenant/owner predicate is applied.
+3. `src/main/java/com/scamtruth/controller/ScamInputController.java` exposes case and event reads by caller-supplied `caseId`; neither method passes a trusted identity or tenant scope to the repository/service.
+4. `src/main/java/com/scamtruth/controller/TerminalController.java` accepts caller-supplied `caseId` for terminal ingress. This is another path that must receive the same authorization context at the canonical boundary.
+5. `src/main/java/com/scamtruth/security/ApiSecurityConfig.java` requires HTTP Basic authentication for `/api/**`, but does not establish per-resource ownership or tenant authorization.
+
+**No safe tenant migration can be inferred from the current source.** The repository has no trusted issuer/subject/tenant contract, no tenant membership model, and no safe owner mapping for existing records. Therefore this audit intentionally makes no source/schema change and does not assign legacy cases to a guessed tenant.
+
+### Current acceptance blockers
+
+- Trusted identity issuer and immutable subject claim: NEEDS_DECISION.
+- Tenant membership and multi-tenant user semantics: NEEDS_DECISION.
+- Role and service-account permission model: NEEDS_DECISION.
+- Legacy case/event ownership reconciliation: BLOCKED; unresolved rows must remain unresolved or quarantined.
+- Tenant-scoped repository and event APIs: NOT_IMPLEMENTED.
+- Cross-tenant negative integration tests: NOT_IMPLEMENTED.
+
+### Exact-commit CI evidence
+
+GitHub Actions run `50618980787` for this exact commit completed successfully. Its `test-and-build` job reports Maven tests, ESIVS Engine Catalog Completeness Gate, Gradle tests, BootJar, and Docker build all completed with success. This certifies the CI workflow at this commit only; it does not close the P0 authorization gap, certify production security, or prove runtime/deployment status.
+
+### Disposition
+
+P0 remains **BLOCKED / NOT_IMPLEMENTED** until the trusted identity and tenant contract is explicitly defined and reviewed. Keep existing API authentication enabled. Do not add a guessed tenant column default, owner backfill, production migration, or permissive fallback.
