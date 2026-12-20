@@ -16,15 +16,18 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Framework-neutral ports for contract registry, schema validation, canonicalization, provenance assessment, authorization policy, handoff, quarantine persistence and append-only audit.
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance and authorization.
 - Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
+- `AuditChainIntegrityService` calculates and verifies deterministic SHA-256 audit-chain entries using versioned, length-prefixed UTF-8 encoding.
 - `ExchangePreflightResult` reports blockers and is ready only when every required check passes.
 
-## Preflight safety boundary
+## Preflight and audit safety boundaries
 
 The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance, missing approvals, approval-reference mismatches and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
 
+The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. It does not prevent suffix truncation or whole-chain rollback without independently protected checkpoints or signed chain heads. It does not implement append-only storage, key management, digital signatures or distributed sequence allocation.
+
 ## Port boundary
 
-Interfaces in `com.vvn01.ude.port` are adapter contracts only. They do not provide persistence, network transport, authorization-provider or audit-storage implementations. `CanonicalizationPort` requires a concrete adapter to expose an exact versioned profile ID and deterministic canonicalization; no production canonicalizer is bundled in the core. The handoff gateway is not invoked by preflight.
+Interfaces in `com.vvn01.ude.port` are adapter contracts only. They do not provide persistence, network transport, authorization-provider or audit-storage implementations. `CanonicalizationPort` requires a concrete adapter to expose an exact versioned profile ID and deterministic canonicalization; no production payload canonicalizer is bundled in the core. The handoff gateway is not invoked by preflight.
 
 ## Explicit non-goals
 
@@ -46,6 +49,6 @@ Historical GitHub Actions Java 17 Maven test runs #22, #26, #29, #30, #32 and #3
 
 ## Status
 
-Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, and canonicalization SPI. Each change still requires its corresponding current CI run to pass.
+Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI and deterministic audit-chain calculation/verification. Each change still requires its corresponding current CI run to pass.
 
-Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, durable idempotency, append-only audit implementation, dependency/static analysis, security review and integration design approval.
+Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, durable idempotency, append-only audit storage, independently protected audit checkpoints/signatures, dependency/static analysis, security review and integration design approval.
