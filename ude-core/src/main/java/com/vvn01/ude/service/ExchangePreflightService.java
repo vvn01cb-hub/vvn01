@@ -68,7 +68,7 @@ public final class ExchangePreflightService {
         }
         if (!contractSupported) {
             blockers.add("CONTRACT_UNSUPPORTED");
-            return new ExchangePreflightResult(false, null, null, false, blockers);
+            return new ExchangePreflightResult(false, null, null, false, false, blockers);
         }
         if (evaluatedAt.isBefore(envelope.createdAt())) {
             blockers.add("EXCHANGE_NOT_YET_EFFECTIVE");
