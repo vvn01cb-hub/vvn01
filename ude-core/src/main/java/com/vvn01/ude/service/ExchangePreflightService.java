@@ -1,0 +1,88 @@
+package com.vvn01.ude.service;
+
+import com.vvn01.ude.authorization.ScopedApproval;
+import com.vvn01.ude.contract.ExchangeEnvelope;
+import com.vvn01.ude.port.AuthorizationPolicyPort;
+import com.vvn01.ude.port.ContractRegistry;
+import com.vvn01.ude.port.ProvenanceAssessmentPort;
+import com.vvn01.ude.port.SchemaValidationPort;
+import com.vvn01.ude.provenance.ProvenanceReport;
+import com.vvn01.ude.validation.ValidationOutcome;
+import com.vvn01.ude.validation.ValidationReport;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * Read-only orchestration of contract, schema, provenance and approval checks.
+ * It never dispatches data, persists state, or creates an approval.
+ */
+public final class ExchangePreflightService {
+    private final ContractRegistry contracts;
+    private final SchemaValidationPort schemaValidator;
+    private final ProvenanceAssessmentPort provenanceAssessor;
+    private final AuthorizationPolicyPort authorizationPolicy;
+
+    public ExchangePreflightService(
+            ContractRegistry contracts,
+            SchemaValidationPort schemaValidator,
+            ProvenanceAssessmentPort provenanceAssessor,
+            AuthorizationPolicyPort authorizationPolicy) {
+        this.contracts = Objects.requireNonNull(contracts, "contracts");
+        this.schemaValidator = Objects.requireNonNull(schemaValidator, "schemaValidator");
+        this.provenanceAssessor = Objects.requireNonNull(provenanceAssessor, "provenanceAssessor");
+        this.authorizationPolicy = Objects.requireNonNull(authorizationPolicy, "authorizationPolicy");
+    }
+
+    public ExchangePreflightResult assess(
+            ExchangeEnvelope envelope, ScopedApproval approval, Instant evaluatedAt) {
+        Objects.requireNonNull(envelope, "envelope");
+        Objects.requireNonNull(evaluatedAt, "evaluatedAt");
+        List<String> blockers = new ArrayList<>();
+
+        if (!contracts.supports(envelope.contractId(), envelope.schemaVersion())) {
+            blockers.add("CONTRACT_UNSUPPORTED");
+            return new ExchangePreflightResult(false, null, null, false, blockers);
+        }
+
+        ValidationReport validation = null;
+        try {
+            validation = schemaValidator.validate(envelope);
+            if (validation == null || !envelope.exchangeId().equals(validation.exchangeId())) {
+                blockers.add("VALIDATION_REPORT_MISSING_OR_MISMATCHED");
+            } else if (validation.outcome() != ValidationOutcome.PASS) {
+                blockers.add("SCHEMA_VALIDATION_NOT_PASSED");
+            }
+        } catch (RuntimeException exception) {
+            blockers.add("SCHEMA_VALIDATION_FAILED");
+        }
+
+        ProvenanceReport provenance = null;
+        try {
+            provenance = provenanceAssessor.assess(envelope);
+            if (provenance == null || !envelope.exchangeId().equals(provenance.exchangeId())) {
+                blockers.add("PROVENANCE_REPORT_MISSING_OR_MISMATCHED");
+            } else if (provenance.sourceVerification()
+                            != com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED
+                    || provenance.chainCompleteness()
+                            != com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED
+                    || provenance.integrity()
+                            != com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED) {
+                blockers.add("PROVENANCE_NOT_FULLY_VERIFIED");
+            }
+        } catch (RuntimeException exception) {
+            blockers.add("PROVENANCE_ASSESSMENT_FAILED");
+        }
+
+        boolean authorized = false;
+        try {
+            authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
+            authorized = true;
+        } catch (RuntimeException exception) {
+            blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+        }
+
+        return new ExchangePreflightResult(true, validation, provenance, authorized, blockers);
+    }
+}
