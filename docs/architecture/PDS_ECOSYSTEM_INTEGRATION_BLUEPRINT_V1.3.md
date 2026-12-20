@@ -389,3 +389,23 @@ Identity caution:
 **Current status for 腳本藝術學院:** Requirement APPROVED; implementation NOT_FOUND/NOT_VERIFIED; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. It remains an independent research/creation domain and must not alter VVN01 JudgeEngine authority or publish externally without governed approval.
 
 **Current status for 情報藝術學院:** Requirement REQUESTED; implementation NOT_FOUND; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Exact duties and relationship to 腳本藝術學院 remain NEEDS_DEFINITION.
+
+
+## 18. V-24 source-level confirmation (no policy change applied)
+
+**Finding:** CONFIRMED IN SOURCE on the current VVN01 remediation branch. **Remediation:** BLOCKED pending explicit judgment-policy approval; this record does not change core behavior.
+
+Source trace:
+- `UnknownEngine.analyze(text, core)` omits the unknown item “真實官方來源尚未確認” whenever the input text contains “官方網站”, “官方App” or “官方 APP”. This is text-presence logic, not independent source verification.
+- `CounterEvidenceEngine.analyze(text)` adds a finding that a self-claimed official channel is not independent verification. However, for that non-empty finding, `insufficientIndependentCounterEvidence` is false because the current boolean is true only for the single default “目前沒有…” finding.
+- `RiskEngine.calculate(..., counter, ...)` subtracts 8 when `insufficientIndependentCounterEvidence` is false.
+- Therefore a message merely mentioning an official website/app can remove an unknown-source item and may enable the counter-evidence risk reduction despite the finding text explicitly saying it is not independently verified.
+
+Required acceptance cases before remediation:
+1. “請至官方網站自行查證” with no independently authenticated source must remain unverified and must not create sufficient independent counter-evidence.
+2. Quoted, negated, hypothetical and third-party speaker mentions of official channels must not upgrade source status.
+3. Only a trusted verifier result bound to the exact entity/domain/path, purpose and observation time may change source verification state.
+4. Verifier outage, timeout, stale source or conflicting authoritative records must fail closed and preserve the unknown.
+5. Risk score must not receive the counter-evidence reduction from a text-only claim.
+
+**Approval gate:** Do not alter Confidence/Risk/Routing/Judge semantics, weights or thresholds until the user explicitly approves the exact policy decision and regression expectations. Keep this defect visible and do not label it fixed.
