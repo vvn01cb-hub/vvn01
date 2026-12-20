@@ -28,7 +28,7 @@ The preflight service does not dispatch data, persist records, create approvals 
 
 The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. The checkpoint verifier can compare its head with a latest signed checkpoint obtained through ports, but no concrete protected checkpoint store, signer, key management or signature algorithm is implemented. Anti-rollback depends on those independent production controls. No append-only storage or distributed sequence allocation is implemented.
 
-Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity.
+Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity. Production blockers and release acceptance gates are tracked in `docs/UDE_PRODUCTION_READINESS_DECISION_REGISTER_V1.0.md`.
 
 ## Port boundary
 
