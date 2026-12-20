@@ -39,4 +39,20 @@ class QuarantineTransitionPolicyTest {
                 QuarantineState.OPEN, QuarantineState.EXPIRED, Instant.EPOCH,
                 "system", "RETENTION_EXPIRED_POLICY_1", "evidence-4"));
     }
+
+    @Test
+    void everyTransitionRequiresActorTimeReasonAndEvidence() {
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                QuarantineState.OPEN, QuarantineState.UNDER_REVIEW, null,
+                "reviewer", "REVIEW_STARTED", "evidence-5"));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                QuarantineState.OPEN, QuarantineState.UNDER_REVIEW, Instant.EPOCH,
+                " ", "REVIEW_STARTED", "evidence-5"));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                QuarantineState.OPEN, QuarantineState.UNDER_REVIEW, Instant.EPOCH,
+                "reviewer", "REVIEW_STARTED", " "));
+        assertThrows(IllegalArgumentException.class, () -> policy.validate(
+                QuarantineState.OPEN, QuarantineState.UNDER_REVIEW, Instant.EPOCH,
+                "reviewer", " ", "evidence-5"));
+    }
 }
