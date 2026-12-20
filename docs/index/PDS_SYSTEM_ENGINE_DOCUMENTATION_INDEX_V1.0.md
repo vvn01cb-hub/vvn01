@@ -279,3 +279,12 @@ docs/
 
 - [VVN01 歷史原始封存檔與來源追溯登錄 V1.0](../source-trace/VVN01_ARCHIVE_PROVENANCE_REGISTER_V1.0.md)：登錄 Library 中 39 筆歷史 ZIP 的檔名、大小、SHA-256、entry count 與 testzip 結果，並記錄 V4.5 benchmark archive 與 GitHub 原始分支之檔案數差異。
 - 原始 ZIP raw bytes 尚未全部取得；此登錄表及 TEXT_SOURCE_EXPORT 不取代原始 ZIP，也不證明位元一致。
+
+## 19. VVN01 原有使用者／建置／部署文件（歷史基線）
+
+- [CARGO_CLI_ROBOT_MANUAL.md](../../CARGO_CLI_ROBOT_MANUAL.md)：Cargo CLI 學習、模擬及安全邊界簡要說明；需擴充成完整操作手冊。
+- [165_REPORT_LOOP_MANUAL.md](../165_REPORT_LOOP_MANUAL.md)：165 證據整理與通報準備迴路；維持使用者確認，不自動送出。
+- [README.md](../../README.md)：VVN01 架構、API security baseline、build 與 recovery note。
+- [BUILD.md](../../BUILD.md)：Gradle／Maven dual-build contract；屬 V4.3.1 文件版本，需與最新 CI 同步追蹤。
+- [DEPLOYMENT.md](../../DEPLOYMENT.md)：原始 V4.2 Gradle-only 部署說明；與 BUILD.md／README 的 dual-build 說明有版本差異，已列為文件一致性補正項。
+- 這些文件已存在於 remediation branch；內容長度與版本不同，仍須逐份補齊使用者操作、維修、回復、環境差異與驗收證據。
