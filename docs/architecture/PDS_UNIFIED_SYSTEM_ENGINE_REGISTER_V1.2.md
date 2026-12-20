@@ -609,3 +609,26 @@ LCExt 另須建立 Context Graph／Case Narrative Model，整合說話者、對�
 完整規格：[PDS Language & Context Database Architecture V1.1](PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.1.md)。
 
 狀態：Requirement APPROVED；Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
+
+## 25. 引擎壓力與整合驗證系統（ESIVS）
+
+ESIVS（PDS-ESIVS-001）是獨立品質驗證責任系統，負責引擎清冊完整性、單引擎測試、鏈路測試、全系統測試、重複壓力測試、安全測試、結果證據及缺口分類。它不隸屬於受測引擎，不得自我核准，也不得修改五證、三鏡、Confidence、Risk、Routing 或 Judge 政策。
+
+- VVN01 測試目錄：18 個具名引擎；JudgeEngine 仍標示間接覆蓋，IntegrationIntegrityEngine 的 AnalysisResult overload 尚待直接測試。
+- VVN01 ESIVS 測試：26 個必要 Spring 元件檢查、250 次單引擎重複執行、100 次完整 JudgmentPipeline 重複執行、路由邊界檢查。
+- 入口：[ESIVS V1.0.1](../testing/ESIVS_ENGINE_STRESS_INTEGRATION_VERIFICATION_SYSTEM_V1.0.md)；單引擎／目錄／鏈路／全量執行器：[verify-engine.sh](../../scripts/verify-engine.sh)。
+- VVN01 精確 commit `602a51551e5763b5f123d98f2791d2b611e0116d` 的 CI run `50618350018` 已成功；此證據只涵蓋該 commit 與 CI 環境，不代表生產部署、跨系統或前端驗收。
+
+## 26. PDS 缺失補正代辦與驗收追蹤系統（PRTS）
+
+PRTS（PDS-PRTS-001）是獨立修復工單與依賴追蹤責任系統。它接收 ESIVS 與原始碼盤點所發現的缺失，管理優先級、核准、修正分支、複驗要求及獨立結案證據；不執行測試、不代替專業引擎判斷，也不能自行核准自己的修復。
+
+- 持久化佇列：GitHub Issues，首批七項工作單已建立。
+- 執行狀態：Issue-backed queue 已建立；專用 App UI、REST task API、自動 CI 轉工單、自動派工及跨 repository board 尚未實作。
+- 規格：[PRTS V1.0](../testing/PDS_REMEDIATION_TASK_SYSTEM_V1.0.md)。
+
+## 27. Register revision record
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.5 | 2026-12-20 | Register independent ESIVS verification and PRTS remediation tracking responsibilities with exact-commit acceptance boundary |

@@ -334,3 +334,21 @@ docs/
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.4 | 2026-12-20 | 登錄 LCExt V1.1 全案上下文分析及自動語言更新架構 |
+
+## 27. 引擎壓力與整合驗證系統（ESIVS）
+
+- [ESIVS 引擎壓力與整合驗證系統 V1.0.1](../testing/ESIVS_ENGINE_STRESS_INTEGRATION_VERIFICATION_SYSTEM_V1.0.md)：單引擎、18 引擎測試映射、26 個 Spring 元件檢查、250 次單引擎重複、100 次完整管線重複、全量 CI 與安全驗收。
+- CLI 入口：`bash scripts/verify-engine.sh --help`；可執行單引擎、目錄、鏈路及全量測試。
+- 狀態：測試範圍已實作；VVN01 精確 commit CI 已通過；尚非正式部署服務或前端儀表板。
+
+## 28. PDS 缺失補正代辦與驗收追蹤系統（PRTS）
+
+- [PRTS 缺失補正代辦與驗收追蹤系統 V1.0](../testing/PDS_REMEDIATION_TASK_SYSTEM_V1.0.md)：以 GitHub Issues 作為持久工單佇列，記錄來源、分支、commit、缺失、依賴、核准、修正、複驗及獨立結案證據。
+- ESIVS 負責測試與產生缺口；PRTS 負責追蹤修正；PDS 負責跨系統登錄與整合治理。
+- 狀態：Issue-backed queue 已建立；專用 App UI、REST task API、自動派工及跨 repo board 尚未實作。
+
+## 29. 索引修訂紀錄
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.5 | 2026-12-20 | 登錄 ESIVS 測試驗收系統與 PRTS 缺失補正追蹤系統，明確區分測試、修復與治理責任 |

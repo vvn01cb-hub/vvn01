@@ -109,3 +109,38 @@ The runs do not prove:
 - No original branch merge, production deployment, production database mutation, external API connection or core decision-policy change is authorized by this report.
 - Unknown, blocked and untested states are not treated as safe or passed.
 - A successful repository CI is not a production security certification.
+
+
+## 8. Latest ESIVS acceptance evidence — exact commit
+
+- Tested branch: `work/pds-vvn01-parallel-remediation-2026-12-20`
+- Exact tested commit: `602a51551e5763b5f123d98f2791d2b611e0116d`
+- CI run: [50618350018](https://github.com/vvn01cb-hub/vvn01/actions/runs/50618350018)
+- CI conclusion: **SUCCESS**
+- Deployment/runtime: NOT DEPLOYED / UNKNOWN
+
+Observed successful workflow steps:
+- Maven full test suite.
+- ESIVS Engine Catalog Completeness Gate.
+- Gradle full test suite.
+- Spring Boot BootJar.
+- Docker image build.
+
+Maven test summary on the exact commit:
+- 91 tests, 0 failures, 0 errors, 4 skipped.
+- ESIVS `EngineVerificationSystemTests`: 5 tests, 0 failures/errors/skips. This includes the Spring application-context component check, 250 repeated isolated-engine executions, 100 linked pipeline executions, and routing boundary checks.
+- ESIVS `EngineVerificationCatalogTests`: 21 tests, 0 failures/errors/skips. This includes 18 named engine-to-test-method checks and three registry/policy status checks.
+- The four skipped tests are the three V-24 cases and one V-26 case; they remain BLOCKED and are not counted as passed.
+- Gradle test task, BootJar and Docker build completed successfully on the same exact commit.
+
+A previous ESIVS implementation attempt failed compilation because it referenced package-private test classes across packages. That failure was corrected by using class-name reflection, and the corrected exact commit above passed Maven, the dedicated catalog gate, Gradle, BootJar and Docker build. Earlier cancelled runs are not counted as successful evidence.
+
+This run proves the VVN01 repository test/build scope only. It does not prove:
+- all 18 engines have exhaustive boundary/adversarial tests;
+- JudgeEngine has a direct isolated suite;
+- IntegrationIntegrityEngine's AnalysisResult overload is covered;
+- load/soak/concurrent/multi-node/fault-injection or penetration tests;
+- frontend/browser button and page operation;
+- PDS, NIRA, UKRD, Guardian, Sentinel, DESTROYER or other separately documented systems are implemented;
+- UDE durable persistence, real handoff transport, production key custody or external sandbox integration;
+- deployment, production health, legal/privacy sign-off or bank-grade certification.
