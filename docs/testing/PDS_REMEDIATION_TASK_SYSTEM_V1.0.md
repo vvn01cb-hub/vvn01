@@ -268,3 +268,83 @@ All listed issues remain OPEN. No issue is closed by this plan update.
 |---|---|---|
 | 1.0.0 | 2026-12-20 | Establish PRTS ownership, issue-backed work queue, lifecycle, evidence contract, closure gates and initial seven remediation tasks |
 | 1.1.0 | 2026-12-20 | Freeze MVP to existing VVN01/UDE remediation branches; map Article 15/16 boundaries; split executable code/tests from human approval gates; add concurrency, signed audit, quarantine, Compose and reproducibility work items |
+
+
+## 16. PDS Unified System & Engine Register V1.2.1 — execution schedule
+
+**Baseline date:** 2026-12-20  
+**Execution status:** Phase 0 issue queue established; Phase 1 remote CI evidence checked; local Apple M2 8 GB execution NOT_RUN.  
+**Scope:** Existing VVN01 and UDE remediation branches only. No original-branch writes, merges, production deployment, new repository/service/database, or unauthorized core decision changes.
+
+### 16.1 Frozen scope
+
+P2 peripheral expansion is FROZEN for this execution window: UKRD, POE, UAP, LCExt, full DESTROYER service and Script Art Academy historical recovery are deferred. Do not create or expand these systems in this run.
+
+### 16.2 Current immutable branch baselines
+
+The handoff SHAs are valid ancestors, not current remote branch heads. Never reset either branch backward to the handoff SHA.
+
+| Branch | Handoff SHA | Remote HEAD at schedule verification | Relation |
+|---|---|---|---|
+| VVN01 remediation | 16db22814b084b7d5adc19ca905da2c4e0c24c2a | dea12709e909aad256dca9a2d027985dbcfed3e1 | Handoff SHA is ancestor; branch HEAD is 160 commits ahead |
+| UDE remediation | 325b456a28880549e1fb0c1d517f59c66ac35239 | 1722cd1a8c9ab7cf292c0d246185bb9cb0486672 | Handoff SHA is ancestor; branch HEAD is 3 commits ahead |
+
+Original branch comparison baselines:
+- VVN01 `recovery/v4.5-evidence-first`: 2ba9f4b29038d030901d3b821caa9a568f501033
+- UDE `ude/core-domain-v1.0`: 6afc0c2d6ab2b7e00f5e93c70ff28e3fc618febe
+
+These are comparison anchors only. Do not write, merge or reset original branches.
+
+### 16.3 PRTS V1.2.1 issue mapping
+
+All 12 schedule work items carry the GitHub label `gate:policy-approval-required`. This label means approval is required; it does not mean approval has been granted.
+
+| Schedule ID | Scope | GitHub issue |
+|---|---|---|
+| PRTS-P0-01 | V-24 official-claim / counter-evidence integrity | [#5](https://github.com/vvn01cb-hub/vvn01/issues/5) |
+| PRTS-P0-02 | V-26 unverified evidence excluded from confidence | [#5](https://github.com/vvn01cb-hub/vvn01/issues/5) |
+| PRTS-P0-03 | Routing low-confidence/high-unknown AUTO fail-closed | [#5](https://github.com/vvn01cb-hub/vvn01/issues/5) |
+| PRTS-P0-04 | VVN01 18-engine direct behavior and contract tests | [#4](https://github.com/vvn01cb-hub/vvn01/issues/4) |
+| PRTS-P0-05 | Written P0 policy approval record | [#15](https://github.com/vvn01cb-hub/vvn01/issues/15) |
+| PRTS-P1-01 | Tenant/case ownership isolation | [#8](https://github.com/vvn01cb-hub/vvn01/issues/8) |
+| PRTS-P1-02 | TerminalIngressService trusted identity binding | [#16](https://github.com/vvn01cb-hub/vvn01/issues/16) |
+| PRTS-P1-03 | VVN01 concurrent idempotency and transaction atomicity | [#10](https://github.com/vvn01cb-hub/vvn01/issues/10) |
+| PRTS-P1-04 | Multi-node rate limit and trusted proxy validation | [#17](https://github.com/vvn01cb-hub/vvn01/issues/17) |
+| PRTS-P1-05 | Explicit non-default production Spring profile | [#14](https://github.com/vvn01cb-hub/vvn01/issues/14) |
+| PRTS-P1-06 | UDE 14-port inventory, RFC 8785 and fail-closed contracts | [#18](https://github.com/vvn01cb-hub/vvn01/issues/18) |
+| PRTS-P1-07 | UDE signed audit checkpoint rollback/tail-deletion tests | [#11](https://github.com/vvn01cb-hub/vvn01/issues/11) |
+
+Existing UDE follow-up issues #12 (durable handoff idempotency) and #13 (quarantine custody) remain OPEN and are retained as related blockers, not silently closed or treated as completed by the 14-port inventory.
+
+### 16.4 P0 policy approval gate
+
+- P0-01 through P0-03 are approval-gated. Existing acceptance expectations are recorded, but core implementation remains blocked until an identifiable written policy approval is attached.
+- Preserve the existing confidence threshold 70 for this MVP.
+- Do not alter Five Evidence, Three Lens, Risk, Routing, Judge weights or semantics without separate explicit approval.
+- Regression test authoring, source inspection and fail-closed negative tests may proceed without changing production decision behavior.
+
+### 16.5 Verification evidence at current remote HEADs
+
+- VVN01 `dea12709e909aad256dca9a2d027985dbcfed3e1`: GitHub Actions run [50620379034](https://github.com/vvn01cb-hub/vvn01/actions/runs/50620379034) completed SUCCESS. The workflow included Maven, Gradle Test, BootJar and Docker build steps.
+- UDE `1722cd1a8c9ab7cf292c0d246185bb9cb0486672`: GitHub Actions run [50611893788](https://github.com/vvn01cb-hub/vvn01/actions/runs/50611893788) completed SUCCESS. This is CI evidence for the exact UDE commit only; it does not prove durable production adapters, signature key custody or production handoff.
+- The VVN01 handoff SHA `16db22814b084b7d5adc19ca905da2c4e0c24c2a` also has a successful workflow run [50605225084](https://github.com/vvn01cb-hub/vvn01/actions/runs/50605225084), but the current branch HEAD is newer and must be used for current acceptance.
+- UDE handoff SHA `325b456a28880549e1fb0c1d517f59c66ac35239` has a successful pull-request workflow run [50601475605](https://github.com/vvn01cb-hub/vvn01/actions/runs/50601475605); current branch HEAD evidence is the run above.
+
+### 16.6 Local hardware and execution limitations
+
+Apple M2 / 8 GB local clean-checkout execution is NOT_RUN because this session has no access to the user's local Mac. GitHub Actions clean-checkout CI is not a substitute for local Mac resource/OOM acceptance. Local execution must be serial, exact-SHA pinned, logged and stopped at first failure.
+
+### 16.7 Outstanding blockers
+
+- Written P0 policy approval is still required before any V-24/V-26/Routing core behavior change.
+- VVN01 tenant/resource authorization, terminal identity binding, multi-node rate limiting/proxy trust and JDBC idempotency/transaction atomicity require direct negative/integration tests.
+- UDE 14-port inventory requires source-backed status and direct RFC 8785/outage tests; interface-only ports remain incomplete.
+- Signed audit checkpoint tail-deletion/rollback protection requires approved signature format/trust root and a real verifier/store test adapter.
+- Docker Compose profile validation is not yet evidenced by this schedule update.
+- No local M2 test run, deployment or runtime health is claimed.
+
+### 16.8 Revision record
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.1 | 2026-12-20 | Add the 12-item PRTS execution mapping, freeze P2 expansion, reconcile handoff SHAs with current remote HEADs, record exact CI evidence and local Mac execution limitation. |
