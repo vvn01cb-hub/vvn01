@@ -1,4 +1,4 @@
-name: UDE Core Java 17 CI
+name: UDE Core and JSON Adapter Java 17 CI
 
 on:
   push:
@@ -6,10 +6,12 @@ on:
       - "ude/**"
     paths:
       - "ude-core/**"
+      - "ude-adapter-json/**"
       - ".github/workflows/ude-core-ci.yml"
   pull_request:
     paths:
       - "ude-core/**"
+      - "ude-adapter-json/**"
       - ".github/workflows/ude-core-ci.yml"
 
 permissions:
@@ -27,6 +29,9 @@ jobs:
           distribution: temurin
           java-version: "17"
           cache: maven
-      - name: Run unit tests
+      - name: Test and install framework-neutral core
         working-directory: ude-core
+        run: mvn --batch-mode --no-transfer-progress install
+      - name: Test JSON adapter
+        working-directory: ude-adapter-json
         run: mvn --batch-mode --no-transfer-progress test
