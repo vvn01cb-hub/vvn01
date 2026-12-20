@@ -15,6 +15,7 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Quarantine record, custody event, immutable transition and fail-closed lifecycle policy.
 - Framework-neutral ports for contract registry, schema validation, canonicalization, provenance assessment, authorization policy, handoff, quarantine persistence and append-only audit.
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance and authorization.
+- Core-enforced approval binding to the exact exchange purpose, payload digest and recipient, before the authorization-policy adapter is called.
 - Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
 - `AuditChainIntegrityService` calculates and verifies deterministic SHA-256 audit-chain entries using versioned, length-prefixed UTF-8 encoding.
 - `AuditChainCheckpointVerifier` checks a complete chain against an independently stored latest signed checkpoint through explicit storage and signature-verification ports.
@@ -24,11 +25,11 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 
 ## Preflight and audit safety boundaries
 
-The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance, missing approvals, approval-reference mismatches and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
+The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance, missing approvals, approval-reference or envelope-scope mismatches and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
 
 The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. The checkpoint verifier can compare its head with a latest signed checkpoint obtained through ports, but no concrete protected checkpoint store, signer, key management or signature algorithm is implemented. Anti-rollback depends on those independent production controls. No append-only storage or distributed sequence allocation is implemented.
 
-Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity. Production blockers and release acceptance gates are tracked in `docs/UDE_PRODUCTION_READINESS_DECISION_REGISTER_V1.0.md`.
+Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity. Approval binding and policy-adapter duties are defined in `docs/AUTHORIZATION_SCOPE_CONTRACT_V1.0.md`. Production blockers and release acceptance gates are tracked in `docs/UDE_PRODUCTION_READINESS_DECISION_REGISTER_V1.0.md`.
 
 ## Port boundary
 
