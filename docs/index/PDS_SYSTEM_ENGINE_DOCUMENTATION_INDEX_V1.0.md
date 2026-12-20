@@ -325,3 +325,12 @@ docs/
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.3 | 2026-12-20 | 新增 Language & Context 資料庫、語料治理與詞彙／句型制定架構索引 |
+## 26. Language & Context V1.1 — 全案上下文與自動語言更新
+
+- [PDS Language & Context Database Architecture V1.1](../architecture/PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.1.md)：統一關鍵詞／語錄、全案上下文推理、案件邏輯圖、未知表達探索、自動搜尋候選更新及人工審查。
+- UAP 使用者輔助規格已補充上下文驅動的案件呈現、一鍵金流與對話交叉檢查、詞庫新鮮度及候選審查狀態。
+- Requirement APPROVED；Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.4 | 2026-12-20 | 登錄 LCExt V1.1 全案上下文分析及自動語言更新架構 |
