@@ -15,7 +15,10 @@ public class CounterEvidenceEngine {
         if (hasAny(text, "不要告訴別人", "不要詢問", "不要聯絡官方", "保密"))
             checks.add("要求隔離或保密，反而是重要風險訊號。");
         if (checks.isEmpty()) checks.add("目前沒有可由輸入文字獨立確認的反證；缺少反證不等於詐騙成立。");
-        return new CounterEvidenceResult(List.copyOf(checks), checks.size() == 1 && checks.get(0).startsWith("目前沒有"));
+
+        // No trusted external verifier is wired into this engine. Therefore
+        // none of these text-derived findings can qualify as independent counter-evidence.
+        return new CounterEvidenceResult(List.copyOf(checks), true);
     }
 
     private boolean hasAny(String text, String... words) {
