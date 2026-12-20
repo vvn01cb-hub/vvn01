@@ -32,6 +32,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 class JudgmentPipelineTests {
     private JudgmentPipeline pipeline() {
+        return pipeline(new NoopCargoAiGateway());
+    }
+
+    private JudgmentPipeline pipeline(CargoAiGateway gateway) {
         var confidence = new ConfidenceEngine();
         var routing = new RoutingEngine();
         return new JudgmentPipeline(
@@ -50,7 +54,7 @@ class JudgmentPipelineTests {
             new ResultGenerator(),
             new KeywordEngine(new com.scamtruth.keyword.KeywordNormalizer(), new com.scamtruth.keyword.KeywordDictionary()),
             new UnknownEngine(), new VerificationActionEngine(), new SafetyGateway(),
-            new NoopCargoAiGateway(), new FactExtractionEngine()
+            gateway, new FactExtractionEngine()
         );
     }
 
