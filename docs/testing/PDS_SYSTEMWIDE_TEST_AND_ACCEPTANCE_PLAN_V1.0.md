@@ -31,7 +31,19 @@
 | FAILED | 實際執行失敗 |
 | WAIVED | 依法及依憲章完成明確例外核准；不得由測試作者自行豁免 |
 
-## 3. PDS Universal-Plus 測試工作包\n\n- 每一種來源 connector（Files／Database／API／Code／Cloud）須有唯讀、身份權限、scope、timeout、rate-limit、來源變更及錯誤測試。\n- Parser／SchemaDetector：格式錯誤、超大檔、編碼、損毀、schema drift。\n- Fingerprint：SHA-256 deterministic vectors、重複內容、byte-level 變更、檔案 metadata 不一致。\n- Normalizer：原始值保留、時區、編碼、數字、null 與 locale。\n- Classifier／Relationship：誤分類、錯誤關聯、相似名稱 false positive。\n- Conflict／MissingData：來源矛盾、欄位缺漏、不得自動覆蓋。\n- Version／Provenance：歷史追溯、digest、轉換鏈、rollback 與資料保全。\n- Integration：UDE contract、authorization、idempotency、replay、signature、receipt 與 VVN01 handoff。\n- Deterministic／AI 分離：AI 建議不可偽裝成 hash/schema 驗證或來源真實性。\n\n## 4. VVN01 測試補正工作包
+## 3. PDS Universal-Plus 測試工作包
+
+- 每一種來源 connector（Files／Database／API／Code／Cloud）須有唯讀、身份權限、scope、timeout、rate-limit、來源變更及錯誤測試。
+- Parser／SchemaDetector：格式錯誤、超大檔、編碼、損毀、schema drift。
+- Fingerprint：SHA-256 deterministic vectors、重複內容、byte-level 變更、檔案 metadata 不一致。
+- Normalizer：原始值保留、時區、編碼、數字、null 與 locale。
+- Classifier／Relationship：誤分類、錯誤關聯、相似名稱 false positive。
+- Conflict／MissingData：來源矛盾、欄位缺漏、不得自動覆蓋。
+- Version／Provenance：歷史追溯、digest、轉換鏈、rollback 與資料保全。
+- Integration：UDE contract、authorization、idempotency、replay、signature、receipt 與 VVN01 handoff。
+- Deterministic／AI 分離：AI 建議不可偽裝成 hash/schema 驗證或來源真實性。
+
+## 4. VVN01 測試補正工作包
 
 ### VVN01-P0-A：決策完整性
 - V-24：官方網站／App／公告等自我聲稱不得被視為來源驗證；未經獨立可信來源核對，Unknown 不得清除。
