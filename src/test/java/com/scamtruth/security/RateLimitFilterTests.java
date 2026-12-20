@@ -40,4 +40,25 @@ class RateLimitFilterTests {
 
         assertThat(response.getStatus()).isEqualTo(200);
     }
+
+    @Test
+    void forwardedForHeaderCannotRotateRateLimitIdentity() throws ServletException, IOException {
+        RateLimitFilter filter = new RateLimitFilter(1);
+        FilterChain chain = (request, response) -> {};
+
+        MockHttpServletRequest first = new MockHttpServletRequest("GET", "/api/scam/CASE-1");
+        first.setRemoteAddr("192.0.2.10");
+        first.addHeader("X-Forwarded-For", "203.0.113.1");
+        MockHttpServletResponse firstResponse = new MockHttpServletResponse();
+        filter.doFilter(first, firstResponse, chain);
+        assertThat(firstResponse.getStatus()).isEqualTo(200);
+
+        MockHttpServletRequest second = new MockHttpServletRequest("GET", "/api/scam/CASE-1");
+        second.setRemoteAddr("192.0.2.10");
+        second.addHeader("X-Forwarded-For", "203.0.113.2");
+        MockHttpServletResponse secondResponse = new MockHttpServletResponse();
+        filter.doFilter(second, secondResponse, chain);
+
+        assertThat(secondResponse.getStatus()).isEqualTo(429);
+    }
 }
