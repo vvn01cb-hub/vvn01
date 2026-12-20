@@ -17,6 +17,8 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance and authorization.
 - Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
 - `AuditChainIntegrityService` calculates and verifies deterministic SHA-256 audit-chain entries using versioned, length-prefixed UTF-8 encoding.
+- Idempotency claim models and `HandoffIdempotencyStore` port define atomic first-acceptance, duplicate reuse and changed-fingerprint conflict outcomes.
+- `HandoffIdempotencyService` delegates claim decisions to the durable store port and fails closed when no decision is returned.
 - `ExchangePreflightResult` reports blockers and is ready only when every required check passes.
 
 ## Preflight and audit safety boundaries
@@ -51,4 +53,4 @@ Historical GitHub Actions Java 17 Maven test runs #22, #26, #29, #30, #32 and #3
 
 Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI and deterministic audit-chain calculation/verification. Each change still requires its corresponding current CI run to pass.
 
-Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, durable idempotency, append-only audit storage, independently protected audit checkpoints/signatures, dependency/static analysis, security review and integration design approval.
+Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, independently protected audit checkpoints/signatures, dependency/static analysis, security review and integration design approval.
