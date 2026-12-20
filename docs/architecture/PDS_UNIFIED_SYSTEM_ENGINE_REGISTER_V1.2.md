@@ -468,17 +468,20 @@ Preserve originals. Remediation is additive and traceable. Never delete or overw
 - Confirmed boundary: Maintenance/repair is distinct from Recovery, Monitoring, Incident Response and Independent QA; repair owner cannot self-approve or self-release.
 - Automatic fault localization, root-cause analysis, repair-plan generation, security validation, regression testing, rollback, quarantine and independent repair acceptance remain NEEDS_DEFINITION until original Project Data is recovered. Do not present these candidate capabilities as confirmed user requirements.
 
-### 腳本藝術學院 (historical user-approved name)
-- Recovered rename sequence: SIES → 腳本情報部 → 腳本藝術學院; the latter rename was explicitly made by the user in prior discussion.
-- User-confirmed direction: scripts must be logical and analyze the scammer's perspective, including fear/trust conditions.
-- Requirement: APPROVED. Implementation: NOT_FOUND / NOT_VERIFIED. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
-- It remains separate from VVN01 judgment authority. It cannot alter JudgeEngine outcomes or publish externally without governed approval.
-- The wider proposed scope (news/literature/case research, scam psychology, simulation, validation, knowledge archive and release governance) is historical assistant-described scope and remains NEEDS_DEFINITION until source-level confirmation.
-- SICA is an assistant-proposed acronym, not a confirmed canonical user name.
+### 腳本藝術學院
+- Canonical requirement: 腳本藝術學院 (user correction: not 情報藝術學院).
+- Historical rename sequence: SIES → 腳本情報部 → 腳本藝術學院.
+- Requirement: APPROVED as an independent system.
+- User-confirmed mission/scope: research news, literature and cases; scam-psychology analysis; original logical script creation; scammer-perspective scenario analysis (including fear/trust conditions); simulation and validation; knowledge curation.
+- Implementation: NOT_FOUND / NOT_VERIFIED. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
+- It must not be merged into EIN or CIDS, cannot change VVN01 evidence/risk/routing/judgment rules or outcomes, and cannot publish externally without governed approval.
+- Research and script outputs retain provenance, source dates, uncertainty, counterexamples, version history and reviewer decisions; they are not automatically evidence or verdicts.
+- Any additional capabilities beyond the scope above remain NEEDS_DEFINITION pending source-level recovery.
 
-### 情報藝術學院
-- Requirement: REQUESTED. Implementation: NOT_FOUND. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
-- Exact responsibilities and identity relationship to 腳本藝術學院 have not been recovered. Do not merge, rename or alias the two without original Project Data evidence.
+### 情報藝術學院 — correction of mistaken label
+- The user clarified that this is not the intended system name and did not request this system under that label.
+- Do not retain it as a separate approved/requested system based solely on the earlier mistaken summary.
+- Do not alias it to 腳本藝術學院; the canonical requested system is 腳本藝術學院.
 
 
 ## V-24 source audit evidence — confirmed, remediation blocked
