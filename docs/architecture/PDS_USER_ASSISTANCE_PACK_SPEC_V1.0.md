@@ -213,3 +213,24 @@ UAP 的白話引導、專業詞彙解釋、錯誤提示、風險說明與查證�
 - LCExt 不可改變 MoneyFlowEngine 分析結果、五證狀態、Confidence／Risk／Routing 或 JudgeEngine。
 
 狀態：Language & Context 架構已登錄；Engine／DB／API／UAP UI 尚未實作或驗證。
+## 11. MoneyFlowEngine 原始碼能力邊界與差距（Source Trace V1.0.2）
+
+查核分支：work/pds-vvn01-parallel-remediation-2026-12-20。
+查核檔案：src/main/java/com/scamtruth/moneyflow/MoneyFlowEngine.java。
+
+目前可確認的實作僅有 analyze(String text)：以文字關鍵詞偵測「匯款／轉帳／入金」、「保證金／手續費／解凍／洗碼量」、「提款／出金／退款」、「銀行帳號／信用卡」等詞組，回傳 PAYMENT_REQUEST、FEE_ESCALATION、WITHDRAWAL_BARRIER、FINANCIAL_IDENTIFIER 等階段標籤，以及 moneyInvolved／escalationPattern 布林值。
+
+這不是交易明細匯入器，也不是帳戶間資金流圖、交易異常偵測或銀行資料核驗功能。當前未在此分支找到 MoneyFlowEngine 專用測試檔；未驗證 CSV／OFX／QIF／PDF 解析、交易欄位正規化、時間序列、收付款人關聯、拆分交易、退款回流、跨幣別、誤報／漏報或來源檔追溯。
+
+因此狀態應分開記錄：
+- MoneyFlowEngine 文字線索模組：Implementation PARTIAL（source found）。
+- 一鍵異常金流交易明細掃描：Implementation NOT_FOUND。
+- 交易資料匯入／正規化／關聯分析：Implementation NOT_FOUND。
+- 專用測試與驗收：Verification NOT_TESTED。
+- UAP UI／部署：NOT_DEPLOYED。
+
+下一階段必須先建立交易資料契約、唯讀匯入器、原文雜湊與欄位映射、交易關聯模型、異常規則版本及人工覆核流程，再補單元／契約／整合／安全／誤報漏報驗收；不得把現有關鍵詞掃描宣稱為已完成一鍵異常金流功能。
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.2 | 2026-12-20 | 補入 MoneyFlowEngine 原始碼能力與交易明細掃描缺口，區分文字線索模組與完整一鍵金流掃描 |
