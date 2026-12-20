@@ -27,8 +27,6 @@ import java.util.Iterator;
 public final class Rfc8785JsonCanonicalizationAdapter implements CanonicalizationPort {
     public static final String PROFILE_ID = "JCS_RFC8785_V1";
     private static final int MAX_INPUT_BYTES = 1_048_576;
-    private static final BigInteger MAX_SAFE_INTEGER =
-            new BigInteger("9007199254740991");
     private static final String ROOT_PREFIX = "{\"_ude_jcs_root\":";
 
     private final ObjectMapper preflightMapper;
@@ -109,20 +107,12 @@ public final class Rfc8785JsonCanonicalizationAdapter implements Canonicalizatio
             return;
         }
         if (node.isNumber()) {
-            if (node.isIntegralNumber()) {
-                BigInteger value = node.bigIntegerValue();
-                if (value.abs().compareTo(MAX_SAFE_INTEGER) > 0) {
-                    throw new IllegalArgumentException(
-                            "UDE-JCS-004: Integer exceeds the I-JSON safe integer range");
-                }
-            } else {
-                BigDecimal value = node.decimalValue();
-                double binary64 = value.doubleValue();
-                if (!Double.isFinite(binary64)
-                        || (binary64 == 0.0d && value.signum() != 0)) {
-                    throw new IllegalArgumentException(
-                            "UDE-JCS-004: Number is outside the supported IEEE 754 range");
-                }
+            BigDecimal value = node.decimalValue();
+            double binary64 = value.doubleValue();
+            if (!Double.isFinite(binary64)
+                    || (binary64 == 0.0d && value.signum() != 0)) {
+                throw new IllegalArgumentException(
+                        "UDE-JCS-004: Number is outside the supported IEEE 754 range");
             }
             return;
         }
