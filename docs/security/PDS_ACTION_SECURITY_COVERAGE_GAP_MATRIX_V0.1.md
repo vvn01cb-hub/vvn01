@@ -2,7 +2,7 @@
 
 - Date: 2026-12-20
 - Branch: `work/pds-vvn01-parallel-remediation-2026-12-20`
-- Purpose: first evidence-bounded coverage register implementing TCGC V1.0 Articles 4–14.
+- Purpose: first evidence-bounded coverage register implementing TECGC V1.0 Articles 4–14.
 - Status: INITIAL INVENTORY — NOT A SECURITY CERTIFICATION.
 - Rule: NOT_EVIDENCED means the inspected source/configuration does not prove the control; it does not prove a live breach or prove the control is absent in every deployment.
 
