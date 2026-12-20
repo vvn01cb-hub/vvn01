@@ -93,4 +93,26 @@ class ExchangeEnvelopeJsonCodecTest {
         assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
     }
 
+    @Test
+    void rejectsTrailingJsonTokens() {
+        String json = codec.encode(sample()) + " {}";
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
+    @Test
+    void rejectsSameProducerAndConsumerThroughDomainInvariant() {
+        String json = codec.encode(sample()).replace(
+                "\"consumerSystemId\":\"system-b\"",
+                "\"consumerSystemId\":\"system-a\"");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
+    @Test
+    void rejectsExpiryNotAfterCreationThroughDomainInvariant() {
+        String json = codec.encode(sample()).replace(
+                "\"expiresAt\":\"2026-12-20T01:00:00Z\"",
+                "\"expiresAt\":\"2026-12-20T00:00:00Z\"");
+        assertThrows(IllegalArgumentException.class, () -> codec.decode(json));
+    }
+
 }
