@@ -1,7 +1,7 @@
-# PDS 全系統架構確認與原始資料追溯 V1.0
+# PDS 全系統架構確認與原始資料追溯 V1.0.1
 
 - 文件 ID：PDS-ARCH-SOURCE-TRACE-001
-- 版本：1.0.0
+- 版本：1.0.1
 - 建立日期：2026-12-20
 - 狀態：SOURCE-TRACE BASELINE / 持續補正
 - 主核對分支：work/pds-vvn01-parallel-remediation-2026-12-20
@@ -306,4 +306,4 @@ Library archive inventory 已找到 39 筆 VVN01 歷史 ZIP，完整檔名、siz
 
 | 版本 | 日期 | 修訂內容 | 證據 |
 |---|---|---|---|
-| 1.0.0 | 2026-12-20 | 首次建立全系統架構確認、分支基線、VVN01 16 模組、Risk/Routing 獨立邊界、UDE 14 ports、獨立系統需求清單、測試與 CI 證據及缺口優先序 | GitHub tree、架構登錄表、程式碼、測試檔及 workflow run |
+| 1.0.0 | 2026-12-20 | 初始建立全系統架構確認、分支基線、PDS 16 核心模組、VVN01 18 具名引擎、UDE 14 ports、獨立系統需求清單、測試與 CI 證據及缺口優先序 | GitHub tree、架構登錄表、程式碼、測試檔及 workflow run |\n| 1.0.1 | 2026-12-20 | 加入 Library archive provenance、PDS→UDE→VVN01 資料流、來源差異與回收缺口；修正 18 引擎計數與章節 | GitHub、Library archive_inventory、TEXT_SOURCE_EXPORT |
