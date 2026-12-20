@@ -19,12 +19,11 @@ libraries and transport frameworks.
 
 ## Not implemented
 
-- Runtime execution of the JSON Schema resource in `ude-core`.
 - Authentication or binding of producer identity to a trusted transport.
 - Payload retrieval, canonicalization, or digest recomputation.
 - Provenance assessment or scoped authorization.
 - Durable idempotency, receipt persistence, append-only audit storage, or dispatch.
 
 A successful decode means only that the JSON document passed this adapter's
-structural/domain mapping checks. It does not mean the exchange is trusted,
+JSON Schema and domain-mapping checks. It does not mean the exchange is trusted,
 authorized, integrity-verified, or ready for handoff.
