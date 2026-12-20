@@ -238,3 +238,11 @@ docs/
 |---|---|---|---|
 | 1.0.0 | 2026-12-20 | 建立全生態系統文件分類、系統／引擎索引、服務手冊、使用者指南、維修手冊、恢復流程與文件驗收標準 | 已建立索引基線；逐引擎文件仍待盤點及撰寫 |\n| 1.0.1 | 2026-12-20 | 加入標準文件包範本、逐系統交付規劃及創造者接任文件索引；明確區分模板存在與逐系統手冊完成 | 已提交 GitHub；逐系統手冊待盤點 |
 
+
+
+## 13. 首批已建立的系統操作與維修手冊
+
+- [VVN01 系統操作、服務與維修手冊 V1.0](../manuals/VVN01_SYSTEM_USER_AND_MAINTENANCE_MANUAL_V1.0.md)：以 ScamInputController、TerminalController、InputCenter、JudgmentPipeline、Repository、安全設定與測試檔為來源。
+- [UDE 獨立交換核心操作、服務與維修手冊 V1.0](../../ude-core/docs/UDE_USER_AND_MAINTENANCE_MANUAL_V1.0.md)：位於 UDE remediation branch，依 core、JSON adapter、14 ports、status matrix 與 durable adapter plan 建立。
+- 以上是首批 SOURCE-VERIFIED DRAFT；並非完整 GUI 使用者手冊或 production runbook。未經來源證實的端點、命令、資料庫操作及部署步驟不提供為可執行指令。
+- 下一批文件順序：PDS/NIRA、UKRD、Guardian/Sentinel/DESTROYER、Maintenance/Recovery/Monitoring/Incident Response、CIDS/CIAPS/SLS、腳本藝術學院、學習與模擬系統、POE；逐一依原始 Project Data 追溯。
