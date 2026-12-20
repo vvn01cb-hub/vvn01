@@ -457,3 +457,25 @@ Preserve originals. Remediation is additive and traceable. Never delete or overw
 **Acceptance requirements:** authenticated and scoped telemetry; reproducible baselines; isolated load/burst/concurrency/queue-saturation/dependency-outage/resource-exhaustion simulations; correctness/security/reliability non-regression; owner approval; independent QA; human approval where consequential; signed release; rollback; safe degradation and auditable change history.
 
 **External resources:** No new external app, paid service, account, device, database, repository or runtime is approved or required for this architecture-recording phase. Later implementation must inventory any proposed resource, purpose, necessity, phase, alternatives, licensing/cost, permission/security risk and availability before use.
+
+
+## Historical requirement recovery addendum — Maintenance / Script Academy / Intelligence Arts Academy
+
+### Maintenance Engine
+- Requirement: REQUESTED / APPROVED as a distinct responsibility domain.
+- Implementation: NOT_FOUND / NOT_VERIFIED.
+- Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
+- Confirmed boundary: Maintenance/repair is distinct from Recovery, Monitoring, Incident Response and Independent QA; repair owner cannot self-approve or self-release.
+- Automatic fault localization, root-cause analysis, repair-plan generation, security validation, regression testing, rollback, quarantine and independent repair acceptance remain NEEDS_DEFINITION until original Project Data is recovered. Do not present these candidate capabilities as confirmed user requirements.
+
+### 腳本藝術學院 (historical user-approved name)
+- Recovered rename sequence: SIES → 腳本情報部 → 腳本藝術學院; the latter rename was explicitly made by the user in prior discussion.
+- User-confirmed direction: scripts must be logical and analyze the scammer's perspective, including fear/trust conditions.
+- Requirement: APPROVED. Implementation: NOT_FOUND / NOT_VERIFIED. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
+- It remains separate from VVN01 judgment authority. It cannot alter JudgeEngine outcomes or publish externally without governed approval.
+- The wider proposed scope (news/literature/case research, scam psychology, simulation, validation, knowledge archive and release governance) is historical assistant-described scope and remains NEEDS_DEFINITION until source-level confirmation.
+- SICA is an assistant-proposed acronym, not a confirmed canonical user name.
+
+### 情報藝術學院
+- Requirement: REQUESTED. Implementation: NOT_FOUND. Verification: NOT_TESTED. Deployment: NOT_DEPLOYED. Runtime: UNKNOWN.
+- Exact responsibilities and identity relationship to 腳本藝術學院 have not been recovered. Do not merge, rename or alias the two without original Project Data evidence.
