@@ -38,7 +38,7 @@
 
 RiskEngine、RoutingEngine 的獨立系統地位已核准，但目前仍是同一 repository 內的 Java 類別。拆分服務／repository 前須完成穩定契約、資料／權限邊界、故障策略、獨立 CI 與整合驗收。
 
-## 3. 主要 orchestration 與資料服務
+## 3. 主要 orchestration 與資料服務\n\nIntegrationIntegrityEngine 是歷史 18 引擎清單中的整合完整性引擎；目前為 VVN01-local adapter/module，待精確對應 UDE/Audit 契約，不能當成獨立部署服務。來源：src/main/java/com/scamtruth/integration/IntegrationIntegrityEngine.java。
 
 | 元件 | 職責 | 來源 |
 |---|---|---|
