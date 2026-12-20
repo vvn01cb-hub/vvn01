@@ -1,7 +1,7 @@
-# PDS System & Engine Documentation Index V1.0
+# PDS System & Engine Documentation Index V1.0.1
 
 - 文件識別碼：PDS-DOC-INDEX-001
-- 版本：1.0.0
+- 版本：1.0.1
 - 狀態：正式文件治理要求／索引基線；逐引擎文件完成度待盤點
 - 憲章依據：[TECGC 權威全文 V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)
 - 適用：PDS、VVN01、UDE 及所有登錄的獨立系統、部門、引擎、介面與服務
@@ -292,3 +292,10 @@ docs/
 ## 20. 原始資料回收缺口
 
 - [PDS 原始資料來源回收與缺口登錄 V1.0](../source-trace/PDS_SOURCE_RECOVERY_GAP_REGISTER_V1.0.md)：明確區分 VVN01 archive inventory、TEXT_SOURCE_EXPORT、PDS 原始 source archive、NIRA blueprint、UDE source 與尚未找到的獨立系統原始資料。
+
+## 21. 索引修訂紀錄
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.0 | 2026-12-20 | 初始系統／引擎文件索引、文件包規範與狀態要求 |
+| 1.0.1 | 2026-12-20 | 加入架構追溯、PDS Universal-Plus 模組、VVN01/UDE 手冊、全系統分布圖、外部測試計畫、歷史 archive provenance 與原始資料回收缺口 |
