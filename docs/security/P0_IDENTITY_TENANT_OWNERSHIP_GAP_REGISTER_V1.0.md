@@ -42,3 +42,40 @@ These observations establish an authorization-design gap in the inspected code. 
 - Do not backfill legacy records to a guessed owner.
 - Do not weaken existing authentication or permit unauthenticated API access.
 - No production schema migration, production data mutation, identity-provider connection or new external account is authorized by this gap register.
+
+## Follow-up source audit — 2026-12-20
+
+**Audited branch HEAD:** `c1cac63478b7c0298058fcf38f829d3b21a24978`
+
+The following source-level details were confirmed after the original gap register was written:
+
+1. `ScamInputController.getCase(caseId)` calls `CaseRepository.findById(caseId)`; `getEvents(caseId)` calls `IntegrationLedgerService.findByCaseId(caseId)`. Neither passes an authenticated principal or tenant scope.
+2. `TerminalController` accepts a caller-provided case ID and passes it to `TerminalIngressService`; the canonical `InputCenter` then checks/reuses the case by case ID only.
+3. `JdbcCaseRepository` selects and updates `scam_cases` by `case_id` only. `JdbcIntegrationEventRepository` selects events by `case_id` only.
+4. Migrations V1–V3 contain no tenant ID, owner subject, membership, or service identity columns. The audit and event records likewise have no tenant scope.
+5. `ApiSecurityConfig` authenticates all `/api/**` routes using HTTP Basic, but authentication is not equivalent to per-case authorization. The inspected configuration does not define tenant roles or resource ownership checks.
+6. `application-prod.properties` obtains Basic credentials from environment variables. This is preferable to hard-coded credentials, but does not provide per-user identities, credential rotation evidence, or tenant isolation.
+7. `spring.servlet.multipart.max-file-size` and `max-request-size` are set to 1MB in the general properties, but no upload controller, attachment repository, quarantine service, malware scanner, or attachment lifecycle was found in the inspected source tree. A size limit alone is not attachment security.
+8. The API's case-read and event-read endpoints are protected by authentication but remain unscoped by resource ownership in the inspected repository calls. This is a confirmed design gap, not evidence of an observed breach.
+
+### Immediate disposition
+
+- **P0 — resource authorization:** BLOCKED pending a trusted identity/tenant contract and safe legacy-record ownership reconciliation.
+- **P0 — case and event data access:** NOT IMPLEMENTED; case ID is currently the only repository scope.
+- **P1 — attachment intake:** NOT IMPLEMENTED; multipart limits exist but no ingestion/quarantine pipeline was found.
+- **P1 — service identities:** NOT IMPLEMENTED / NOT VERIFIED; current Basic auth configuration does not establish distinct least-privilege service principals.
+- **P1 — distributed rate limiting:** PARTIAL; the current filter uses in-memory per-process counters keyed by remote address. It is not a distributed tenant-aware quota.
+- **Frontend DLP:** NOT FOUND in this repository tree; the API's input masking does not establish browser-side masking.
+
+### Safe next implementation gate
+
+Before coding tenant ownership into repositories, obtain and document:
+- trusted identity issuer and immutable subject claim;
+- tenant membership and role semantics;
+- whether one user may belong to multiple tenants;
+- service-account identity and permission model;
+- handling of pre-existing cases with unknown owners;
+- access policy for case reads, event reads, updates, exports, retention and legal holds.
+
+Do not infer these values from case IDs, IP addresses, request bodies, or the current single Basic-auth user. Until this contract exists, do not add a guessed tenant migration or silently assign legacy cases. Keep API access authenticated and fail closed for any newly introduced scoped endpoint.
+
