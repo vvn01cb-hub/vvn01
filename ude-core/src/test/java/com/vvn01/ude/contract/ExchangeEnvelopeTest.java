@@ -14,7 +14,7 @@ class ExchangeEnvelopeTest {
                 new ExchangeId("exchange-1"), "correlation-1", "idempotency-1",
                 created, expires, producer, consumer, "PURPOSE_TEST",
                 "INTERNAL", "approval-ref", "payload-ref",
-                new PayloadIntegrity("SHA-256", new byte[32]));
+                new PayloadIntegrity("SHA-256", new byte[32], "CANONICAL_JSON_V1", created));
     }
 
     @Test
