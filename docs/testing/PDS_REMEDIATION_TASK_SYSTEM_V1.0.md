@@ -337,7 +337,7 @@ Apple M2 / 8 GB local clean-checkout execution is NOT_RUN because this session h
 ### 16.7 Outstanding blockers
 
 - Written P0 policy approval is still required before any V-24/V-26/Routing core behavior change.
-- VVN01 tenant/resource authorization, terminal identity binding, multi-node rate limiting/proxy trust and JDBC idempotency/transaction atomicity require direct negative/integration tests.
+- VVN01 tenant/resource authorization, terminal identity binding, multi-node rate limiting/proxy trust and concurrent idempotency remain open. Transaction rollback atomicity was added and verified at commit `05c8ccf9b505a22b77d8947f3047701430ffc769` (CI run 50621809143); do not confuse this with concurrent idempotency.
 - UDE 14-port inventory requires source-backed status and direct RFC 8785/outage tests; interface-only ports remain incomplete.
 - Signed audit checkpoint tail-deletion/rollback protection requires approved signature format/trust root and a real verifier/store test adapter.
 - Docker Compose profile validation is not yet evidenced by this schedule update.
@@ -348,3 +348,16 @@ Apple M2 / 8 GB local clean-checkout execution is NOT_RUN because this session h
 | Version | Date | Change |
 |---|---|---|
 | 1.2.1 | 2026-12-20 | Add the 12-item PRTS execution mapping, freeze P2 expansion, reconcile handoff SHAs with current remote HEADs, record exact CI evidence and local Mac execution limitation. |
+
+
+## 16.9 Post-baseline P1 test and atomicity updates
+
+The following updates occurred after the initial V1.2.1 schedule baseline. They do not change the frozen P0 decision policy:
+
+- VVN01 commit `cec7d63ed689a9bd608663b30f8c4a9384b85b42`: added a test proving caller-supplied `X-Forwarded-For` cannot rotate the current rate-limit identity; exact CI run [50621168081](https://github.com/vvn01cb-hub/vvn01/actions/runs/50621168081) SUCCESS. Multi-node shared rate limiting remains unresolved.
+- VVN01 commit `7965f6da0f80d3ea6d71d3969676e9e426589505`: added terminal endpoint missing/invalid Basic credential rejection tests; exact CI run [50621366055](https://github.com/vvn01cb-hub/vvn01/actions/runs/50621366055) SUCCESS. Trusted terminal identity-to-case/tenant binding remains unresolved.
+- VVN01 test-first commit `9bade6f073cf36cb27e226ed4b4e78c4e0cb2741` reproduced an atomic rollback defect: a synthetic audit failure left a case row persisted. The failing test was corrected and retained.
+- VVN01 commit `05c8ccf9b505a22b77d8947f3047701430ffc769`: added a Spring transaction boundary to all public InputCenter analysis entry points. The rollback regression passed; exact CI run [50621809143](https://github.com/vvn01cb-hub/vvn01/actions/runs/50621809143) SUCCESS for Maven, ESIVS catalog, Gradle Test, BootJar and Docker build.
+- PRTS-P1-03 remains OPEN because concurrent duplicate analysis/idempotency, key tuple, retention and conflict semantics remain unresolved. Only case/event/audit rollback atomicity is VERIFIED at the exact commit above.
+- The 18-engine catalog contains 18 unique engine IDs; JudgeEngine is still marked INDIRECT pending a direct suite. ESIVS repeated tests already define 250 isolated repeats, 100 pipeline repeats, 8×25 concurrent calls and 26 required Spring components plus CargoAiGateway. These are functional repeatability tests, not a measured soak/latency/resource benchmark.
+- Local Apple M2 / 8 GB execution remains NOT_RUN. GitHub Actions success does not certify local memory/OOM behavior.
