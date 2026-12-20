@@ -1,0 +1,302 @@
+# PDS Ecosystem Integration Blueprint V1.3
+
+**Status:** Architecture and integration-contract baseline; not a claim of implementation, deployment, or runtime connectivity.  
+**Date:** 2026-12-20  
+**Branch:** `work/pds-vvn01-parallel-remediation-2026-12-20`  
+**Parent baseline:** PDS Unified System & Engine Register V1.2  
+**Purpose:** Define how all requested engines and independent systems form one governed ecosystem while preserving ownership, authority, data, and safety boundaries.
+
+## 1. Non-negotiable architecture
+
+1. Project Data Scanner (PDS) is the integration governance and coordination core: registry, capability catalogue, dependency graph, contract catalogue, provenance, integration planning, acceptance ledger and gap tracking.
+2. PDS is not a universal superuser, final judge, owner of every database, or substitute for specialist systems.
+3. Human ethical authority and accountable human approval remain supreme for consequential decisions. TCGC defines the common constitutional and policy baseline.
+4. NIRA interprets intent, decomposes tasks, discovers capabilities, plans collaboration and monitors execution. It cannot grant authority, approve high-impact actions, override specialist judgment or bypass human approval.
+5. Each independent system owns its code, data lifecycle, identity, permissions, secrets, version, CI, runtime, backup/recovery and acceptance.
+6. VVN01 remains the anti-scam evidence-analysis and judgment product. Its internal engines remain in one controlled judgment boundary unless an approved extraction decision exists. RiskEngine and RoutingEngine are independent system-level boundaries, with transitional in-repository implementations allowed.
+7. UDE is the only standard cross-system data-exchange/handoff boundary. No direct cross-system database writes.
+8. Guardian, Sentinel, NOD, IRRS, SOE, SEB, Instructor, DESTROYER, Maintenance, Recovery, Incident Response and Independent QA retain independent duties and cannot self-authorize outside their scopes.
+9. Every engine has learning and simulation capability, but learning does not grant permission to self-modify production rules, weights, models, thresholds, routing, authority or external actions.
+10. A diagram, interface, test double, document or green CI run is not proof of live connectivity.
+
+## 2. Ecosystem layers
+
+### Layer A — Human and constitutional governance
+- Human Ethics Governance / accountable human decision owner / dual approval where required.
+- TCGC: Founder Intent, immutable policy/version registry, integrity/signature checks, authority boundaries, anti-tampering, recovery protection and governance history.
+- I&A: identity, role, scoped approvals, revocation, separation of duties and approval evidence.
+- KMS/KV: key custody, signing, rotation, revocation and recovery; private keys are not stored in ordinary databases.
+
+### Layer B — PDS coordination and registry
+- System/engine registry and capability descriptors.
+- Source, version, provenance and dependency graph.
+- Contract catalogue and compatibility matrix.
+- Collaboration plan, task routing and execution-state tracking.
+- Integration acceptance, defect/gap register and release evidence.
+- PDS can coordinate and block an unaccepted integration, but cannot silently change specialist policy or seize a department's authority.
+
+### Layer C — Intent and workflow coordination
+- NIRA: intent understanding, context analysis, requirement decomposition, capability discovery/matching, collaboration planning, authority precheck, execution monitoring, unified response and unfulfilled-requirement detection.
+- NIRA issues a proposed workflow plan. Each receiving system independently authenticates the caller, validates scope and decides whether it can accept the request.
+- Human approval gates are explicit workflow states, not prompt instructions.
+
+### Layer D — Domain systems
+- VVN01: anti-scam analysis and judgment.
+- UDE: canonical data contracts, validation, provenance checks, authorization preflight, audit linkage, idempotency and controlled handoff.
+- UKRD: verified public reference data for official URLs/domains, published organizational phone/contact channels, merchants/businesses, branches, services/apps, provenance and freshness.
+- Guardian/CIDS/Guardian Hound/PIA/EIPD: separate protection and cybersecurity domains.
+- CIAPS and SLS: isolated specialist domain packs with distinct data and access rules.
+- EIN and Intelligence Arts Academy remain separate; Academy duties require historical-source recovery.
+- Lifecycle, Provenance & Source Verification, Audit & Compliance, Quarantine Vault, Language & Context, Monitoring, Maintenance, Recovery and Incident Response remain separate ownership domains.
+
+### Layer E — Independent oversight and assurance
+- NOD: oversight.
+- IRRS: independent review and evidence challenge.
+- SOE: read-only system-wide observation and blind-spot analysis.
+- SEB: balance and dependency recommendations.
+- Instructor: six-stage review only.
+- Sentinel: boundary and activity monitoring.
+- Guardian: authorized protection and containment recommendation/enforcement.
+- DESTROYER: narrow emergency circuit-breaker for imminent, substantiated risk; preserves evidence and unaffected services.
+- Independent QA: separate acceptance of changes, repairs, recovery and release.
+
+### Layer F — Learning, simulation and quality
+- AdaptiveLearningEngine, SimulationEngine, EvaluationEngine, FeedbackEngine, KnowledgeManagementEngine, LearningGovernanceEngine, RuleVersionEngine, ModelRegistry, RegressionEngine, ScenarioLibrary and SimulationOrchestrator.
+- AIMG governs model lifecycle, evaluation, bias/quality monitoring, approval and rollback.
+- SRTD coordinates authorized adversarial testing in isolated environments.
+- BCDR exercises continuity, backups, failover and disaster recovery.
+- Each engine has its own learning/simulation profile and data scope; shared services provide reusable infrastructure, not shared authority.
+
+## 3. Ecosystem connection map
+
+```text
+                 HUMAN ETHICS / ACCOUNTABLE APPROVAL
+                               |
+                              TCGC
+                               |
+                +--------------+--------------+
+                |                             |
+          I&A / KMS-KV                 Independent Oversight
+                |                   NOD / IRRS / SOE / SEB
+                |                   Instructor / Sentinel
+                |                   Guardian / DESTROYER / QA
+                |
+       +--------+-----------------------------------------+
+       |              PDS GOVERNANCE CORE                 |
+       | Registry | Contracts | Provenance | Dependencies |
+       | Acceptance | Lifecycle coordination | Audit refs |
+       +--------+----------------------+------------------+
+                |                      |
+              NIRA               Learning & Simulation
+       intent / task plan          governed services
+                |
+       authenticated, scoped requests
+                |
+       +--------+-----------------------------+
+       |                                      |
+     VVN01                                   UDE
+       |                             canonical exchange boundary
+       |                                      |
+       |                          +-----------+-----------+
+       |                          |           |           |
+   UKRD lookup                 Guardian     UKRD       Other systems
+   (read-only lead)            / CIDS       services   via contracts
+       |
+   Evidence provenance retained
+       |
+   Five Evidence / Three Lens / Scam DNA / Fact & Counterevidence
+       |
+   Unknown / Reference / Verification / Confidence
+       |
+   RiskEngine (independent boundary)
+       |
+   RoutingEngine (independent boundary)
+       |
+   JudgeEngine -> ResultGenerator -> CaseRepository
+       |
+   Human review / user action where required
+
+   All domains -> versioned learning records + isolated simulation
+   All cross-system exchanges -> identity + purpose + schema + provenance
+                               + approval + idempotency + audit + lifecycle
+```
+
+The map defines responsibilities and allowed connections. It does not assert that all links currently exist in code or runtime.
+
+## 4. VVN01 internal engine collaboration contract
+
+The VVN01 internal pipeline remains a coordinated analysis graph, not a set of independent microservices:
+
+1. ScamInputController receives a request; InputCenter validates, applies idempotency and orchestrates the case.
+2. CoreOptimizationEngine performs preflight, normalization and high-value signal extraction.
+3. FactExtractionEngine and Language & Context capabilities identify claims, actors, speaker, target, action, time, negation, quotation and context.
+4. KeywordEngine identifies candidate signals only; Keyword != Evidence.
+5. ScamDnaEngine and ScamTypeEngine produce structural/type hypotheses, not verdicts.
+6. ThreeLensEngine analyses logic, criminal psychology and manipulation/behavior intent without personality diagnosis.
+7. FiveEvidenceEngine organizes 事證、源證、理證、心證、反證; CounterEvidenceEngine actively seeks alternative explanations and contradictory evidence.
+8. UnknownEngine records missing/unverified information; VerificationActionEngine proposes how to verify those gaps.
+9. ReferenceCheckEngine checks provenance and reference status; UKRD can provide public reference leads through UDE. A listed URL/phone/business is not automatically verified evidence.
+10. AttackChainEngine and MoneyFlowEngine organize attack/control chains and money-flow claims. Statements, transaction records and independently verified data remain distinct.
+11. ConfidenceEngine reports evidence confidence; RiskEngine assesses risk; their responsibilities remain separate.
+12. RoutingEngine selects AUTO / HUMAN_REVIEW / HUMAN_FIRST using only an approved, versioned routing policy. Low risk is not equivalent to high confidence or safety.
+13. JudgeEngine makes the internal VVN01 decision within its approved remit.
+14. ResultGenerator explains the result and next verification steps; it cannot alter the decision or submit a 165 report automatically.
+15. CaseRepository persists case output; audit, provenance and lifecycle records remain linked.
+
+Required invariants:
+- Keyword != Evidence; Signal != Judgment; Risk != Verdict; Unknown != Safe; Dataset != Evidence; AI output != Evidence/Verdict.
+- Preserve original input, source attribution, timestamps, evidence status, counterevidence, unknowns and transformations.
+- Unverified evidence must not be silently upgraded or treated as independently corroborated.
+- Routing must not infer AUTO eligibility from low risk alone; policy changes require explicit approval and regression acceptance.
+- External actions and 165 submission remain user-confirmed.
+
+## 5. Standard system-to-system connection lifecycle
+
+Every connection follows this sequence:
+
+1. **Discover:** PDS/NIRA find the registered capability and owner; unknown systems are not callable by guess.
+2. **Describe:** consumer reads purpose, input/output schema, authority, prohibited actions, data class, retention and dependency declaration.
+3. **Authenticate:** I&A verifies system and human principals; claimed identity in payload is not trusted identity.
+4. **Authorize:** producer and consumer independently check action, purpose, scope, expiry, consent and approval reference.
+5. **Prepare:** UDE validates contract/version, canonicalization, schema, payload digest, provenance, expiry and idempotency key.
+6. **Preflight:** fail closed on missing identity, approval, provenance, integrity, key or audit dependencies.
+7. **Exchange:** UDE performs only the authorized handoff and records an authenticated receipt; uncertain outcomes require reconciliation, not blind retry.
+8. **Audit:** append exchange events and independently protected checkpoints; link source, consumer, approval, trace and result.
+9. **Accept:** consumer validates semantics and records acceptance/rejection; dispatch success is not business acceptance.
+10. **Observe:** PDS and monitoring observe status; they do not rewrite domain truth.
+11. **Learn/simulate:** sanitized, licensed or synthetic copies are used in isolated environments; production records remain immutable except governed correction/versioning.
+12. **Retire/revoke:** Lifecycle and I&A revoke obsolete contracts, identities and credentials; consumers reject expired/revoked versions.
+
+## 6. Canonical exchange envelope
+
+Each UDE exchange must bind at least:
+- message_id, correlation_id, trace_id, idempotency_key;
+- producer_system_id, consumer_system_id, authenticated_principal_id;
+- contract_id, schema_id, schema_version, canonicalization_profile;
+- purpose, action_class, data_classification, jurisdiction and retention_class;
+- created_at, expires_at, source_observed_at;
+- payload_digest, payload_reference, provenance_state and source_reference_ids;
+- approval_id / dual_approval_ids when required;
+- lifecycle_state, audit_event_id and signature/key_version references.
+
+No cross-system direct database writes. No system may trust a caller-supplied producer ID without authenticated binding. Duplicate, replay, timeout and uncertain-delivery outcomes must be explicit.
+
+## 7. Learning and simulation is mandatory for every engine
+
+Every engine registry descriptor must declare:
+- learning_enabled and supported learning modes;
+- simulation_enabled and supported simulation modes;
+- allowed training/evaluation data sources and data classification;
+- feedback origin, quality and reviewer status;
+- baseline version, candidate version, metrics and regression results;
+- drift/quality thresholds and stop conditions;
+- model/rule/configuration owner and approver;
+- rollback target and audit references;
+- prohibited self-modification and production publication actions.
+
+Shared capabilities:
+- **AdaptiveLearningEngine:** collects approved feedback and patterns; does not decide policy.
+- **SimulationEngine / SimulationOrchestrator:** runs reproducible isolated scenarios.
+- **ScenarioLibrary:** versioned normal, edge, adversarial, outage and recovery scenarios.
+- **EvaluationEngine / RegressionEngine:** compares candidate against baseline and protected holdout sets.
+- **FeedbackEngine:** separates verified feedback, unverified claims, disputes and noise.
+- **KnowledgeManagementEngine:** stores source-linked, versioned knowledge with expiry and correction.
+- **LearningGovernanceEngine / RuleVersionEngine / ModelRegistry / AIMG:** approval, versioning, signing, release and rollback controls.
+- **ExplainabilityEngine / AuditEngine:** records why a candidate changed and who approved it.
+
+Required simulation classes for each applicable engine:
+- normal, edge, ambiguity, negation/quotation/context;
+- adversarial and prompt/instruction-origin manipulation;
+- data poisoning, stale source, false association and conflicting source;
+- dependency outage, timeout, partial response and version mismatch;
+- concurrency, duplicate/replay and resource exhaustion;
+- permission escalation, revoked identity and approval expiry;
+- component fault, containment false positive and unaffected-service continuity;
+- backup/restore, rollback, failover and disaster recovery;
+- cross-engine conflict, feedback loop and cascading failure.
+
+Production learning promotion is a gated lifecycle:
+`COLLECTED -> QUARANTINED -> QUALITY_CHECKED -> EVALUATED -> REGRESSION_PASSED -> SECURITY_REVIEWED -> HUMAN_APPROVED -> SIGNED_RELEASE -> MONITORED -> ACCEPTED`
+Any failed gate remains quarantined or rejected. Rollback must be available. No engine may approve its own candidate, change its own permissions or silently publish a production rule/model.
+
+## 8. Independent systems and domain boundaries
+
+| System/domain | Connects to | Must not do |
+|---|---|---|
+| PDS | all registered systems through contracts and acceptance | own all data, override specialist verdicts or grant permissions |
+| NIRA | PDS registry, capability APIs, workflow status | bypass authz, human gates or specialist authority |
+| VVN01 | UDE, UKRD read APIs, approved evidence sources | direct DB writes, treat lookup as evidence, self-submit reports |
+| RiskEngine | VVN01 evidence/feature contract | issue final verdict or alter source evidence |
+| RoutingEngine | risk, confidence, unknown, policy and governance status | self-expand AUTO scope or replace JudgeEngine |
+| UDE | every approved producer/consumer | invent source identity, bypass approval or assume delivery means acceptance |
+| UKRD | authoritative public sources, approved connectors, UDE consumers | promote unverified claims to official truth |
+| Guardian/CIDS | security telemetry, I&A, audit, scoped enforcement | rewrite VVN01 judgment or access private keys |
+| DESTROYER | Guardian/Sentinel/monitoring signals plus independent authorization | destructive deletion or broad shutdown from one unverified signal |
+| Maintenance | diagnostics, quarantine, approved repair target, QA | self-approve or self-release repairs |
+| Recovery/BCDR | backups, lifecycle, quarantine, human approval | restore untrusted artifacts as trusted |
+| Independent QA/IRRS | immutable test evidence, source, candidate and results | execute or approve its own reviewed change |
+| CIAPS/SLS | their own restricted domain interfaces | expose restricted data to general AI or other domains without lawful authorization |
+
+## 9. Missing capabilities required before a true ecosystem exists
+
+### P0 — identity, authority and data integrity
+- Production I&A with authenticated service identity, human identity, scoped authorization, approval expiry/revocation and dual control.
+- KMS/KV with real key custody, signing, rotation and revocation.
+- UDE production adapters: secure payload resolver, trusted provenance resolver, durable audit/checkpoints, signature verifier, authenticated handoff/receipt, durable idempotency and quarantine repository.
+- Independent audit protection, append-only evidence, signed checkpoints and rollback/tail-deletion detection.
+- VVN01 tenant/case/event ownership and object-level authorization; trusted terminal identity binding.
+- VVN01 decision integrity: V-24 source-claim verification, V-26 unverified evidence eligibility, low-confidence/unknown-aware routing. Policy decisions must be explicitly approved before code changes.
+
+### P1 — dependable operations and system independence
+- Separate repository/runtime/data/identity/secret/CI ownership for independent systems; current same-repository branches do not provide repository-level isolation.
+- Atomic case/event/audit transactions, concurrency-safe idempotency, multi-node rate limiting and proxy trust.
+- Guardian/DESTROYER executable adapters, least-scope containment, false-positive tests, independent fallback and governed recovery.
+- Maintenance, Recovery, Monitoring, Incident Response and QA separate contracts, runbooks, permissions and acceptance.
+- UKRD database schema, approved source registry/connectors, refresh scheduler, stale/revoked handling, change review and propagation tests.
+- Backup/restore, disaster recovery, observability, alerting, SLOs, capacity and cost controls.
+
+### P2 — quality, scale and complete domain coverage
+- Universal engine registry with stable IDs, owners, capability descriptors, version/dependency graph and truthful multi-axis status.
+- Complete learning/simulation implementation and per-engine test suites, with isolated data, model/rule governance and reproducibility.
+- Language/context engine robust enough for speaker, quotation, negation, temporal context and multilingual/domain context; current simple keyword/text matching is insufficient for high-confidence conclusions.
+- Cross-platform acceptance for Windows, Linux, macOS, Android, iOS and cloud.
+- Intelligence Arts Academy historical definition recovery; CIDS/CIAPS/SLS domain-specific threat, privacy and lawful-operation acceptance.
+- Unified technical, operator, security, maintenance, recovery and user manuals.
+- Independent external review and measurable production readiness.
+
+## 10. Acceptance gates for ecosystem status
+
+The ecosystem may only be called **integrated** when all applicable gates pass on recorded exact versions:
+
+1. Every requested system appears in the registry with Requirement / Implementation / Verification / Deployment / Runtime statuses.
+2. Every system has a named owner, stable ID, purpose, authority, prohibited actions, data classification and lifecycle.
+3. Every connection has versioned schema, authenticated identities, scoped authorization, provenance, audit, idempotency and failure policy.
+4. UDE integration tests pass across real adapters, including duplicate, timeout, replay, outage, version mismatch and uncertain delivery.
+5. VVN01 tests cover all engines, evidence status, source authenticity, context, counterevidence, unknown, confidence, routing and human escalation.
+6. Cross-user/tenant isolation, concurrency, transaction atomicity, secret handling and security tests pass.
+7. Learning/simulation tests prove reproducibility, data isolation, regression, no self-approval and rollback.
+8. Guardian/DESTROYER drills prove narrow containment, evidence preservation, false-positive recovery and unaffected-service continuity.
+9. Backup/restore and disaster-recovery drills pass.
+10. Independent QA/IRRS review and accountable human acceptance are recorded.
+11. Staging runtime health, monitoring, SLO and incident response are demonstrated before production release.
+12. Production deployment requires separate explicit authorization; this blueprint does not grant it.
+
+## 11. Current evidence-based status
+
+At the time this blueprint is authored:
+- VVN01 has a real Java/Spring Boot source tree with internal engine classes and a JudgmentPipeline; CoreOptimizationEngine is a Spring service called by the pipeline.
+- RiskEngine and RoutingEngine are approved independent system boundaries in architecture, but not yet extracted into independent repositories/services.
+- UDE has a Java 17 core and JSON adapter; its production adapter gaps are recorded in the UDE port matrix.
+- UKRD exists as an architecture/data-domain requirement in V1.2; no database migration, live connector or refresh worker is verified.
+- The independent system catalogue is largely architecture/design-level; most independent domains do not have verified independent code, storage, identity or runtime.
+- Learning/simulation capabilities are specified as mandatory shared and per-engine capabilities; implementation across all engines is not verified.
+- Previous CI successes apply only to their exact historical commits. The current V1.2 HEAD has no recorded workflow run in the evidence snapshot; this new document must be checked independently.
+- The Mac test node has JDK 17 and Docker Engine verified, but project containers/databases and local project integration tests have not been run.
+
+## 12. Execution and change boundaries
+
+Authorized within the existing remediation scope: source inventory, architecture documentation, tests and remediation changes on existing VVN01/UDE remediation branches, and pushes to those branches.
+
+Not authorized by this document: merging original branches, production deployment, production data/APIs/credentials, new repositories, new independent services/databases, paid resources, branch-protection changes or unapproved changes to core judgment/risk/routing policy.
+
+Preserve original branches and evidence. This blueprint is a contract target; implementation must proceed incrementally, with independent ownership and acceptance.
