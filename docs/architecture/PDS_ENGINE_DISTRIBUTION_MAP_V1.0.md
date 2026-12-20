@@ -209,3 +209,27 @@ UAP 的主要能力：一鍵異常金流線索掃描、一鍵資料整理、一�
 | 版本 | 日期 | 內容 | 狀態 |
 |---|---|---|---|
 | 1.0.1 | 2026-12-20 | 新增 UAP 使用者輔助配件包及與 MoneyFlowEngine／UKRD／UDE／NIRA 的整合邊界 | ARCHITECTURE-BASELINE |
+
+## 8. Language & Context 與 UAP 語言服務整合
+
+~~~mermaid
+flowchart LR
+  CASE[案件來源／合法語料] --> RIGHTS[來源權利／個資／用途檢查]
+  RIGHTS --> RAW[原文唯讀與來源追溯]
+  RAW --> LCE[獨立 Language & Context Engine]
+  LCE --> LEX[詞彙／語境／句型治理庫]
+  LEX --> UDE[UDE 版本化契約與權限稽核]
+  UDE --> UAP[UAP 白話操作／專業詞彙／提示]
+  UDE --> VVN[VVN01 可追溯語境註記]
+  VVN --> JUDGE[既有五證／三鏡／風險／裁決權限不變]
+~~~
+
+- LCExt 獨立管理原文、語境標註、習慣用語、詞彙及句型版本。
+- UAP 只使用經審查的白話解釋與受控句型。
+- VVN01 只接收附來源、版本、不確定性與用途限制的 Context Package；語境不是證據，也不直接改判。
+- 案件語料與個人語言偏好分區保存；來源／授權不明資料隔離。
+- 實作狀態：NOT_FOUND；驗證：NOT_TESTED；部署：NOT_DEPLOYED；Runtime：UNKNOWN。
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.2 | 2026-12-20 | 新增獨立 Language & Context、語境資料庫及 UAP 詞彙／句型整合分布 |
