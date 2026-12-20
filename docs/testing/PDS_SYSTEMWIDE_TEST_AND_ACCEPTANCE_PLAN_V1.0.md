@@ -31,7 +31,7 @@
 | FAILED | 實際執行失敗 |
 | WAIVED | 依法及依憲章完成明確例外核准；不得由測試作者自行豁免 |
 
-## 3. VVN01 測試補正工作包
+## 3. PDS Universal-Plus 測試工作包\n\n- 每一種來源 connector（Files／Database／API／Code／Cloud）須有唯讀、身份權限、scope、timeout、rate-limit、來源變更及錯誤測試。\n- Parser／SchemaDetector：格式錯誤、超大檔、編碼、損毀、schema drift。\n- Fingerprint：SHA-256 deterministic vectors、重複內容、byte-level 變更、檔案 metadata 不一致。\n- Normalizer：原始值保留、時區、編碼、數字、null 與 locale。\n- Classifier／Relationship：誤分類、錯誤關聯、相似名稱 false positive。\n- Conflict／MissingData：來源矛盾、欄位缺漏、不得自動覆蓋。\n- Version／Provenance：歷史追溯、digest、轉換鏈、rollback 與資料保全。\n- Integration：UDE contract、authorization、idempotency、replay、signature、receipt 與 VVN01 handoff。\n- Deterministic／AI 分離：AI 建議不可偽裝成 hash/schema 驗證或來源真實性。\n\n## 4. VVN01 測試補正工作包
 
 ### VVN01-P0-A：決策完整性
 - V-24：官方網站／App／公告等自我聲稱不得被視為來源驗證；未經獨立可信來源核對，Unknown 不得清除。
@@ -66,7 +66,7 @@
 
 不得把同一條 JudgmentPipeline 測試當作每個引擎都已完成獨立驗收。
 
-## 4. UDE 測試補正工作包
+## 5. UDE 測試補正工作包
 
 ### UDE-P0-A：契約與資料完整性
 - 全量 RFC 8785 test vectors、cross-implementation differential、fuzz/property tests。
@@ -89,7 +89,7 @@
 - durable persistence、immutable custody event、tenant isolation、retention、legal hold、release approval、restore。
 - 權限不足、證據篡改、錯誤釋放與維修後回復測試。
 
-## 5. PDS／UKRD／NIRA 與其他獨立系統
+## 6. PDS／UKRD／NIRA 與其他獨立系統
 
 | 系統 | 必要驗收 | 前置條件／阻擋 |
 |---|---|---|
@@ -104,7 +104,7 @@
 | 腳本藝術學院 | source citation、scenario provenance、simulation reproducibility、knowledge correction/versioning | 歷史部門及服務文件追溯 |
 | POE | benchmark reproducibility、load/burst/backpressure、resource limits、non-regression、safe degradation | 不得更改核心判斷政策或自行部署 |
 
-## 6. 跨系統整合驗收順序
+## 7. 跨系統整合驗收順序
 
 1. **Contract freeze candidate**：確認各系統 owner、purpose、schema、version、identity、authorization、data classification。
 2. **Local contract tests**：先在各系統隔離分支執行，不連接正式資料。
@@ -114,7 +114,7 @@
 6. **Independent acceptance**：由非實作者覆核測試結果、證據與風險。
 7. **Controlled release proposal**：產生版本化整合提案、rollback plan、權限與風險清單；部署另行授權。
 
-## 7. 外部系統測試資料需求清單
+## 8. 外部系統測試資料需求清單
 
 外部系統未提供以下資料前，測試狀態維持 BLOCKED：
 - 外部系統正式名稱、owner 與技術聯絡窗口；
@@ -128,7 +128,7 @@
 
 不得在文件、issue、log 或測試報告內寫入密碼、private key、OTP、access token 或真實個人資料。
 
-## 8. 跨平台驗收矩陣
+## 9. 跨平台驗收矩陣
 
 | 平台 | 建置／啟動 | TLS／身份 | 儲存安全 | API／契約 | 故障恢復 | 狀態 |
 |---|---|---|---|---|---|---|
@@ -139,13 +139,13 @@
 | iOS | 待執行 | 待執行 | 待執行 | 待執行 | 待執行 | NOT_TESTED |
 | Cloud / container runtime | 待執行 | 待執行 | 待執行 | 待執行 | 待執行 | Docker build CI 不等於部署驗收 |
 
-## 9. 現有 CI 證據（基準）
+## 10. 現有 CI 證據（基準）
 
 - VVN01 commit 36f8bed031f94f9032d2a54a25eded32bef3be92：CI run 50611103049 completed success；Maven、Gradle、BootJar、Docker build 均成功。只代表該 commit。
 - UDE commit 18f0f641d219be850835be3cea3cc25fcdda7bd8：CI run 50609790592 completed success；Java17 core test/install、JSON adapter tests 成功。只代表該 commit。
 - 後續文件提交或原始碼變更必須重新查詢對應 commit 的 CI；不得沿用舊 run 宣稱新 HEAD 通過。
 
-## 10. 本計畫不自動授權的事項
+## 11. 本計畫不自動授權的事項
 
 - 建立新 repository、雲端服務、資料庫、KMS/HSM、外部帳號或付費資源；
 - 連接正式 API、正式資料或未經明確授權的第三方系統；
@@ -153,7 +153,7 @@
 - 修改五證、三鏡、Confidence、Risk、Routing、JudgeEngine 核心政策；
 - 自動對外提交報告或 165 通報。
 
-## 11. 修訂紀錄
+## 12. 修訂紀錄
 
 | 版本 | 日期 | 修訂內容 | 狀態 |
 |---|---|---|---|
