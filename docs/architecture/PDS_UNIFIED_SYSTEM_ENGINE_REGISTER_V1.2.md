@@ -178,7 +178,7 @@ DESTROYER containment is fail-safe but narrow: a single unverified signal must n
 - **SLO / 系統法務官:** legal risk, creator-rights, contract/licence/privacy review and referral to qualified human counsel; not a court or lawyer substitute.
 - **IADG:** department independence, non-interference, professional boundaries, challenge, dispute and dissent records.
 - **SADO / human decision owner:** one accountable human owner for each consequential decision; dual control where required.
-- **情報藝術學院 / Intelligence Arts Academy:** explicitly requested by the founder and therefore included in the required system catalogue. Its historical mission, department structure, authority, outputs and interfaces have not yet been recovered from available source records. Do not rename it, merge it into EIN/CIDS, or invent its duties. Mark NEEDS_DEFINITION / historical-source-recovery pending until the founder's original definition is located.
+- **腳本藝術學院 / Script Arts Academy:** the canonical, user-corrected independent system. Historical naming sequence: SIES → 腳本情報部 → 腳本藝術學院. Its confirmed mission includes research of news/literature/cases, scam psychology, original logical scripts, scammer-perspective scenario analysis, simulation/validation and knowledge curation. Do not merge it into EIN or CIDS. Detailed historical department layout, source records and service contracts remain NEEDS_SOURCE_RECOVERY.
 - **Human Ethics Governance:** EthicalComplianceValidator, HumanRightsProtection, EthicalConflictDetector and ethics audit.
 - **TECGC governance components:** GovernanceConstitution, FounderIntentRegistry, ImmutablePolicyRegistry, ConstitutionalVersionRegistry, IntegrityVerification, SignatureVerification, AntiTampering, RecoveryProtection, PolicyEnforcement, AuthorityBoundaryGuard, CrossPlatformGovernanceGuard, ImmutableAuditLedger and GovernanceChangeHistory.
 
@@ -397,7 +397,7 @@ Repository: `vvn01cb-hub/vvn01`.
 13. Independent repositories, branch protections, CI, runtime identities, storage and secret boundaries for independent systems are not yet established.
 14. Guardian, Lifecycle, Identity & Approval, Key Vault, Language & Context, Provenance service, independent Audit and Quarantine are architecture targets, not verified deployed systems.
 15. Maintenance, Recovery, Monitoring, Incident Response and independent QA need distinct contracts, authority boundaries and test suites.
-16. Intelligence Arts Academy historical mission and structure need source recovery; do not invent.
+16. Script Arts Academy detailed historical department structure, source records and service contracts need source recovery; its canonical identity and core mission are confirmed. Do not invent unverified subfunctions.
 17. CIDS and CIAPS require threat models, lawful scope, restricted data handling and independent acceptance.
 18. Cross-platform Windows/Linux/macOS/Android/iOS/Cloud contract and security matrix remains to be run.
 19. Instructor, NOD, IRRS, TECGC, Sentinel, Guardian and DESTROYER independence boundaries require adversarial and fault-injection tests.
@@ -490,7 +490,7 @@ Current source trace confirms that text containing “官方網站/官方App” 
 
 Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy approval required before changing core judgment/risk behavior. Acceptance cases are recorded in Ecosystem Integration Blueprint V1.3 Section 18. Do not claim remediation until exact tests pass on the target commit.
 
-## TECGC governance charter — formal full-text baseline
+## TECGC governance charter — canonical full-text baseline
 
 - Canonical document: `docs/governance/TECGC_GOVERNANCE_CHARTER_V1.0.md`.
 - Version: 1.0.0; requirement status: APPROVED; governance text recorded.
