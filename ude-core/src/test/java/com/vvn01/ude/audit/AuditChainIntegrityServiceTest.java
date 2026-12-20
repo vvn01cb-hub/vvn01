@@ -86,4 +86,9 @@ class AuditChainIntegrityServiceTest {
         assertEquals(uppercase.toLowerCase(java.util.Locale.ROOT), link.previousEntryHash());
     }
 
+    @Test
+    void rejectsEmptyChainAsUnverified() {
+        assertFalse(service.verify(List.of(), List.of()));
+    }
+
 }
