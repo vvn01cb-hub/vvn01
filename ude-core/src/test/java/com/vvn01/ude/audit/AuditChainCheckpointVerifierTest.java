@@ -75,4 +75,36 @@ class AuditChainCheckpointVerifierTest {
         returned[0] = 8;
         assertEquals(1, checkpoint.signature()[0]);
     }
+    @Test
+    void rejectsCheckpointSignedBeforeLatestEvent() {
+        ExchangeAuditEvent event = event();
+        AuditChainLink link = link(event);
+        AuditChainCheckpoint staleTime = new AuditChainCheckpoint(
+                1, link.entryHash(), "audit-key-1",
+                Instant.parse("2026-12-19T23:59:59Z"), new byte[]{1});
+        AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
+                integrity, () -> staleTime, ignored -> true);
+        assertFalse(verifier.verifyLatest(List.of(event), List.of(link)));
+    }
+
+    @Test
+    void failsClosedWhenCheckpointStoreThrows() {
+        ExchangeAuditEvent event = event();
+        AuditChainLink link = link(event);
+        AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
+                integrity, () -> { throw new IllegalStateException("store unavailable"); },
+                ignored -> true);
+        assertFalse(verifier.verifyLatest(List.of(event), List.of(link)));
+    }
+
+    @Test
+    void failsClosedWhenSignatureVerifierThrows() {
+        ExchangeAuditEvent event = event();
+        AuditChainLink link = link(event);
+        AuditChainCheckpointVerifier verifier = new AuditChainCheckpointVerifier(
+                integrity, () -> checkpoint(link),
+                ignored -> { throw new IllegalStateException("key service unavailable"); });
+        assertFalse(verifier.verifyLatest(List.of(event), List.of(link)));
+    }
+
 }
