@@ -246,3 +246,11 @@ docs/
 - [UDE 獨立交換核心操作、服務與維修手冊 V1.0](../../ude-core/docs/UDE_USER_AND_MAINTENANCE_MANUAL_V1.0.md)：位於 UDE remediation branch，依 core、JSON adapter、14 ports、status matrix 與 durable adapter plan 建立。
 - 以上是首批 SOURCE-VERIFIED DRAFT；並非完整 GUI 使用者手冊或 production runbook。未經來源證實的端點、命令、資料庫操作及部署步驟不提供為可執行指令。
 - 下一批文件順序：PDS/NIRA、UKRD、Guardian/Sentinel/DESTROYER、Maintenance/Recovery/Monitoring/Incident Response、CIDS/CIAPS/SLS、腳本藝術學院、學習與模擬系統、POE；逐一依原始 Project Data 追溯。
+
+## 14. 第二批架構／系統指南
+
+- [PDS 治理與整合操作指南 V1.0](../manuals/PDS_GOVERNANCE_AND_INTEGRATION_GUIDE_V1.0.md)：治理協調責任、整合流程與權限邊界；實作未驗證。
+- [NIRA 意圖辨識與協作規劃設計指南 V1.0](../manuals/NIRA_DESIGN_AND_OPERATIONS_GUIDE_V1.0.md)：依 main 分支契約與 Java blueprint 建立；remediation branch 未找到 NIRA 執行碼。
+- [UKRD 多功能知識與參考資料庫指南 V1.0](../manuals/UKRD_DATA_GOVERNANCE_AND_OPERATIONS_GUIDE_V1.0.md)：來源核實、資料生命週期與更新要求；資料庫及 connectors 未建立。
+- [腳本藝術學院系統指南 V1.0](../manuals/SCRIPT_ARTS_ACADEMY_SYSTEM_GUIDE_V1.0.md)：正式名稱、歷史命名與已確認職責；詳細部門與原始資料追溯仍待完成。
+- 上述文件依證據分為 SOURCE-VERIFIED、ARCHITECTURE-ONLY 或 REQUIREMENT-VERIFIED；不得把指南存在當成系統已部署。
