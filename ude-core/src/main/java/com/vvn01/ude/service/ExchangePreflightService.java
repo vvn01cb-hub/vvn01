@@ -76,7 +76,7 @@ public final class ExchangePreflightService {
         }
         if (!evaluatedAt.isBefore(envelope.expiresAt())) {
             blockers.add("EXCHANGE_EXPIRED");
-            return new ExchangePreflightResult(true, null, null, false, blockers);
+            return new ExchangePreflightResult(true, null, null, false, false, blockers);
         }
 
         ValidationReport validation = null;
