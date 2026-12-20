@@ -632,3 +632,54 @@ PRTS（PDS-PRTS-001）是獨立修復工單與依賴追蹤責任系統。它接�
 | Version | Date | Change |
 |---|---|---|
 | 1.2.5 | 2026-12-20 | Register independent ESIVS verification and PRTS remediation tracking responsibilities with exact-commit acceptance boundary |
+
+## 30. Historical master-registry reconciliation and required additions
+
+**Authoritative cross-check:** `docs/architecture/PDS_UNIVERSAL_ENGINE_MASTER_REGISTRY_V1.0.md` on the preserved `main` branch (blob e18027a7bfef78ee0da9f118866da30dd402643d) lists additional learning, model-governance, red-team, lifecycle, identity, contract-governance, appeal and readiness capabilities. These entries were not all represented explicitly in this consolidated register. They must remain visible; they must not be silently dropped or counted as already implemented.
+
+### 30.1 Additional named engine registrations
+
+The following names are now registered as **architecture-level engine requirements**, pending source recovery and independent implementation verification. The IDs below are provisional stable identifiers for the registry; they do not assert that code exists.
+
+| Proposed engine ID | Canonical name | Responsibility | Boundary / non-duplication rule | Implementation / verification |
+|---|---|---|---|---|
+| PDS-LEARN-ADAPT-001 | AdaptiveLearningEngine | Governed adaptation of learning content and practice progression | Must not learn from unapproved personal/case data or rewrite specialist decision policies | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-EVAL-001 | EvaluationEngine | Evaluate learning outcomes against versioned rubrics | Evaluation is not case adjudication or release approval | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-FEEDBACK-001 | FeedbackEngine | Collect, classify and route feedback with provenance | Feedback is a proposal, not automatic rule publication | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-KNOW-001 | KnowledgeManagementEngine | Curate versioned knowledge, source links and correction history | Must preserve source provenance and distinguish verified facts from hypotheses | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-RULE-001 | RuleVersionEngine | Version, compare and stage rule changes | Cannot publish high-impact rules without authorized human approval and regression evidence | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-MODEL-001 | ModelRegistry | Register model identity, version, lineage and evaluation artifacts | Registry presence does not mean model approval or deployment | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-AUDIT-001 | AuditEngine | Analyze audit completeness and trace consistency | Does not replace independently protected A&C audit storage/checkpoints | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-EXPLAIN-001 | ExplainabilityEngine | Produce traceable explanations of system outputs and limitations | Must not invent evidence or expose restricted internal data | NOT_FOUND / NOT_TESTED |
+| PDS-LEARN-GOV-001 | LearningGovernanceEngine | Govern learning-data eligibility, approval, rollback and retention | Must enforce human review and prevent feedback loops from changing decision policy | NOT_FOUND / NOT_TESTED |
+| PDS-AIMG-001 | AIMG | AI model governance, versioning, evaluation, bias/quality monitoring, approval and rollback | Separate from ModelRegistry: AIMG governs lifecycle and approval; ModelRegistry stores model records | NOT_FOUND / NOT_TESTED |
+| PDS-SRTD-001 | SRTD | Authorized red-team and defensive scenario testing in isolated environments | Separate from ESIVS: SRTD generates/runs authorized adversarial exercises; ESIVS independently verifies acceptance. No unauthorized third-party testing | NOT_FOUND / NOT_TESTED |
+| PDS-ADR-001 | ADR | Appeal, correction, dissent and human reconsideration workflow | Separate from JudgeEngine and IRRS: it manages challenge/correction pathways, not the original judgment or independent review authority | NOT_FOUND / NOT_TESTED |
+| PDS-SRA-001 | SRA | Operational readiness review before release | Separate from ESIVS: readiness aggregates test, security, recovery, ownership and operational evidence; it does not replace any test | NOT_FOUND / NOT_TESTED |
+
+### 30.2 Additional independent operational system
+
+| Proposed system ID | Canonical name | Responsibility | Boundary / status |
+|---|---|---|---|
+| PDS-BCDR-001 | BCDR | Business continuity, backup validation, failover and disaster recovery drills | Independent continuity/recovery system; distinct from Recovery Engine, which executes approved restore/rollback tasks. Architecture requirement only; implementation NOT_FOUND, verification NOT_TESTED, deployment NOT_DEPLOYED, runtime UNKNOWN. |
+
+### 30.3 Existing system responsibilities that require explicit sub-capability registration, not duplicate systems
+
+| Master-registry name | Register under | Required treatment |
+|---|---|---|
+| DLG | Lifecycle Engine (LCE) | Add data-purpose, minimization, retention, anonymization and deletion-governance capabilities; keep operational lifecycle execution separately permissioned |
+| ZTIA | Identity & Approval (I&A) | Add zero-trust identity, continuous authorization and least-privilege capability; do not create a second identity authority |
+| KMS | KMS / Secure Vault | Existing responsibility; preserve cryptographic key and secret lifecycle ownership |
+| IAG | UDE + PDS Integration Governance | Add versioned API/interface contract governance, compatibility and change-control capability; UDE remains the controlled exchange boundary |
+| EAE | Audit & Compliance (A&C) | Add external-audit evidence packaging and integrity-verification capability; do not replace audit custody or independent checkpoints |
+
+### 30.4 Count and acceptance rules
+
+1. These additions are **13 named engine registrations plus 1 independent system registration**. They are not 14 implemented engines/services.
+2. DLG, ZTIA, KMS, IAG and EAE are retained as named capabilities under existing system boundaries, not added again as duplicate independent systems.
+3. Existing VVN01 count remains 18 by the reconciled definition in section 4.2. ResultGenerator remains a distinct output module, not an engine.
+4. PDS's 16 Universal-Plus entries remain core modules; NIRA's 10 entries remain coordination capabilities; UDE's 8 entries remain core capabilities and its 14 Ports remain interfaces. Do not sum these heterogeneous types into one engine count.
+5. Before implementation, recover the original source records, assign accountable owners, verify dependencies and contracts, and reconcile any overlap against the source branch. No source code, external service, database, credentials, or deployment is created by this registry update.
+6. ESIVS must register and test every engine by exact ID and behavior mapping. A missing source implementation remains REGISTERED_NOT_IMPLEMENTED / NOT_TESTED, never silently omitted or marked passed.
+7. SRTD exercises must run only in authorized isolated environments. ADR must preserve dissent and correction history. AIMG and LearningGovernanceEngine cannot self-approve model/rule publication. SRA cannot waive failed or blocked test gates.
+
