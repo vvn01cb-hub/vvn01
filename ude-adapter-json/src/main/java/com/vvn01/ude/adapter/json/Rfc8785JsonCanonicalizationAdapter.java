@@ -6,7 +6,7 @@ import com.fasterxml.jackson.core.StreamReadConstraints;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.erdtman.jcs.JsonCanonicalizer;
+import org.erdtman.jcs.JsonCanonicalizer;
 import com.vvn01.ude.port.CanonicalizationPort;
 import java.io.IOException;
 import java.math.BigDecimal;
