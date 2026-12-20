@@ -153,4 +153,32 @@ class ExchangePreflightServiceTest {
         assertTrue(result.blockers().contains("EXCHANGE_NOT_YET_EFFECTIVE"));
     }
 
+    @Test
+    void schemaValidatorExceptionFailsClosed() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> { throw new IllegalStateException("validator unavailable"); },
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> { });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("SCHEMA_VALIDATION_FAILED"));
+    }
+
+    @Test
+    void provenanceAssessorExceptionFailsClosed() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> { throw new IllegalStateException("provenance service unavailable"); },
+                (env, approval, at) -> { });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("PROVENANCE_ASSESSMENT_FAILED"));
+    }
+
 }
