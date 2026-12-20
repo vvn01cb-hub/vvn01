@@ -49,9 +49,6 @@ public final class ProvenanceStructureValidator {
                     && transformation.occurredAt().isBefore(previousTransformationAt)) {
                 issues.add("TRANSFORMATION_ORDER_INVALID");
             }
-            if (transformation.occurredAt().isAfter(metadata.collectedAt())) {
-                issues.add("TRANSFORMATION_AFTER_COLLECTION_TIME");
-            }
             previousTransformationAt = transformation.occurredAt();
         }
 
