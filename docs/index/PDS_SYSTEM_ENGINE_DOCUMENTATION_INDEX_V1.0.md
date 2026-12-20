@@ -312,3 +312,16 @@ docs/
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.2 | 2026-12-20 | 新增 UAP 使用者輔助配件包架構規格及使用者指南索引 |
+
+## 24. Language & Context 語言語境資料庫
+
+- [PDS 語言語境資料庫與詞彙詞句治理架構 V1.0](../architecture/PDS_LANGUAGE_CONTEXT_DATABASE_ARCHITECTURE_V1.0.md)：登錄獨立 Language & Context Engine、案件來源語料權利與去識別化、語境／語調／說話者／否定／引用標註、習慣用語、標準詞彙、白話解釋及受控句型。
+- 與 UAP 整合：提供經審查的白話解釋、專業詞彙切換、提示句型及語境說明；不得依使用者方言、錯字或表達習慣降低可信度。
+- 與 VVN01 整合：僅提供可追溯 Context Package，不得直接新增證據、改變 Confidence／Risk／Routing 或 JudgeEngine。
+- 狀態：Requirement REQUESTED；Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
+
+## 25. 索引修訂紀錄
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.3 | 2026-12-20 | 新增 Language & Context 資料庫、語料治理與詞彙／句型制定架構索引 |
