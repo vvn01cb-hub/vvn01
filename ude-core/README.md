@@ -13,17 +13,18 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Exact-scope, time-bounded and revocable human approval model.
 - Handoff lifecycle and receipt models separating dispatch, receipt and processing.
 - Quarantine record, custody event, immutable transition and fail-closed lifecycle policy.
-- Framework-neutral ports for contract registry, schema validation, provenance assessment, authorization policy, handoff, quarantine persistence and append-only audit.
+- Framework-neutral ports for contract registry, schema validation, canonicalization, provenance assessment, authorization policy, handoff, quarantine persistence and append-only audit.
 - Read-only `ExchangePreflightService` that checks contract support, envelope time window, schema outcome, provenance and authorization.
-- `ExchangePreflightResult` that reports blockers and is ready only when every required check passes.
+- Preflight explicitly binds the supplied approval ID to the envelope's `authorizationRef` before invoking the authorization-policy port.
+- `ExchangePreflightResult` reports blockers and is ready only when every required check passes.
 
 ## Preflight safety boundary
 
-The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
+The preflight service does not dispatch data, persist records, create approvals or execute external actions. Unsupported contracts, envelopes outside their validity window, missing/mismatched reports, incomplete provenance, missing approvals, approval-reference mismatches and failed checks block readiness. A READY result only means the exchange may proceed to a separately implemented and authorized handoff step; it does not mean data was sent or accepted.
 
 ## Port boundary
 
-Interfaces in `com.vvn01.ude.port` are adapter contracts only. They do not provide persistence, network transport, authorization-provider or audit-storage implementations. The handoff gateway is not invoked by preflight.
+Interfaces in `com.vvn01.ude.port` are adapter contracts only. They do not provide persistence, network transport, authorization-provider or audit-storage implementations. `CanonicalizationPort` requires a concrete adapter to expose an exact versioned profile ID and deterministic canonicalization; no production canonicalizer is bundled in the core. The handoff gateway is not invoked by preflight.
 
 ## Explicit non-goals
 
@@ -41,17 +42,10 @@ Run from this directory with Java 17+ and Maven:
 mvn -q test
 ```
 
-Verified GitHub Actions Java 17 Maven test runs:
-- Run #22: complete test suite passed after correcting the envelope integrity fixture.
-- Run #26: complete test suite passed after aligning provenance fixtures with domain constructors.
-- Runs #29 and #30: preflight service and envelope-validity implementation passed.
-- Run #32: complete suite passed with envelope expiry and not-yet-effective safeguards.
-- Run #33: complete suite passed with fail-closed behavior for schema/provenance adapter exceptions and the latest preflight tests.
-
-The README-only update's workflow run is separate; it does not change the Java source or test suite.
+Historical GitHub Actions Java 17 Maven test runs #22, #26, #29, #30, #32 and #33 passed at their respective commits. They are historical snapshots, not verification of the latest source.
 
 ## Status
 
-Implemented and CI-verified in isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service and the test snapshots listed above.
+Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, and canonicalization SPI. Each change still requires its corresponding current CI run to pass.
 
-Still pending: CI verification of the latest commit, broader API/serialization contract tests, concrete adapters, dependency/static analysis, security review and integration design approval.
+Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, durable idempotency, append-only audit implementation, dependency/static analysis, security review and integration design approval.
