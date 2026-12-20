@@ -521,12 +521,12 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 
 ## TECGC governance charter — canonical full-text baseline
 
-- Canonical document: `docs/governance/TECGC_GOVERNANCE_CHARTER_V1.0.md`.
+- Canonical document: `docs/governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md`.
 - Version: 1.0.0; requirement status: APPROVED; governance text recorded.
 - Scope: all human, service, agent, API, scheduled, automated, administrative, learning/simulation, maintenance/recovery and cross-system actions across PDS, VVN01, UDE and registered independent systems.
 - Mandatory controls: authenticated identity and scoped authorization; authenticated encryption in transit; encryption at rest for sensitive stores/backups; AEAD/signatures as appropriate; expiry/replay/idempotency protection; action envelopes and trace IDs; tamper-evident audit with independently protected signed checkpoints; key/certificate/secret lifecycle; provenance, privacy and lawful retention; human approval/separation of duties for consequential actions; fail-closed behavior and independent verification.
 - This is a governance requirement, not proof that technical controls are deployed. Ecosystem-wide implementation is PARTIAL; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Each system must maintain article-to-control coverage and evidence.
-- Earlier repository records mention TECGC and governance components but the inspected repository search did not locate a prior full-text TECGC charter. V1.0 is therefore recorded as the first located full-text baseline, not as a recovered historical original. Preserve prior references and versions.
+- Canonical full text is `docs/governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md` V1.0.1, including the Creator-authorized succession safeguards. `TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md` is a non-authoritative summary; `TCGC_GOVERNANCE_CHARTER_V1.0.md` is a preserved historical draft. Do not treat either as a competing authority. Preserve prior references and versions.
 
 ## TECGC implementation tracking — action-security coverage matrix
 
@@ -538,7 +538,7 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 
 ## 19. TECGC憲章與全系統文件索引（V1.0）
 
-- 最高治理憲章：[TECGC V1.0 — 終端核心倫理與治理憲章](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md)。
+- 最高治理憲章：[TECGC 權威全文 V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)。
 - 系統／引擎文件總索引：[PDS System & Engine Documentation Index V1.0](../index/PDS_SYSTEM_ENGINE_DOCUMENTATION_INDEX_V1.0.md)。
 - 所有登錄系統及引擎均須建立適用的系統總覽、引擎大綱與索引分類、架構／分布圖、服務細項、使用者說明、管理營運手冊、維修手冊、安全隱私手冊、備份復原手冊、API契約、測試驗收與版本修訂紀錄。
 - 文件狀態與實作／驗證／部署／執行狀態必須分開記錄；未查證內容不得推定完成。
