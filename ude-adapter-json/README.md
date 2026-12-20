@@ -15,16 +15,25 @@ libraries and transport frameworks.
 - Require explicit RFC 3339 timestamp offsets and validate the timestamp shape.
 - Enforce a 1 Mi-character JSON document limit.
 - Enforce lowercase hexadecimal digest lengths and algorithm-specific byte lengths.
-- Unit tests cover round-trip mapping, schema rejection cases, domain invariants, and malformed boundary inputs.
+- Recompute SHA-256, SHA-384, and SHA-512 digests from caller-supplied canonical bytes.
+- Compare digest values using constant-time comparison.
+- Unit tests cover round-trip mapping, schema rejection cases, domain invariants, malformed boundary inputs, matching digests, mismatches, and supported algorithms.
 - Versioned conformance fixtures include one valid envelope and six invalid cases.
+
+## Integrity verification boundary
+
+`PayloadDigestVerifier` accepts bytes that the caller has already canonicalized
+according to the envelope's declared `canonicalizationProfile`. It does not
+fetch payloads, interpret the profile, or canonicalize JSON itself. A digest
+match confirms byte-level consistency with the supplied digest metadata; it
+does not establish source authenticity, provenance, authorization, or truth.
 
 ## Not implemented
 
 - Authentication or binding of producer identity to a trusted transport.
-- Payload retrieval, canonicalization, or digest recomputation.
+- Payload retrieval or canonicalization-profile implementation.
 - Provenance assessment or scoped authorization.
 - Durable idempotency, receipt persistence, append-only audit storage, or dispatch.
 
-A successful decode means only that the JSON document passed this adapter's
-JSON Schema and domain-mapping checks. It does not mean the exchange is trusted,
-authorized, integrity-verified, or ready for handoff.
+A successful decode or digest match alone does not mean the exchange is trusted,
+authorized, or ready for handoff.
