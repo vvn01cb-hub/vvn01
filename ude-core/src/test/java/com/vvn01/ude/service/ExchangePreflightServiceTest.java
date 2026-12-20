@@ -121,4 +121,36 @@ class ExchangePreflightServiceTest {
         assertFalse(result.readyForHandoff());
         assertTrue(result.blockers().contains("VALIDATION_REPORT_MISSING_OR_MISMATCHED"));
     }
+    @Test
+    void expiredEnvelopeStopsBeforeValidationAndAuthorization() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> fail("Expired envelope must not be schema validated"),
+                ignored -> fail("Expired envelope must not undergo provenance assessment"),
+                (env, approval, at) -> fail("Expired envelope must not be authorized"));
+
+        ExchangePreflightResult result = service.assess(
+                envelope(), approval(), Instant.EPOCH.plusSeconds(300));
+
+        assertTrue(result.contractSupported());
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("EXCHANGE_EXPIRED"));
+    }
+
+    @Test
+    void envelopeCannotBeUsedBeforeCreationTime() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> fail("Future envelope must not be schema validated"),
+                ignored -> fail("Future envelope must not undergo provenance assessment"),
+                (env, approval, at) -> fail("Future envelope must not be authorized"));
+
+        ExchangePreflightResult result = service.assess(
+                envelope(), approval(), Instant.EPOCH.minusSeconds(1));
+
+        assertTrue(result.contractSupported());
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("EXCHANGE_NOT_YET_EFFECTIVE"));
+    }
+
 }
