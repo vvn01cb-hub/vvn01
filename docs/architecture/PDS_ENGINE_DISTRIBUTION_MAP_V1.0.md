@@ -187,3 +187,25 @@ CIDS、CIAPS、SLS：PDS 下獨立領域包，不是 VVN01 子模組。
 | 版本 | 日期 | 內容 | 狀態 |
 |---|---|---|---|
 | 1.0.0 | 2026-12-20 | 建立 PDS、NIRA、UDE、VVN01、獨立治理／安全／營運、監督、學院、專項領域及學習／效能系統分布圖 | ARCHITECTURE-BASELINE |
+
+## 6. 使用者輔助配件包（UAP）分布
+
+```mermaid
+flowchart TB
+  USER[使用者] --> UAP[UAP 使用者輔助配件包]
+  UAP --> NIRA[NIRA 意圖理解／任務引導]
+  UAP --> PDS[PDS 文件索引／來源追溯]
+  UAP --> UDE[UDE 受控資料契約／交換]
+  UAP --> MF[VVN01 MoneyFlowEngine]
+  UAP --> EVIDENCE[FiveEvidence／CounterEvidence／Unknown]
+  UAP --> UKRD[UKRD 官方來源參照]
+  UAP --> GUARD[TECGC／Guardian 安全治理]
+```
+
+UAP 的主要能力：一鍵異常金流線索掃描、一鍵資料整理、一鍵安全操作優化、白話逐步引導、無障礙／多語言輔助、可撤銷修正、服務狀態與維修交接。它是使用者輔助層，不是獨立裁決者；Implementation NOT_FOUND、Verification NOT_TESTED、Deployment NOT_DEPLOYED、Runtime UNKNOWN。
+
+## 7. 修訂紀錄補充
+
+| 版本 | 日期 | 內容 | 狀態 |
+|---|---|---|---|
+| 1.0.1 | 2026-12-20 | 新增 UAP 使用者輔助配件包及與 MoneyFlowEngine／UKRD／UDE／NIRA 的整合邊界 | ARCHITECTURE-BASELINE |
