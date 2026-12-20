@@ -5,6 +5,7 @@ import com.vvn01.ude.port.AuditCheckpointStore;
 import com.vvn01.ude.port.AuditChainLink;
 import com.vvn01.ude.port.ExchangeAuditEvent;
 import java.security.MessageDigest;
+import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 
@@ -34,12 +35,21 @@ public final class AuditChainCheckpointVerifier {
                 || !chainIntegrity.verify(events, links)) {
             return false;
         }
-        AuditChainCheckpoint checkpoint = checkpointStore.latestCheckpoint();
-        if (checkpoint == null || !signatureVerifier.verify(checkpoint)) {
+        final AuditChainCheckpoint checkpoint;
+        final boolean signatureValid;
+        try {
+            checkpoint = checkpointStore.latestCheckpoint();
+            signatureValid = checkpoint != null && signatureVerifier.verify(checkpoint);
+        } catch (RuntimeException verificationFailure) {
+            return false;
+        }
+        if (!signatureValid) {
             return false;
         }
         AuditChainLink head = links.get(links.size() - 1);
-        return checkpoint.sequence() == head.sequence()
+        Instant latestEventTime = events.get(events.size() - 1).occurredAt();
+        return !checkpoint.signedAt().isBefore(latestEventTime)
+                && checkpoint.sequence() == head.sequence()
                 && MessageDigest.isEqual(
                         checkpoint.chainHeadHash().getBytes(java.nio.charset.StandardCharsets.US_ASCII),
                         head.entryHash().getBytes(java.nio.charset.StandardCharsets.US_ASCII));
