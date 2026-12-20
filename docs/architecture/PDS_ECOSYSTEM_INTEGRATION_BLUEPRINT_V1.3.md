@@ -413,3 +413,14 @@ Required acceptance cases before remediation:
 5. Risk score must not receive the counter-evidence reduction from a text-only claim.
 
 **Approval gate:** Do not alter Confidence/Risk/Routing/Judge semantics, weights or thresholds until the user explicitly approves the exact policy decision and regression expectations. Keep this defect visible and do not label it fixed.
+
+
+## 19. PDS Universal-Plus core module baseline
+
+PDS retains the user-approved Universal-Plus baseline: Files / Database / API / Code / Cloud source coverage; Java 17+, Spring Boot, Gradle, PostgreSQL target; Modular Monolith; Adapter + Domain Pack; read-only source discovery and intake by default; Anti-Scam as the first domain pack.
+
+The 16 modules and package baselines are defined in [PDS Universal-Plus Core Module Catalog V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md): Core, Discovery, Connectors, Ingestion, Parser, Fingerprint, Normalizer, Classifier, Relationship, Conflict, Version, Provenance, Integration, Security, Reporting and Anti-Scam Domain Pack.
+
+Canonical flow: ProjectDiscovery → SourceRegistry → ConnectorManager → IngestionEngine → ContentParser / SchemaDetector → FileFingerprint (SHA-256) → DataNormalizer → classification / relationship / conflict / missing-data / version / provenance analysis → IntegrationEngine → UDE contract and authorization gate → VVN01 domain adapter → human-governed decision and reporting.
+
+Original data, source provenance, conflicts and version history must be preserved. PDS discovery or AI analysis is not itself verified evidence. PDS does not bypass UDE, VVN01 specialist policy or human approval. These modules are architecture requirements; no PDS Java implementation or runtime is claimed by this document.
