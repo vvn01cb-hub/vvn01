@@ -7,7 +7,12 @@ import java.util.EnumSet;
 import java.util.Map;
 import java.util.Set;
 
-/** Conservative transition guard. This policy records no authority and grants no approval. */
+/**
+ * Conservative transition guard. This policy records no authority and grants no approval.
+ * A HUMAN_ reason-code prefix is a classification marker only; it does not
+ * authenticate a person, verify approval evidence or authorize an operation.
+ * Those checks belong to a trusted AuthorizationPolicyPort adapter.
+ */
 public final class TrustTransitionPolicy {
     private static final Map<TrustState, Set<TrustState>> ALLOWED = new EnumMap<>(TrustState.class);
     static {
