@@ -1,5 +1,6 @@
-# PDS Ecosystem Integration Blueprint V1.3
+# PDS Ecosystem Integration Blueprint V1.3.1
 
+**Version:** 1.3.1  
 **Status:** Architecture and integration-contract baseline; not a claim of implementation, deployment, or runtime connectivity.  
 **Date:** 2026-12-20  
 **Branch:** `work/pds-vvn01-parallel-remediation-2026-12-20`  
@@ -424,3 +425,10 @@ The 16 modules and package baselines are defined in [PDS Universal-Plus Core Mod
 Canonical flow: ProjectDiscovery → SourceRegistry → ConnectorManager → IngestionEngine → ContentParser / SchemaDetector → FileFingerprint (SHA-256) → DataNormalizer → classification / relationship / conflict / missing-data / version / provenance analysis → IntegrationEngine → UDE contract and authorization gate → VVN01 domain adapter → human-governed decision and reporting.
 
 Original data, source provenance, conflicts and version history must be preserved. PDS discovery or AI analysis is not itself verified evidence. PDS does not bypass UDE, VVN01 specialist policy or human approval. These modules are architecture requirements; no PDS Java implementation or runtime is claimed by this document.
+
+## 20. Blueprint revision record
+
+| Version | Date | Change |
+|---|---|---|
+| 1.3.0 | 2026-12-20 | Ecosystem integration blueprint baseline |
+| 1.3.1 | 2026-12-20 | Added PDS Universal-Plus core modules, explicit PDS → UDE → VVN01 flow and clarified NIRA authority boundary |
