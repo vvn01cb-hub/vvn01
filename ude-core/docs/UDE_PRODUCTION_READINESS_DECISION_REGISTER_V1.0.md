@@ -18,6 +18,11 @@ This register separates completed framework-neutral domain work from production 
 - Idempotency claim/fingerprint models and atomic durable-store port contract.
 - Java 17 GitHub Actions CI for core and JSON adapter.
 
+## Production adapter contract pack
+
+- `UDE_PRODUCTION_ADAPTER_IMPLEMENTATION_CONTRACTS_V1.0.md` defines mandatory adapter behavior, fail-closed semantics, threat cases, and release gates for payload retrieval/integrity, durable idempotency, audit/checkpoint signing, provenance/source trust, authorization/revocation, and transport/receipt handling.
+- This is a design contract only. It selects no vendor, database, identity provider, signature algorithm, canonicalization standard, or transport protocol, and does not claim any adapter is implemented.
+
 ## Production blockers requiring architecture decisions
 
 | Area | Required decision or external dependency | Safe current state |
