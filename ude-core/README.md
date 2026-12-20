@@ -2,34 +2,40 @@
 
 This directory is an isolated first implementation increment for UDE.
 
-## Scope in this increment
+## Implemented domain foundation
 
 - Java 17 / framework-neutral Maven module.
 - Validated exchange identifier and semantic contract version.
 - Immutable payload-integrity metadata with defensive byte-array copying.
-- Minimal immutable exchange envelope with required-field and time-range checks.
-- Trust-state labels only; no implicit trust escalation.
+- Immutable exchange envelope with mandatory-field and time-range checks.
+- Validation issue/report and provenance metadata/report types.
+- Independent trust dimensions and evidence-bearing trust transition policy.
+- Exact-scope, expiring/revocable human approval value object.
+- Handoff lifecycle and receipt models that distinguish dispatch, receipt and processing.
+- Quarantine record and custody-event models with evidence requirements.
+- JUnit 5 tests covering selected version, digest, approval and state-transition invariants.
 
 ## Explicit non-goals
 
 - No Spring Boot, persistence, transport, cryptographic digest calculation, signature verification,
-  authorization decision, or network dispatch implementation.
+  authorization decision service, or network dispatch implementation.
 - A digest records content identity metadata; it does not prove origin or factual truth.
 - Trust labels are not a linear ladder and do not independently authorize handoff.
+- The transition policies validate state/event proposals; they do not persist events or execute actions.
 - This module is not yet integrated with PDS or VVN01.
 
-## Build
+## Build and test
 
 Run from this directory with a Java 17+ JDK and Maven:
 
 ```sh
-mvn -q -DskipTests package
+mvn -q test
 ```
 
-This command is documented only; CI/compilation has not yet been run for this branch.
+The test sources are committed, but Maven test execution and CI have not yet been verified.
 
 ## Status
 
 Implementation foundation committed on branch `ude/core-domain-v1.0`.
-Unit tests, state-transition policies, provenance models, scoped approval, quarantine,
-ports/adapters, and verified CI remain pending.
+Pending: broader invariant tests, API/serialization contract tests, persistence ports/adapters,
+security review, dependency/static analysis, CI verification and integration design approval.
