@@ -25,13 +25,13 @@ Human ethical authority and accountable human approval remain supreme for conseq
 
 PDS is the integration governance and coordination core. It owns the system catalogue, source/version/provenance traceability, dependency graph, integration contracts, cross-system acceptance ledger and gap register. PDS does not replace specialist judgment, own every domain's data, grant permissions, or unilaterally command independent departments.
 
-NIRA is the natural-language intent recognition, task decomposition, capability matching and collaboration coordinator. It cannot grant access, approve high-impact actions, expand its own authority, override a specialist engine, or bypass human approval.
+NIRA is the natural-language intent recognition, task decomposition, capability matching and collaboration coordinator. Its separately testable capabilities are IntentUnderstandingEngine, ContextAnalysisEngine, RequirementDecompositionEngine, EngineCapabilityRegistry, EngineMatchingEngine, CollaborationPlanner, AuthorityPrecheckEngine, ExecutionStateMonitor, UnifiedResponseEngine and UnfulfilledRequirementDetector. EDR (Engine Descriptor/Registry Discovery) remains registry/descriptor discovery functionality inside NIRA, not a separate user-facing engine-call requirement. NIRA cannot grant access, approve high-impact actions, expand its own authority, override a specialist engine, or bypass human approval.
 
 VVN01 remains the independent anti-scam analysis and adjudication product system.
 
-UDE remains the independent data exchange, validation and controlled handoff core. It is the governed cross-system exchange boundary; systems must not write directly into one another's databases.
+UDE remains the independent data exchange, validation and controlled handoff core. Its core capabilities include CanonicalContract, SchemaValidator, ProvenanceValidator, TrustStateManager, DomainMapper, CompatibilityChecker, HandoffManager and ExchangeAuditLogger. It is the governed cross-system exchange boundary; systems must not write directly into one another's databases.
 
-Independent oversight and control remain separate: NOD oversees, IRRS reviews, SOE observes, SEB recommends, Instructor reviews, Sentinel monitors, Guardian protects, DESTROYER performs narrowly scoped emergency containment, and human owners approve consequential release/recovery.
+Independent oversight and control remain separate: NOD oversees, IRRS reviews, SOE observes, SEB recommends, Instructor reviews, Sentinel monitors, Guardian protects, DESTROYER performs narrowly scoped emergency containment, and human owners approve consequential release/recovery. EUVL (Engine User Value Ledger/standard) records each capability's user value, purpose, input/output, authority, limitations and truthful status.
 
 ## 3. Integrated system map
 
@@ -160,6 +160,8 @@ These are required independent responsibilities; where the founder has expressly
 - **EIPD:** Engine Intellectual Property Defense; lawful monitoring of exposed interfaces, asset leakage and public indicators; similarity alone is not proof of infringement.
 - **CIDS / 網路資訊安全部門:** cybersecurity defense for phishing/fake domains, intrusion, malware/ransomware, web/API, network, identity/account, cloud/data and software supply chain. Testing only on authorized systems.
 - **EIN:** External Intelligence Network; lawful external intelligence collection, source verification, cross-source analysis and controlled exchange. EIN is not the Intelligence Arts Academy.
+- **BIMS:** independent forward/reverse evidence mirrors and reconciliation; unresolved contradictions remain unresolved.
+- **ANPAE / EPDE:** public naming-pattern and evasion-pattern analysis with false-association safeguards; similarity does not establish identity.
 - **Quarantine Vault:** preserves fault context and chain of custody, isolates defective code/data/artifacts, supports validated repair and governed release.
 - **Independent QA:** separate from the engine author, Maintenance, Guardian and the component under review.
 
@@ -176,7 +178,8 @@ DESTROYER containment is fail-safe but narrow: a single unverified signal must n
 - **IADG:** department independence, non-interference, professional boundaries, challenge, dispute and dissent records.
 - **SADO / human decision owner:** one accountable human owner for each consequential decision; dual control where required.
 - **情報藝術學院 / Intelligence Arts Academy:** explicitly requested by the founder and therefore included in the required system catalogue. Its historical mission, department structure, authority, outputs and interfaces have not yet been recovered from available source records. Do not rename it, merge it into EIN/CIDS, or invent its duties. Mark NEEDS_DEFINITION / historical-source-recovery pending until the founder's original definition is located.
-- **Human Ethics Governance:** ethical compliance, human-rights protection, ethical conflict detection and ethics audit.
+- **Human Ethics Governance:** EthicalComplianceValidator, HumanRightsProtection, EthicalConflictDetector and ethics audit.
+- **TCGC governance components:** GovernanceConstitution, FounderIntentRegistry, ImmutablePolicyRegistry, ConstitutionalVersionRegistry, IntegrityVerification, SignatureVerification, AntiTampering, RecoveryProtection, PolicyEnforcement, AuthorityBoundaryGuard, CrossPlatformGovernanceGuard, ImmutableAuditLedger and GovernanceChangeHistory.
 
 ## 8. Specialized domain packs
 
@@ -204,6 +207,9 @@ DESTROYER containment is fail-safe but narrow: a single unverified signal must n
 - ADR — appeal, correction, dissent and human reconsideration pathways.
 - SRA — operational readiness review before release.
 - EAE — external-audit evidence packaging and integrity verification.
+- EUVL — user-value, purpose, input/output, authority, limitation and status-transparency standard for every registry entry.
+
+Every engine registry record must carry a stable engine ID, canonical/localized name, system/department owner, purpose, capability and submodule IDs, supported/excluded intents, input/output schema refs, authority scope/prohibited actions, data classification/lawful purpose/retention, provenance requirements, dependencies and contract versions, owner/reviewer, implementation/verification/deployment/runtime statuses, version/supersedes, evidence/test references and last verification time.
 
 Learning, model and rule changes must be evaluated, versioned, tested and human-approved. No automatic production rule/model publication.
 
