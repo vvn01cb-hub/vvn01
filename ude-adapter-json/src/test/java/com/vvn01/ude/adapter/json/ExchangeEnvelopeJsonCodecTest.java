@@ -63,7 +63,7 @@ class ExchangeEnvelopeJsonCodecTest {
     @Test
     void rejectsOversizedJsonDocument() {
         assertThrows(IllegalArgumentException.class,
-                () -> codec.decode(" ".repeat(1_048_577)));
+                () -> codec.decode("x".repeat(1_048_577)));
     }
 
     @Test
