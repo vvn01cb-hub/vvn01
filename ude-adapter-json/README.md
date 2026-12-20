@@ -16,6 +16,7 @@ libraries and transport frameworks.
 - Enforce a 1 Mi-character JSON document limit.
 - Enforce lowercase hexadecimal digest lengths and algorithm-specific byte lengths.
 - Unit tests cover round-trip mapping, schema rejection cases, domain invariants, and malformed boundary inputs.
+- Versioned conformance fixtures include one valid envelope and six invalid cases.
 
 ## Not implemented
 
