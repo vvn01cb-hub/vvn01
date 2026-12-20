@@ -33,6 +33,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.context.ApplicationContext;
 
+import java.util.concurrent.Callable;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
+
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
@@ -214,6 +218,42 @@ class EngineVerificationSystemTests {
             assertThat(result.evidencePack().riskScore()).isEqualTo(result.decision().riskScore());
             assertThat(result.evidencePack().confidenceScore()).isEqualTo(result.decision().confidenceScore());
             assertThat(result.decision().routing()).isEqualTo("HUMAN_FIRST");
+        }
+    }
+
+    @Test
+    void linkedPipelineRemainsConsistentUnderConcurrentExecution() throws Exception {
+        var executor = Executors.newFixedThreadPool(8);
+        try {
+            var tasks = java.util.stream.IntStream.range(0, 8)
+                .mapToObj(worker -> (Callable<Integer>) () -> {
+                    int completed = 0;
+                    for (int iteration = 0; iteration < 25; iteration++) {
+                        var result = judgmentPipeline.analyze(
+                            "ESIVS-CONCURRENT-" + worker + "-" + iteration,
+                            "銀行客服通知帳戶異常，要求立即點擊連結、提供驗證碼並轉帳，且不要告訴別人。"
+                        );
+                        if (result == null || result.decision() == null
+                            || result.fiveEvidence() == null || result.evidencePack() == null
+                            || !result.decision().routing().equals("HUMAN_FIRST")
+                            || result.evidencePack().riskScore() != result.decision().riskScore()
+                            || result.evidencePack().confidenceScore() != result.decision().confidenceScore()) {
+                            throw new AssertionError("Concurrent pipeline contract mismatch for worker " + worker);
+                        }
+                        completed++;
+                    }
+                    return completed;
+                }).toList();
+
+            var results = executor.invokeAll(tasks, 60, TimeUnit.SECONDS);
+            assertThat(results).hasSize(8);
+            for (var result : results) {
+                assertThat(result.isCancelled()).isFalse();
+                assertThat(result.get()).isEqualTo(25);
+            }
+        } finally {
+            executor.shutdownNow();
+            assertThat(executor.awaitTermination(10, TimeUnit.SECONDS)).isTrue();
         }
     }
 
