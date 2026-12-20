@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.vvn01.example/ude/exchange-envelope/1.0.0",
+  "title": "UDE Exchange Envelope v1.0",
+  "description": "Structural JSON validation only. This schema does not authenticate producers, verify payload digests, establish provenance, authorize an exchange, or enforce durable idempotency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "contractId",
+    "schemaVersion",
+    "exchangeId",
+    "correlationId",
+    "idempotencyKey",
+    "createdAt",
+    "expiresAt",
+    "producerSystemId",
+    "consumerSystemId",
+    "purposeCode",
+    "classificationCode",
+    "authorizationRef",
+    "payloadReference",
+    "payloadIntegrity"
+  ],
+  "properties": {
+    "contractId": { "$ref": "#/$defs/boundedIdentifier" },
+    "schemaVersion": {
+      "type": "string",
+      "maxLength": 64,
+      "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)(-[0-9A-Za-z.-]+)?(\\+[0-9A-Za-z.-]+)?$"
+    },
+    "exchangeId": { "$ref": "#/$defs/boundedIdentifier" },
+    "correlationId": { "$ref": "#/$defs/boundedIdentifier" },
+    "idempotencyKey": { "$ref": "#/$defs/boundedIdentifier" },
+    "createdAt": { "$ref": "#/$defs/timestamp" },
+    "expiresAt": { "$ref": "#/$defs/timestamp" },
+    "producerSystemId": { "$ref": "#/$defs/boundedIdentifier" },
+    "consumerSystemId": { "$ref": "#/$defs/boundedIdentifier" },
+    "purposeCode": { "$ref": "#/$defs/boundedIdentifier" },
+    "classificationCode": { "$ref": "#/$defs/boundedIdentifier" },
+    "authorizationRef": { "$ref": "#/$defs/boundedIdentifier" },
+    "payloadReference": { "$ref": "#/$defs/boundedIdentifier" },
+    "payloadIntegrity": { "$ref": "#/$defs/payloadIntegrity" }
+  },
+  "$defs": {
+    "boundedIdentifier": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256,
+      "pattern": ".*\\S.*"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "payloadIntegrity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "digestHex",
+        "canonicalizationProfile",
+        "createdAt"
+      ],
+      "properties": {
+        "algorithm": {
+          "type": "string",
+          "enum": ["SHA-256", "SHA-384", "SHA-512"]
+        },
+        "digestHex": {
+          "type": "string",
+          "pattern": "^[0-9a-f]+$"
+        },
+        "canonicalizationProfile": {
+          "$ref": "#/$defs/boundedIdentifier"
+        },
+        "createdAt": {
+          "$ref": "#/$defs/timestamp"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": { "algorithm": { "const": "SHA-256" } },
+            "required": ["algorithm"]
+          },
+          "then": { "properties": { "digestHex": { "minLength": 64, "maxLength": 64 } } }
+        },
+        {
+          "if": {
+            "properties": { "algorithm": { "const": "SHA-384" } },
+            "required": ["algorithm"]
+          },
+          "then": { "properties": { "digestHex": { "minLength": 96, "maxLength": 96 } } }
+        },
+        {
+          "if": {
+            "properties": { "algorithm": { "const": "SHA-512" } },
+            "required": ["algorithm"]
+          },
+          "then": { "properties": { "digestHex": { "minLength": 128, "maxLength": 128 } } }
+        }
+      ]
+    }
+  }
+}
