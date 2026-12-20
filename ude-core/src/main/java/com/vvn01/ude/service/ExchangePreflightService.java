@@ -84,11 +84,15 @@ public final class ExchangePreflightService {
         }
 
         boolean authorized = false;
-        try {
-            authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
-            authorized = true;
-        } catch (RuntimeException exception) {
-            blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+        if (approval == null || !envelope.authorizationRef().equals(approval.approvalId())) {
+            blockers.add("AUTHORIZATION_REFERENCE_MISMATCH");
+        } else {
+            try {
+                authorizationPolicy.assertAuthorized(envelope, approval, evaluatedAt);
+                authorized = true;
+            } catch (RuntimeException exception) {
+                blockers.add("AUTHORIZATION_NOT_CONFIRMED");
+            }
         }
 
         return new ExchangePreflightResult(true, validation, provenance, authorized, blockers);
