@@ -10,6 +10,7 @@ public record ExchangePreflightResult(
         boolean contractSupported,
         ValidationReport validationReport,
         ProvenanceReport provenanceReport,
+        boolean payloadIntegrityVerified,
         boolean authorizationAccepted,
         List<String> blockers) {
     public ExchangePreflightResult {
@@ -32,6 +33,7 @@ public record ExchangePreflightResult(
                 && provenanceReport.sourceVerification() == com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED
                 && provenanceReport.chainCompleteness() == com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED
                 && provenanceReport.integrity() == com.vvn01.ude.provenance.ProvenanceOutcome.VERIFIED
+                && payloadIntegrityVerified
                 && authorizationAccepted && blockers.isEmpty();
     }
 }
