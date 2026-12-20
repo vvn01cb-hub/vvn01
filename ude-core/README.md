@@ -28,6 +28,8 @@ The preflight service does not dispatch data, persist records, create approvals 
 
 The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. The checkpoint verifier can compare its head with a latest signed checkpoint obtained through ports, but no concrete protected checkpoint store, signer, key management or signature algorithm is implemented. Anti-rollback depends on those independent production controls. No append-only storage or distributed sequence allocation is implemented.
 
+Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity.
+
 ## Port boundary
 
 Interfaces in `com.vvn01.ude.port` are adapter contracts only. They do not provide persistence, network transport, authorization-provider or audit-storage implementations. `CanonicalizationPort` requires a concrete adapter to expose an exact versioned profile ID and deterministic canonicalization; no production payload canonicalizer is bundled in the core. The handoff gateway is not invoked by preflight.
