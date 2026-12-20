@@ -3,7 +3,7 @@
 - 文件識別碼：PDS-DOC-INDEX-001
 - 版本：1.0.0
 - 狀態：正式文件治理要求／索引基線；逐引擎文件完成度待盤點
-- 憲章依據：[TECGC V1.0](../governance/TECGC_TERMINAL_ETHICS_GOVERNANCE_CHARTER_V1.0.md)
+- 憲章依據：[TECGC 權威全文 V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)
 - 適用：PDS、VVN01、UDE 及所有登錄的獨立系統、部門、引擎、介面與服務
 
 ## 1. 目的
