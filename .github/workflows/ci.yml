@@ -33,5 +33,7 @@ jobs:
         run: gradle test --no-daemon
       - name: BootJar
         run: gradle bootJar --no-daemon
+      - name: Verify explicit production Compose profile
+        run: bash scripts/verify-compose-production-profile.sh
       - name: Docker build
         run: docker build -t scam-truth:${{ github.sha }} .
