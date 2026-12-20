@@ -1,7 +1,7 @@
-# PDS 全系統測試補正、外部系統驗收與獨立整合計畫 V1.0
+# PDS 全系統測試補正、外部系統驗收與獨立整合計畫 V1.0.1
 
 - 文件 ID：PDS-TEST-ACCEPTANCE-PLAN-001
-- 版本：1.0.0
+- 版本：1.0.1
 - 狀態：APPROVED PLAN / EXECUTION EVIDENCE PENDING
 - 適用範圍：PDS、VVN01、UDE、UKRD、NIRA、全部登錄獨立系統、外部介面與跨平台環境
 - 治理依據：TECGC V1.0.1
@@ -169,4 +169,4 @@
 
 | 版本 | 日期 | 修訂內容 | 狀態 |
 |---|---|---|---|
-| 1.0.0 | 2026-12-20 | 建立 VVN01、UDE、PDS、UKRD、NIRA、外部系統、跨系統與跨平台測試補正及驗收順序 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
+| 1.0.0 | 2026-12-20 | 建立 VVN01、UDE、PDS、UKRD、NIRA、外部系統、跨系統與跨平台測試補正及驗收順序 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |\n| 1.0.1 | 2026-12-20 | 加入 PDS Universal-Plus connector／parser／fingerprint／provenance 測試工作包及來源回收差異 | APPROVED PLAN / EXECUTION EVIDENCE PENDING |
