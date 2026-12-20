@@ -1,5 +1,6 @@
-# PDS Unified System & Engine Register V1.2
+# PDS Unified System & Engine Register V1.2.1
 
+**Version:** 1.2.1  
 **Status:** Consolidated architecture / requirement baseline — not a deployment claim  
 **Date:** 2026-12-20  
 **Applies to:** Project Data Scanner (PDS), VVN01, UDE, independent governance, security, safety, maintenance, research and quality domains.  
@@ -545,3 +546,10 @@ Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy appro
 - 維修須採最小範圍隔離、證據保全、核准修復、獨立驗收及受控恢復，確保主要任務在安全條件下持續或可恢復。
 - 憲章級修訂、最高權限與重大跨系統治理決策，僅由經身份驗證的創造者本人核准；人類倫理、基本人權及適用法律仍為不可逾越的最高限制。
 - 上述文件建立的是正式治理與文件要求，不代表各引擎手冊、加密設施、權限系統或維修程序已完成實作與驗證。
+
+## 20. Register revision record
+
+| Version | Date | Change |
+|---|---|---|
+| 1.2.0 | 2026-12-20 | Consolidated PDS/VVN01/UDE architecture and independent system registry |
+| 1.2.1 | 2026-12-20 | Added PDS Universal-Plus 16-module architecture, reconciled historical VVN01 18-engine count, corrected Script Arts Academy identity, and aligned canonical TECGC charter reference |
