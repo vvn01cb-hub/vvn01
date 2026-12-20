@@ -1,0 +1,124 @@
+package com.vvn01.ude.service;
+
+import static org.junit.jupiter.api.Assertions.*;
+import com.vvn01.ude.authorization.ScopedApproval;
+import com.vvn01.ude.contract.ContractVersion;
+import com.vvn01.ude.contract.ExchangeEnvelope;
+import com.vvn01.ude.identity.ExchangeId;
+import com.vvn01.ude.integrity.PayloadIntegrity;
+import com.vvn01.ude.port.AuthorizationPolicyPort;
+import com.vvn01.ude.port.ContractRegistry;
+import com.vvn01.ude.port.ProvenanceAssessmentPort;
+import com.vvn01.ude.port.SchemaValidationPort;
+import com.vvn01.ude.provenance.ProvenanceOutcome;
+import com.vvn01.ude.provenance.ProvenanceReport;
+import com.vvn01.ude.validation.ValidationOutcome;
+import com.vvn01.ude.validation.ValidationReport;
+import java.time.Instant;
+import java.util.List;
+import org.junit.jupiter.api.Test;
+
+class ExchangePreflightServiceTest {
+    private ExchangeEnvelope envelope() {
+        return new ExchangeEnvelope("contract.sample", new ContractVersion("1.0.0"),
+                new ExchangeId("ex-1"), "corr-1", "idem-1",
+                Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "producer", "consumer", "PURPOSE_TEST", "INTERNAL",
+                "approval-ref", "payload-ref",
+                new PayloadIntegrity("SHA-256", new byte[32], "CANONICAL_JSON_V1", Instant.EPOCH));
+    }
+
+    private ScopedApproval approval() {
+        return new ScopedApproval("approval-1", "human-1", "PURPOSE_TEST", "digest-1",
+                "consumer", "DATA_HANDOFF", Instant.EPOCH, Instant.EPOCH.plusSeconds(300),
+                "policy-1", "approval-evidence-1", false);
+    }
+
+    private ValidationReport validation() {
+        return new ValidationReport(new ExchangeId("ex-1"), "run-1", ValidationOutcome.PASS,
+                List.of(), "schema-validator", "1.0", Instant.EPOCH, "policy-1", "1.0.0");
+    }
+
+    private ProvenanceReport provenance(ProvenanceOutcome outcome) {
+        return new ProvenanceReport(new ExchangeId("ex-1"), outcome, outcome, outcome,
+                "METHOD_1", "verifier-1", List.of("evidence-1"), List.of());
+    }
+
+    private ExchangePreflightService service(
+            ContractRegistry contracts, SchemaValidationPort schema,
+            ProvenanceAssessmentPort provenance, AuthorizationPolicyPort authorization) {
+        return new ExchangePreflightService(contracts, schema, provenance, authorization);
+    }
+
+    @Test
+    void fullyVerifiedPreflightIsReadyButDoesNotDispatch() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> { });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertTrue(result.readyForHandoff());
+        assertTrue(result.blockers().isEmpty());
+    }
+
+    @Test
+    void unsupportedContractStopsBeforeCallingOtherPorts() {
+        ExchangePreflightService service = service(
+                (id, version) -> false,
+                ignored -> fail("Schema validation must not run for unsupported contract"),
+                ignored -> fail("Provenance assessment must not run for unsupported contract"),
+                (env, approval, at) -> fail("Authorization must not run for unsupported contract"));
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertEquals(List.of("CONTRACT_UNSUPPORTED"), result.blockers());
+    }
+
+    @Test
+    void incompleteProvenanceBlocksHandoffReadiness() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.INCOMPLETE),
+                (env, approval, at) -> { });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("PROVENANCE_NOT_FULLY_VERIFIED"));
+    }
+
+    @Test
+    void failedAuthorizationBlocksReadiness() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> validation(),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> { throw new IllegalStateException("denied"); });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("AUTHORIZATION_NOT_CONFIRMED"));
+    }
+
+    @Test
+    void mismatchedValidationReportCannotBeAccepted() {
+        ExchangePreflightService service = service(
+                (id, version) -> true,
+                ignored -> new ValidationReport(new ExchangeId("other-exchange"), "run-2",
+                        ValidationOutcome.PASS, List.of(), "validator", "1.0",
+                        Instant.EPOCH, "policy-1", "1.0.0"),
+                ignored -> provenance(ProvenanceOutcome.VERIFIED),
+                (env, approval, at) -> { });
+
+        ExchangePreflightResult result = service.assess(envelope(), approval(), Instant.EPOCH);
+
+        assertFalse(result.readyForHandoff());
+        assertTrue(result.blockers().contains("VALIDATION_REPORT_MISSING_OR_MISMATCHED"));
+    }
+}
