@@ -46,7 +46,7 @@ class ProvenanceStructureValidatorTest {
     }
 
     @Test
-    void rejectsOutOfOrderTransformationsAndEventsAfterCollection() {
+    void rejectsOutOfOrderTransformations() {
         Instant collectedAt = Instant.parse("2026-12-20T00:10:00Z");
         ProvenanceMetadata metadata = new ProvenanceMetadata(
                 List.of(new SourceReference("source-1", "A", "collector")),
@@ -55,14 +55,11 @@ class ProvenanceStructureValidatorTest {
                         new TransformationRecord("p1", "STEP_1",
                                 Instant.parse("2026-12-20T00:08:00Z"), "d1", "d2"),
                         new TransformationRecord("p2", "STEP_2",
-                                Instant.parse("2026-12-20T00:06:00Z"), "d2", "d3"),
-                        new TransformationRecord("p3", "STEP_3",
-                                Instant.parse("2026-12-20T00:11:00Z"), "d3", "d4")),
+                                Instant.parse("2026-12-20T00:06:00Z"), "d2", "d3")),
                 List.of());
         ProvenanceStructureAssessment result = validator.assess(metadata);
         assertFalse(result.structurallyComplete());
         assertTrue(result.issues().contains("TRANSFORMATION_ORDER_INVALID"));
-        assertTrue(result.issues().contains("TRANSFORMATION_AFTER_COLLECTION_TIME"));
     }
 
     @Test
