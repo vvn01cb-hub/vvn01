@@ -5,6 +5,7 @@ import com.vvn01.ude.contract.ExchangeEnvelope;
 import com.vvn01.ude.port.AuthorizationPolicyPort;
 import com.vvn01.ude.port.ContractRegistry;
 import com.vvn01.ude.port.ProvenanceAssessmentPort;
+import com.vvn01.ude.port.PayloadIntegrityVerificationPort;
 import com.vvn01.ude.port.SchemaValidationPort;
 import com.vvn01.ude.provenance.ProvenanceReport;
 import com.vvn01.ude.validation.ValidationOutcome;
@@ -22,17 +23,34 @@ public final class ExchangePreflightService {
     private final ContractRegistry contracts;
     private final SchemaValidationPort schemaValidator;
     private final ProvenanceAssessmentPort provenanceAssessor;
+    private final PayloadIntegrityVerificationPort payloadIntegrityVerifier;
     private final AuthorizationPolicyPort authorizationPolicy;
 
     public ExchangePreflightService(
             ContractRegistry contracts,
             SchemaValidationPort schemaValidator,
             ProvenanceAssessmentPort provenanceAssessor,
+            PayloadIntegrityVerificationPort payloadIntegrityVerifier,
             AuthorizationPolicyPort authorizationPolicy) {
         this.contracts = Objects.requireNonNull(contracts, "contracts");
         this.schemaValidator = Objects.requireNonNull(schemaValidator, "schemaValidator");
         this.provenanceAssessor = Objects.requireNonNull(provenanceAssessor, "provenanceAssessor");
+        this.payloadIntegrityVerifier = Objects.requireNonNull(payloadIntegrityVerifier, "payloadIntegrityVerifier");
         this.authorizationPolicy = Objects.requireNonNull(authorizationPolicy, "authorizationPolicy");
+    }
+
+    /**
+     * Compatibility constructor that deliberately denies readiness when no
+     * payload verifier is configured. Use the five-argument constructor for
+     * a production preflight.
+     */
+    @Deprecated
+    public ExchangePreflightService(
+            ContractRegistry contracts,
+            SchemaValidationPort schemaValidator,
+            ProvenanceAssessmentPort provenanceAssessor,
+            AuthorizationPolicyPort authorizationPolicy) {
+        this(contracts, schemaValidator, provenanceAssessor, ignored -> false, authorizationPolicy);
     }
 
     public ExchangePreflightResult assess(
@@ -46,7 +64,7 @@ public final class ExchangePreflightService {
             contractSupported = contracts.supports(envelope.contractId(), envelope.schemaVersion());
         } catch (RuntimeException exception) {
             blockers.add("CONTRACT_REGISTRY_UNAVAILABLE");
-            return new ExchangePreflightResult(false, null, null, false, blockers);
+            return new ExchangePreflightResult(false, null, null, false, false, blockers);
         }
         if (!contractSupported) {
             blockers.add("CONTRACT_UNSUPPORTED");
@@ -54,7 +72,7 @@ public final class ExchangePreflightService {
         }
         if (evaluatedAt.isBefore(envelope.createdAt())) {
             blockers.add("EXCHANGE_NOT_YET_EFFECTIVE");
-            return new ExchangePreflightResult(true, null, null, false, blockers);
+            return new ExchangePreflightResult(true, null, null, false, false, blockers);
         }
         if (!evaluatedAt.isBefore(envelope.expiresAt())) {
             blockers.add("EXCHANGE_EXPIRED");
@@ -90,6 +108,17 @@ public final class ExchangePreflightService {
             blockers.add("PROVENANCE_ASSESSMENT_FAILED");
         }
 
+
+        boolean payloadIntegrityVerified = false;
+        try {
+            payloadIntegrityVerified = payloadIntegrityVerifier.verify(envelope);
+            if (!payloadIntegrityVerified) {
+                blockers.add("PAYLOAD_INTEGRITY_NOT_VERIFIED");
+            }
+        } catch (RuntimeException exception) {
+            blockers.add("PAYLOAD_INTEGRITY_VERIFICATION_FAILED");
+        }
+
         boolean authorized = false;
         if (approval == null || !envelope.authorizationRef().equals(approval.approvalId())) {
             blockers.add("AUTHORIZATION_REFERENCE_MISMATCH");
@@ -109,6 +138,7 @@ public final class ExchangePreflightService {
             }
         }
 
-        return new ExchangePreflightResult(true, validation, provenance, authorized, blockers);
+        return new ExchangePreflightResult(
+                true, validation, provenance, payloadIntegrityVerified, authorized, blockers);
     }
 }
