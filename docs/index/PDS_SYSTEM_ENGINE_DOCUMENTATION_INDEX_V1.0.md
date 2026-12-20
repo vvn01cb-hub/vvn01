@@ -215,8 +215,13 @@ docs/
 - 文件版本可追溯到確切原始碼與部署版本；
 - 未完成／未驗證資訊有明確標示，不會誤導使用者。
 
-## 9. 架構確認與原始資料追溯\n\n- [全系統架構確認與來源追溯 V1.0](../architecture/PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)：列出目前 GitHub remediation 分支中可驗證的系統、引擎、Java 類別、UDE 模組、測試與 CI 證據，並分開標示僅有需求／架構文件的系統。
-- [全系統測試補正與外部整合驗收計畫 V1.0](../testing/PDS_SYSTEMWIDE_TEST_AND_ACCEPTANCE_PLAN_V1.0.md)：涵蓋 VVN01、UDE、PDS、UKRD、外部系統、跨平台及獨立驗收。\n- TECGC 權威全文：[TECGC V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)；其他同名摘要或舊 TCGC 草案均須標示非權威／歷史版本。\n\n## 10. 文件包範本與逐系統交付規劃
+## 9. 架構確認與原始資料追溯
+
+- [全系統架構確認與來源追溯 V1.0](../architecture/PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)：列出目前 GitHub remediation 分支中可驗證的系統、引擎、Java 類別、UDE 模組、測試與 CI 證據，並分開標示僅有需求／架構文件的系統。
+- [全系統測試補正與外部整合驗收計畫 V1.0](../testing/PDS_SYSTEMWIDE_TEST_AND_ACCEPTANCE_PLAN_V1.0.md)：涵蓋 VVN01、UDE、PDS、UKRD、外部系統、跨平台及獨立驗收。
+- TECGC 權威全文：[TECGC V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)；其他同名摘要或舊 TCGC 草案均須標示非權威／歷史版本。
+
+## 10. 文件包範本與逐系統交付規劃
 
 - [系統／引擎文件包範本](../templates/PDS_SYSTEM_ENGINE_DOCUMENTATION_PACK_TEMPLATE_V1.0.md)：包含系統總覽、引擎索引分類、架構分布、服務細項、使用者指南、維修與故障排除、安全隱私、備份復原、API契約、測試驗收及修訂紀錄。
 - 每個系統／引擎必須依此範本建立獨立文件包；不得以一份全域索引取代逐系統手冊。
@@ -236,7 +241,8 @@ docs/
 
 | 版本 | 日期 | 變更 | 狀態 |
 |---|---|---|---|
-| 1.0.0 | 2026-12-20 | 建立全生態系統文件分類、系統／引擎索引、服務手冊、使用者指南、維修手冊、恢復流程與文件驗收標準 | 已建立索引基線；逐引擎文件仍待盤點及撰寫 |\n| 1.0.1 | 2026-12-20 | 加入標準文件包範本、逐系統交付規劃及創造者接任文件索引；明確區分模板存在與逐系統手冊完成 | 已提交 GitHub；逐系統手冊待盤點 |
+| 1.0.0 | 2026-12-20 | 建立全生態系統文件分類、系統／引擎索引、服務手冊、使用者指南、維修手冊、恢復流程與文件驗收標準 | 已建立索引基線；逐引擎文件仍待盤點及撰寫 |
+| 1.0.1 | 2026-12-20 | 加入標準文件包範本、逐系統交付規劃及創造者接任文件索引；明確區分模板存在與逐系統手冊完成 | 已提交 GitHub；逐系統手冊待盤點 |
 
 
 
