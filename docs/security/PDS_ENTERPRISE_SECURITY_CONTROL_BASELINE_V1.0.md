@@ -19,7 +19,7 @@ Status: architecture approved; one server-side masking slice implemented; not pr
 |---|---|---|---|
 | 1 | Front-end DLP | Server-side SensitiveInputMaskingService added; browser pre-submit masking/preview not present. | PARTIAL |
 | 2 | Data minimization | InputCenter masks canonical input before analysis/persistence; audit payload excludes case text. Legacy records are not migrated/purged. | PARTIAL |
-| 3 | External boundary | No verified outbound allowlist, payload classification gate or attachment quarantine pipeline. | NOT_FOUND |
+| 3 | External boundary | ExternalDataEgressPolicy added with default-deny endpoint allowlist, purpose, classification, sanitized-payload and raw-attachment checks. No external call sites or attachment quarantine pipeline are present yet. | PARTIAL |
 | 4 | Official directory | SafetyGateway has a hard-coded 165 entry; bank directory, provenance and freshness workflow absent. | PARTIAL |
 | 5 | Phrase/script detection | Keyword, Scam DNA, Three Lens and MoneyFlow engines exist; whole-case context expansion remains incomplete. | PARTIAL |
 | 6 | Risk output | RiskEngine, JudgeDecision and SafetyGateway exist; complete reason coverage and regression need verification. | PARTIAL |
@@ -37,6 +37,7 @@ Status: architecture approved; one server-side masking slice implemented; not pr
 - JdbcAuditRepository no longer serializes the full AnalysisResult; payload is metadata-only.
 - IntegrationLedgerService ingress marker now states raw-preserved=false and input-sanitized=true.
 - Tests cover masking patterns and ensure sensitive input is absent from the persisted AnalysisResult.
+- ExternalDataEgressPolicy denies by default and permits only configured endpoint IDs with a stated purpose, sanitized payload, no raw attachment, and PUBLIC/DEIDENTIFIED classification. It is a policy primitive; no external endpoint is connected or invoked.
 
 This is heuristic masking, not certified DLP. It does not claim full coverage of every account format, non-Taiwan IDs, arbitrary passwords, image/PDF OCR, audio, QR codes, archives or encrypted attachments.
 
@@ -45,7 +46,7 @@ This is heuristic masking, not certified DLP. It does not claim full coverage of
 ### P0 — privacy and egress
 1. Browser pre-submit masking/warning and preview; server-side masking remains mandatory.
 2. File-upload policy for OCR, images, PDFs, audio, QR codes and archives; quarantine unknown/unsupported files.
-3. Outbound DataEgressPolicy and ExternalEndpointRegistry; default deny, with endpoint identity, purpose, data classification, region, retention terms, legal basis and approved fields.
+3. Extend ExternalDataEgressPolicy with a governed ExternalEndpointRegistry carrying endpoint owner, region, retention terms, legal basis, approved fields and approval expiry; wire it into every future outbound adapter.
 4. Only send minimized Context Analysis Packages to explicitly approved endpoints.
 5. Define retention, deletion, legal hold and legacy-record remediation for any old unmasked content.
 
@@ -74,6 +75,6 @@ This is heuristic masking, not certified DLP. It does not claim full coverage of
 
 ## Verification
 Branch: work/pds-vvn01-parallel-remediation-2026-12-20
-Latest implementation commit: 6ea8f4d4f6c49497fe4feb127f815b99feb55ef7
-CI run: 50615278619, pending at inspection; no pass claimed.
+Latest source commit: 2d546abb0d6b4160decced665c57fb6136fdc5eb
+Earlier masking CI run 50615278619 was cancelled. Current egress-policy CI run 50615963853 was queued at inspection; no pass claimed.
 Runtime/deployment: not deployed; no bank connection or production credentials configured.
