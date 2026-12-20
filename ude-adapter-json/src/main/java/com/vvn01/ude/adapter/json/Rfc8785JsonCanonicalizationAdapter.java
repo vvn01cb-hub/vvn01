@@ -10,7 +10,6 @@ import org.erdtman.jcs.JsonCanonicalizer;
 import com.vvn01.ude.port.CanonicalizationPort;
 import java.io.IOException;
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.nio.ByteBuffer;
 import java.nio.charset.CharacterCodingException;
 import java.nio.charset.CodingErrorAction;
