@@ -22,7 +22,7 @@ This register separates completed framework-neutral domain work from production 
 
 | Area | Required decision or external dependency | Safe current state |
 |---|---|---|
-| Canonicalization | Select exact canonicalization standard/profile and compatibility policy; implement a production adapter | SPI only; no production canonicalizer |
+| Canonicalization and payload integrity | Select exact canonicalization standard/profile and compatibility policy; implement payload retrieval, canonicalization and digest-verification adapter | SPI and verifier orchestration exist; no production payload resolver/canonicalizer adapter |
 | Provenance | Trusted source registry, evidence storage, collector identity and signature/timestamp trust | Structural validation only; no authenticity claims |
 | Authorization | Identity provider, approval issuer, revocation source, policy owner and trusted approval evidence | Policy port and scoped approval model only |
 | Idempotency | Production database/transaction manager, retention policy and delivery semantics | Atomic store contract only; no durable adapter |
