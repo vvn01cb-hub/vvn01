@@ -21,6 +21,17 @@
 
 This deterministic format is versioned. Any change to field order, encoding, timestamp representation or included fields requires a new canonicalization version and compatibility tests.
 
+## Signed checkpoint verification SPI
+
+The core also defines:
+
+- `AuditChainCheckpoint`: sequence, lowercase SHA-256 chain-head hash, key identifier, signing time and defensively copied signature bytes.
+- `AuditCheckpointStore`: returns the latest checkpoint from an independently protected store.
+- `AuditCheckpointSignatureVerifier`: verifies the checkpoint against an externally managed trusted key set.
+- `AuditChainCheckpointVerifier`: verifies the supplied complete chain, verifies the checkpoint signature, and requires the supplied chain head sequence/hash to equal the latest checkpoint.
+
+These are ports and verification orchestration only. No concrete key provider, signature algorithm, checkpoint signer, protected checkpoint store or rotation implementation is included. Anti-rollback protection is only as strong as the independent checkpoint store and trusted-key implementation.
+
 ## Required production adapter protections
 
 A production audit adapter MUST:
@@ -37,4 +48,4 @@ A production audit adapter MUST:
 
 The current service verifies only the chain segment supplied to it, and expects that segment to begin at sequence 1 with the genesis hash. It cannot detect deletion of a valid suffix or whole-chain rollback without an independently protected checkpoint or signed chain head.
 
-The service does NOT provide persistent append-only storage, access control, digital signatures, trusted timestamps, key management, anti-rollback checkpoints or distributed concurrent-writer coordination. It is a hash-chain calculation/verification primitive, not proof of tamper resistance by itself.
+The hash service does NOT provide persistent append-only storage, access control, checkpoint signing, trusted timestamps, key management or distributed concurrent-writer coordination. The checkpoint verifier can validate a supplied signature through its port, but does not create or securely store checkpoints. These components are not proof of tamper resistance without production adapters and independent controls.
