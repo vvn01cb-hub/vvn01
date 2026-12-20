@@ -1,0 +1,189 @@
+# PDS 全系統引擎分布圖 V1.0
+
+- 文件 ID：PDS-ENGINE-DISTRIBUTION-MAP-001
+- 版本：1.0.0
+- 狀態：ARCHITECTURE-BASELINE / SOURCE-TRACE LINKED
+- 主來源：[PDS Unified System & Engine Register V1.2](PDS_UNIFIED_SYSTEM_ENGINE_REGISTER_V1.2.md)
+- PDS 核心：[PDS Universal-Plus Core Module Catalog V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)
+- 程式追溯：[PDS Architecture Confirmation & Source Trace V1.0](PDS_ARCHITECTURE_CONFIRMATION_SOURCE_TRACE_V1.0.md)
+- 治理依據：[TECGC V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)
+
+## 1. 全系統分布圖
+
+```mermaid
+flowchart TB
+  HUMAN["Human Ethics / Human Rights / Applicable Law"]
+  CHARTER["TECGC Creator Governance Charter"]
+  PDS["PDS Governance & Universal-Plus Core"]
+  NIRA["NIRA Intent / Task / Capability Coordination"]
+  UDE["UDE Contract / Provenance / Validation / Handoff"]
+  VVN["VVN01 Anti-Scam Specialist Core"]
+  UKRD["UKRD Reference Data Domain"]
+
+  HUMAN --> CHARTER --> PDS
+  PDS --> NIRA
+  PDS -->|"Discover / preserve / trace"| UDE
+  UDE -->|"Validated, scoped, authorized exchange"| VVN
+  PDS --> UKRD
+
+  subgraph PDSCORE["PDS Universal-Plus Core Modules"]
+    P1["Core"]
+    P2["Discovery"]
+    P3["Connectors"]
+    P4["Ingestion"]
+    P5["Parser"]
+    P6["Fingerprint / SHA-256"]
+    P7["Normalizer"]
+    P8["Classifier"]
+    P9["Relationship"]
+    P10["Conflict"]
+    P11["Version"]
+    P12["Provenance"]
+    P13["Integration"]
+    P14["Security"]
+    P15["Reporting"]
+    P16["Anti-Scam Domain Pack"]
+  end
+  PDS --> PDSCORE
+
+  subgraph VVNENG["VVN01 18 Named Engines"]
+    V1["FiveEvidenceEngine"]
+    V2["ThreeLensEngine"]
+    V3["ScamDnaEngine"]
+    V4["FactExtractionEngine"]
+    V5["CounterEvidenceEngine"]
+    V6["UnknownEngine"]
+    V7["ConfidenceEngine"]
+    V8["JudgeEngine"]
+    V9["AttackChainEngine"]
+    V10["MoneyFlowEngine"]
+    V11["ScamTypeEngine"]
+    V12["KeywordEngine"]
+    V13["ReferenceCheckEngine"]
+    V14["VerificationActionEngine"]
+    V15["CoreOptimizationEngine"]
+    V16["RiskEngine - independent boundary"]
+    V17["RoutingEngine - independent boundary"]
+    V18["IntegrationIntegrityEngine - local integration engine"]
+  end
+  VVN --> VVNENG
+  VVN --> OUT["ResultGenerator - output module, not counted in 18"]
+
+  subgraph UDEPORTS["UDE 14 Ports"]
+    U1["AuthorizationPolicyPort"]
+    U2["ContractRegistry"]
+    U3["CanonicalizationPort"]
+    U4["PayloadBytesResolverPort"]
+    U5["PayloadIntegrityVerificationPort"]
+    U6["ProvenanceAssessmentPort"]
+    U7["ProvenanceMetadataResolverPort"]
+    U8["SchemaValidationPort"]
+    U9["ExchangeAuditPort"]
+    U10["AuditCheckpointStore"]
+    U11["AuditCheckpointSignatureVerifier"]
+    U12["HandoffGateway"]
+    U13["HandoffIdempotencyStore"]
+    U14["QuarantineRepository"]
+  end
+  UDE --> UDEPORTS
+
+  subgraph INDEPENDENT["Independent Governance / Safety / Operations"]
+    G1["Guardian"]
+    G2["Lifecycle Engine"]
+    G3["Identity & Approval"]
+    G4["Key Management & Secure Vault"]
+    G5["Language & Context"]
+    G6["Provenance & Source Verification"]
+    G7["Audit & Compliance"]
+    G8["Quarantine Vault"]
+    G9["DESTROYER"]
+    G10["Maintenance"]
+    G11["Recovery"]
+    G12["Monitoring / System Health"]
+    G13["Incident Response"]
+    G14["Sentinel"]
+    G15["Guardian Hound"]
+    G16["PIA / EIPD / CIDS / EIN / BIMS / ANPAE / EPDE"]
+    G17["Independent QA"]
+  end
+  PDS --> INDEPENDENT
+
+  subgraph OVERSIGHT["Oversight / Education / Legal"]
+    O1["NOD"]
+    O2["IRRS"]
+    O3["SOE"]
+    O4["SEB"]
+    O5["Instructor AI"]
+    O6["SLO"]
+    O7["IADG"]
+    O8["SADO / Human Decision Owner"]
+    O9["Human Ethics Governance"]
+  end
+  CHARTER --> OVERSIGHT
+
+  subgraph SPECIAL["Independent Domain Packs / Research"]
+    S1["Script Arts Academy"]
+    S2["CIAPS"]
+    S3["SLS"]
+  end
+  PDS --> SPECIAL
+
+  subgraph LEARNING["Learning / Simulation / Quality / Performance"]
+    L1["AdaptiveLearningEngine"]
+    L2["SimulationEngine / Orchestrator"]
+    L3["EvaluationEngine / RegressionEngine"]
+    L4["FeedbackEngine"]
+    L5["KnowledgeManagementEngine"]
+    L6["RuleVersionEngine / ModelRegistry"]
+    L7["AuditEngine / ExplainabilityEngine / LearningGovernanceEngine"]
+    L8["POE Performance & Optimization Engine"]
+  end
+  PDS --> LEARNING
+```
+
+## 2. 計數與分類規則
+
+### PDS Universal-Plus
+16 個核心模組：Core、Discovery、Connectors、Ingestion、Parser、Fingerprint、Normalizer、Classifier、Relationship、Conflict、Version、Provenance、Integration、Security、Reporting、Anti-Scam Domain Pack。
+
+### VVN01
+歷史確認的 18 個具名引擎：
+- 15 個內部專業／判斷引擎：FiveEvidence、ThreeLens、ScamDna、FactExtraction、CounterEvidence、Unknown、Confidence、Judge、AttackChain、MoneyFlow、ScamType、Keyword、ReferenceCheck、VerificationAction、CoreOptimization。
+- 2 個獨立系統級邊界：RiskEngine、RoutingEngine。
+- 1 個 VVN01-local 整合完整性引擎：IntegrationIntegrityEngine。
+- ResultGenerator 是輸出模組，不計入 18 引擎。
+
+### UDE
+14 個 Ports 是交換核心的契約邊界，不等於 14 個 production adapters。多個 port 目前仍為 INTERFACE_ONLY。
+
+### NIRA
+10 項協調能力：IntentUnderstandingEngine、ContextAnalysisEngine、RequirementDecompositionEngine、EngineCapabilityRegistry、EngineMatchingEngine、CollaborationPlanner、AuthorityPrecheckEngine、ExecutionStateMonitor、UnifiedResponseEngine、UnfulfilledRequirementDetector。EDR 是 registry discovery 功能，不另列使用者直接呼叫引擎。
+
+## 3. 獨立性判定
+
+「獨立系統」表示有獨立責任、權限、資料與版本邊界要求；不代表目前已拆成獨立 repository、服務、資料庫或 runtime。
+
+RiskEngine／RoutingEngine：已核准獨立系統級邊界，現有 Java 類別仍在 VVN01 repository。
+IntegrationIntegrityEngine：保留在 VVN01 作為整合完整性引擎／adapter，待 UDE/Audit contract mapping。
+CoreOptimizationEngine：VVN01 內部輸入前置與訊號擷取；不可與 POE 混淆。
+POE：獨立生態系統效能優化領域，實作未找到。
+Script Arts Academy：獨立研究系統，不併入 EIN 或 CIDS。
+CIDS、CIAPS、SLS：PDS 下獨立領域包，不是 VVN01 子模組。
+
+## 4. 實作狀態摘要
+
+| 範圍 | 架構文件 | 本次分支程式碼 | 測試／CI | 部署／Runtime |
+|---|---|---|---|---|
+| PDS core modules | 已登錄 | 未找到 PDS Java source tree | NOT_TESTED | NOT_DEPLOYED / UNKNOWN |
+| VVN01 engines | 已登錄 | 18 named engines / output module source found as listed | 39 @Test markers; 4 Disabled; CI baseline success | production deployment not proven |
+| UDE | 已登錄 | Java17 core + JSON adapter; production adapter gaps remain | CI run #208 success for exact UDE head | production exchange not proven |
+| NIRA | contracts and blueprint exist on main; guide in remediation | not found in remediation source tree | NOT_TESTED | NOT_DEPLOYED / UNKNOWN |
+| Guardian / DESTROYER / Maintenance / Recovery etc. | registered requirements | no independent runtime source verified in this branch | NOT_TESTED | NOT_DEPLOYED / UNKNOWN |
+| UKRD | architecture requirements | no DB/schema/connectors/refresh worker verified | NOT_TESTED | NOT_DEPLOYED / UNKNOWN |
+| Script Arts Academy / CIAPS / SLS | registered domain requirements | no independent runtime source verified | NOT_TESTED | NOT_DEPLOYED / UNKNOWN |
+
+## 5. 修訂紀錄
+
+| 版本 | 日期 | 內容 | 狀態 |
+|---|---|---|---|
+| 1.0.0 | 2026-12-20 | 建立 PDS、NIRA、UDE、VVN01、獨立治理／安全／營運、監督、學院、專項領域及學習／效能系統分布圖 | ARCHITECTURE-BASELINE |
