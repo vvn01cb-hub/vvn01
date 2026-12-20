@@ -281,7 +281,11 @@ UDE remediation branch：
 16. macOS、Windows、Linux、Android、iOS、Cloud 的跨平台安全與相容性矩陣尚未執行。
 17. 腳本藝術學院逐部門／逐服務來源追溯與文件包待完成。
 
-## 11. 文件與維修交付規則
+## 11. 歷史原始封存檔追溯
+
+Library archive inventory 已找到 39 筆 VVN01 歷史 ZIP，完整檔名、size、SHA-256、entry count 與 testzip 狀態見 [VVN01 歷史原始封存檔與來源追溯登錄 V1.0](../source-trace/VVN01_ARCHIVE_PROVENANCE_REGISTER_V1.0.md)。TEXT_SOURCE_EXPORT.md 有 2,255 個來源檔案區段，覆蓋 39 個 archive 名稱；它是抽取文字，不是原始 ZIP。V4.5 benchmark archive 的 57 main Java／8 test Java 與 GitHub 原始分支的 58 main Java／10 test Java 不一致，須待 raw ZIP 做逐檔 SHA-256 reconciliation。
+
+## 12. 文件與維修交付規則
 
 每個系統／引擎逐一建立文件包，至少包括：
 - 系統總覽、唯一 ID、所有權與權限邊界；
@@ -298,7 +302,7 @@ UDE remediation branch：
 
 任何尚未由來源驗證的操作命令、資料庫變更、金鑰操作、服務端點或部署步驟，必須標記 NOT_VERIFIED / NOT_APPROVED_FOR_EXECUTION。
 
-## 12. 修訂紀錄
+## 13. 修訂紀錄
 
 | 版本 | 日期 | 修訂內容 | 證據 |
 |---|---|---|---|
