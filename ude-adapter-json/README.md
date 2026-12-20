@@ -19,7 +19,8 @@ libraries and transport frameworks.
 - Bind profile-aware verification to an exact, versioned `CanonicalizationPort.profileId()`.
 - Reject profile mismatches and empty canonicalizer output.
 - Compare digest values using constant-time comparison.
-- Unit tests cover round-trip mapping, schema rejection cases, domain invariants, malformed boundary inputs, matching digests, mismatches, supported algorithms, and profile binding.
+- Calculate SHA-256 idempotency request fingerprints from caller-supplied canonical request bytes with exact profile matching.
+- Unit tests cover round-trip mapping, schema rejection cases, domain invariants, malformed boundary inputs, matching digests, mismatches, supported algorithms, profile binding, and deterministic request-fingerprint calculation.
 - Versioned conformance fixtures include one valid envelope and six invalid cases.
 
 ## Integrity verification boundary
@@ -40,7 +41,8 @@ or truth. Payload retrieval and profile implementation remain separate tasks.
 - Authentication or binding of producer identity to a trusted transport.
 - A production canonicalization profile implementation.
 - Payload retrieval, provenance assessment, or scoped authorization adapters.
-- Durable idempotency, receipt persistence, append-only audit storage, or dispatch.
+- A concrete canonical request serialization profile.
+- Durable idempotency storage, receipt persistence, append-only audit storage, or dispatch.
 
 A successful decode or digest match alone does not mean the exchange is trusted,
 authorized, or ready for handoff.
