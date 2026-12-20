@@ -1,4 +1,4 @@
-# VVN01 內部引擎服務細項目錄 V1.0
+# VVN01 引擎服務細項目錄 V1.0
 
 - 文件 ID：VVN01-ENGINE-SERVICE-CATALOG-001
 - 狀態：SOURCE-TRACED / PER-ENGINE ACCEPTANCE INCOMPLETE
@@ -8,7 +8,7 @@
 
 > 本目錄列出原始碼可見的公開入口及模組責任。未在此列出的內部私有方法不代表不存在。輸入輸出以該基準 commit 的 Java 型別為準；本文件不將模組包裝成獨立 HTTP service。
 
-## 1. 16 個內部模組服務目錄
+## 1. 15 個內部分析引擎與 ResultGenerator 服務目錄
 
 | 引擎 | 主要公開入口 | 主要輸入 | 輸出／結果 | 來源檔案 | 測試狀態 |
 |---|---|---|---|---|---|
@@ -38,7 +38,9 @@
 
 RiskEngine、RoutingEngine 的獨立系統地位已核准，但目前仍是同一 repository 內的 Java 類別。拆分服務／repository 前須完成穩定契約、資料／權限邊界、故障策略、獨立 CI 與整合驗收。
 
-## 3. 主要 orchestration 與資料服務\n\nIntegrationIntegrityEngine 是歷史 18 引擎清單中的整合完整性引擎；目前為 VVN01-local adapter/module，待精確對應 UDE/Audit 契約，不能當成獨立部署服務。來源：src/main/java/com/scamtruth/integration/IntegrationIntegrityEngine.java。
+## 3. 主要 orchestration 與資料服務
+
+IntegrationIntegrityEngine 是歷史 18 引擎清單中的整合完整性引擎；目前為 VVN01-local adapter/module，待精確對應 UDE/Audit 契約，不能當成獨立部署服務。來源：src/main/java/com/scamtruth/integration/IntegrationIntegrityEngine.java。
 
 | 元件 | 職責 | 來源 |
 |---|---|---|
