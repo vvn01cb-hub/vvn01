@@ -9,7 +9,7 @@ This is an isolated UDE implementation branch. It is not merged into PDS or VVN0
 - Payload digest metadata with defensive copying.
 - Validation issue/report models and validation consistency invariants.
 - Provenance source and transformation records, immutable metadata, evidence-based reports, and a structural-only metadata validator (no authenticity claims).
-- Independent trust dimensions and evidence-bearing trust transition policy.
+- Independent trust dimensions and evidence-bearing trust transition policy; reason-code prefixes are classification markers only and never authenticate a human or grant authorization.
 - Exact-scope, time-bounded and revocable human approval model.
 - Handoff lifecycle and receipt models separating dispatch, receipt and processing.
 - Quarantine record, custody event, immutable transition and fail-closed lifecycle policy.
@@ -32,7 +32,7 @@ The preflight service does not dispatch data, persist records, create approvals 
 
 The audit-chain service verifies the complete supplied segment from sequence 1 and a genesis hash. The checkpoint verifier can compare its head with a latest signed checkpoint obtained through ports, but no concrete protected checkpoint store, signer, key management or signature algorithm is implemented. Anti-rollback depends on those independent production controls. No append-only storage or distributed sequence allocation is implemented.
 
-Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity. Approval binding and policy-adapter duties are defined in `docs/AUTHORIZATION_SCOPE_CONTRACT_V1.0.md`. Production blockers and release acceptance gates are tracked in `docs/UDE_PRODUCTION_READINESS_DECISION_REGISTER_V1.0.md`.
+Provenance verification boundaries are defined in `docs/PROVENANCE_VERIFICATION_CONTRACT_V1.0.md`; structural completeness is not source authenticity. Trust-state boundaries are defined in `docs/TRUST_STATE_BOUNDARY_CONTRACT_V1.0.md`. Approval binding and policy-adapter duties are defined in `docs/AUTHORIZATION_SCOPE_CONTRACT_V1.0.md`. Production blockers and release acceptance gates are tracked in `docs/UDE_PRODUCTION_READINESS_DECISION_REGISTER_V1.0.md`.
 
 ## Port boundary
 
@@ -54,10 +54,10 @@ Run from this directory with Java 17+ and Maven:
 mvn -q test
 ```
 
-GitHub Actions Java 17 Maven CI is configured for the isolated UDE branch. The latest passing run before the current checkpoint-signing and authorization-gate additions is run #141; later commits must be verified by their own CI run.
+GitHub Actions Java 17 Maven CI is configured for the isolated UDE branch. CI status must always be checked against the exact branch-head commit; an earlier successful run does not verify later commits.
 
 ## Status
 
-Implemented in the isolated branch: domain models, quarantine transition policy, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI and deterministic audit-chain calculation/verification. Each change still requires its corresponding current CI run to pass.
+Implemented in the isolated branch: domain models, quarantine and trust transition policies, adapter ports, read-only preflight service, approval-reference binding, canonicalization SPI, deterministic audit-chain calculation/verification and signed-checkpoint verification orchestration. The latest branch-head commit and its own CI result must be checked before describing the current state as passing.
 
 Still pending: production canonicalization-profile implementation, concrete provenance and authorization adapters, a concrete durable idempotency store with database uniqueness and transactional inbox/outbox, receipt persistence, append-only audit storage, concrete independently protected checkpoint storage/signing/key management, dependency/static analysis, security review and integration design approval.
