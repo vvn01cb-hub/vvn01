@@ -355,3 +355,37 @@ POE must not:
 7. No POE action can alter VVN01 judgment or routing semantics.
 
 POE remains an approved requirement only. This section does not authorize creation of a new repository, service, database, cloud resource or production deployment.
+
+
+## 17. Historical requirement recovery — Maintenance and Academy identity
+
+This section separates user-confirmed historical constraints from details that remain provisional or unrecovered.
+
+### 17.1 Maintenance Engine
+**Requirement:** REQUESTED / APPROVED as an independent responsibility domain  
+**Implementation:** NOT_FOUND / NOT_VERIFIED  
+**Verification:** NOT_TESTED  
+**Deployment:** NOT_DEPLOYED  
+**Runtime:** UNKNOWN
+
+Recovered scope currently supported by prior project discussion:
+- Maintenance, Recovery, Monitoring, Incident Response and Independent QA must retain distinct responsibilities.
+- Maintenance has been described at a high level as maintenance/repair; it must not self-approve repairs or self-release a repaired component.
+- Automatic fault localization, root-cause analysis, repair-plan generation, security validation, regression testing, rollback execution, failed-component quarantine and independent repair acceptance are **not yet confirmed as the user's original Maintenance specification**. They remain candidate capabilities pending recovery of the original Project Data.
+- Recovery, Monitoring, Incident Response and Independent QA must not be silently absorbed into Maintenance.
+
+### 17.2 Script Academy — recovered user-approved rename history
+Recovered prior user direction:
+- SIES was renamed by the user to **腳本情報部**.
+- The user subsequently renamed **腳本情報部** to **腳本藝術學院**.
+- The user specified that scripts must be logical and analyze the scammer's perspective, including fear and trust conditions.
+
+Identity caution:
+- **情報藝術學院** has appeared as a separately named requested system in project inventory.
+- Retrieved history does not establish that 情報藝術學院 and 腳本藝術學院 are the same system, aliases, or sequential names. They must remain separate registry entries/identity candidates until original Project Data establishes the relationship.
+- **SICA (Script Intelligence & Creative Academy)** was an assistant-proposed acronym, not confirmed as the user's canonical name.
+- A broader proposed scope (researching news/literature/cases, scam psychology, original scripts, simulation, validation, knowledge archive and release governance) appeared in prior assistant summaries; the currently retrieved user-originating evidence confirms logical scripts and scammer-perspective analysis, but does not independently confirm every item in that broader list. Treat the rest as NEEDS_DEFINITION until original source recovery.
+
+**Current status for 腳本藝術學院:** Requirement APPROVED; implementation NOT_FOUND/NOT_VERIFIED; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. It remains an independent research/creation domain and must not alter VVN01 JudgeEngine authority or publish externally without governed approval.
+
+**Current status for 情報藝術學院:** Requirement REQUESTED; implementation NOT_FOUND; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Exact duties and relationship to 腳本藝術學院 remain NEEDS_DEFINITION.
