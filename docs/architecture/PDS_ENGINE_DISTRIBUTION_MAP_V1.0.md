@@ -233,3 +233,29 @@ flowchart LR
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.2 | 2026-12-20 | 新增獨立 Language & Context、語境資料庫及 UAP 詞彙／句型整合分布 |
+## 9. 全案上下文、統一詞庫及自動語言更新
+
+~~~mermaid
+flowchart LR
+  SOURCES[核准公開來源／授權案件資料] --> DISC[自動搜尋與差異偵測]
+  DISC --> RIGHTS[權利／隱私／來源驗證]
+  RIGHTS --> CAND[新詞／語錄／變體候選]
+  CAND --> REVIEW[人工審查與反例回歸]
+  REVIEW --> LEX[統一 LCExt 詞彙語錄庫]
+  CASE[案件對話／交易紀錄] --> CTX[上下文與事件抽取]
+  LEX --> CTX
+  CTX --> GRAPH[時間線／角色／金流／矛盾／未知關係圖]
+  GRAPH --> UDE[UDE 版本化 Context Package]
+  UDE --> UAP[UAP 白話摘要／時間線／專業檢視]
+  UDE --> VVN[VVN01 五證／三鏡等受控分析]
+~~~
+
+- 所有正式關鍵詞、關鍵詞語錄、俗語、變體及暗語候選統一由 LCExt 管理。
+- 全案分析須檢視上下文、時間順序、角色、承諾、付款條件、金流及矛盾，不可只憑單一關鍵字。
+- 自動搜尋可建立候選與提醒；正式詞庫發布須權利檢查、來源驗證、反例測試及人工核准。
+- 推論不得偽裝成原始事實；所有關係須有來源定位與不確定性。
+- Implementation NOT_FOUND；Verification NOT_TESTED；Deployment NOT_DEPLOYED；Runtime UNKNOWN。
+
+| 版本 | 日期 | 內容 |
+|---|---|---|
+| 1.0.3 | 2026-12-20 | 加入全案上下文圖、統一詞庫與自動語言更新流程 |
