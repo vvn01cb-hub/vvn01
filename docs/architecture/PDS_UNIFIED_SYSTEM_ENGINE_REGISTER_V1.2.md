@@ -21,7 +21,7 @@ Never infer one dimension from another. A user-requested system is not “nonexi
 
 ## 2. Governance and integration hierarchy
 
-Human ethical authority and accountable human approval remain supreme for consequential actions. TCGC is the common governance charter and policy baseline.
+Human ethical authority and accountable human approval remain supreme for consequential actions. TECGC is the common governance charter and policy baseline.
 
 PDS is the integration governance and coordination core. It owns the system catalogue, source/version/provenance traceability, dependency graph, integration contracts, cross-system acceptance ledger and gap register. PDS does not replace specialist judgment, own every domain's data, grant permissions, or unilaterally command independent departments.
 
@@ -38,7 +38,7 @@ Independent oversight and control remain separate: NOD oversees, IRRS reviews, S
 ```text
 HUMAN ETHICS / ACCOUNTABLE HUMAN APPROVAL
                   |
-          TCGC GOVERNANCE CHARTER
+          TECGC GOVERNANCE CHARTER
                   |
        PDS GOVERNANCE & INTEGRATION CORE
        |          |              |
@@ -180,7 +180,7 @@ DESTROYER containment is fail-safe but narrow: a single unverified signal must n
 - **SADO / human decision owner:** one accountable human owner for each consequential decision; dual control where required.
 - **情報藝術學院 / Intelligence Arts Academy:** explicitly requested by the founder and therefore included in the required system catalogue. Its historical mission, department structure, authority, outputs and interfaces have not yet been recovered from available source records. Do not rename it, merge it into EIN/CIDS, or invent its duties. Mark NEEDS_DEFINITION / historical-source-recovery pending until the founder's original definition is located.
 - **Human Ethics Governance:** EthicalComplianceValidator, HumanRightsProtection, EthicalConflictDetector and ethics audit.
-- **TCGC governance components:** GovernanceConstitution, FounderIntentRegistry, ImmutablePolicyRegistry, ConstitutionalVersionRegistry, IntegrityVerification, SignatureVerification, AntiTampering, RecoveryProtection, PolicyEnforcement, AuthorityBoundaryGuard, CrossPlatformGovernanceGuard, ImmutableAuditLedger and GovernanceChangeHistory.
+- **TECGC governance components:** GovernanceConstitution, FounderIntentRegistry, ImmutablePolicyRegistry, ConstitutionalVersionRegistry, IntegrityVerification, SignatureVerification, AntiTampering, RecoveryProtection, PolicyEnforcement, AuthorityBoundaryGuard, CrossPlatformGovernanceGuard, ImmutableAuditLedger and GovernanceChangeHistory.
 
 ## 8. Specialized domain packs
 
@@ -400,7 +400,7 @@ Repository: `vvn01cb-hub/vvn01`.
 16. Intelligence Arts Academy historical mission and structure need source recovery; do not invent.
 17. CIDS and CIAPS require threat models, lawful scope, restricted data handling and independent acceptance.
 18. Cross-platform Windows/Linux/macOS/Android/iOS/Cloud contract and security matrix remains to be run.
-19. Instructor, NOD, IRRS, TCGC, Sentinel, Guardian and DESTROYER independence boundaries require adversarial and fault-injection tests.
+19. Instructor, NOD, IRRS, TECGC, Sentinel, Guardian and DESTROYER independence boundaries require adversarial and fault-injection tests.
 20. A unified technical manual, user guide, maintenance manual and operations manual remain deliverables.
 
 ## 14. Test and acceptance programme
@@ -490,16 +490,16 @@ Current source trace confirms that text containing “官方網站/官方App” 
 
 Status: CONFIRMED IN SOURCE; NOT FIXED; NOT TESTED as a regression; policy approval required before changing core judgment/risk behavior. Acceptance cases are recorded in Ecosystem Integration Blueprint V1.3 Section 18. Do not claim remediation until exact tests pass on the target commit.
 
-## TCGC governance charter — formal full-text baseline
+## TECGC governance charter — formal full-text baseline
 
-- Canonical document: `docs/governance/TCGC_GOVERNANCE_CHARTER_V1.0.md`.
+- Canonical document: `docs/governance/TECGC_GOVERNANCE_CHARTER_V1.0.md`.
 - Version: 1.0.0; requirement status: APPROVED; governance text recorded.
 - Scope: all human, service, agent, API, scheduled, automated, administrative, learning/simulation, maintenance/recovery and cross-system actions across PDS, VVN01, UDE and registered independent systems.
 - Mandatory controls: authenticated identity and scoped authorization; authenticated encryption in transit; encryption at rest for sensitive stores/backups; AEAD/signatures as appropriate; expiry/replay/idempotency protection; action envelopes and trace IDs; tamper-evident audit with independently protected signed checkpoints; key/certificate/secret lifecycle; provenance, privacy and lawful retention; human approval/separation of duties for consequential actions; fail-closed behavior and independent verification.
 - This is a governance requirement, not proof that technical controls are deployed. Ecosystem-wide implementation is PARTIAL; verification NOT_TESTED; deployment NOT_DEPLOYED; runtime UNKNOWN. Each system must maintain article-to-control coverage and evidence.
-- Earlier repository records mention TCGC and governance components but the inspected repository search did not locate a prior full-text TCGC charter. V1.0 is therefore recorded as the first located full-text baseline, not as a recovered historical original. Preserve prior references and versions.
+- Earlier repository records mention TECGC and governance components but the inspected repository search did not locate a prior full-text TECGC charter. V1.0 is therefore recorded as the first located full-text baseline, not as a recovered historical original. Preserve prior references and versions.
 
-## TCGC implementation tracking — action-security coverage matrix
+## TECGC implementation tracking — action-security coverage matrix
 
 - Initial evidence-bounded matrix: `docs/security/PDS_ACTION_SECURITY_COVERAGE_GAP_MATRIX_V0.1.md`.
 - It covers VVN01 APIs, case/database, terminal ingress, internal engines, UDE ports, PDS, UKRD, queues/handoffs, backups, logs/audit, admin/release actions, learning/simulation, CI/CD and independent security/operations systems.
