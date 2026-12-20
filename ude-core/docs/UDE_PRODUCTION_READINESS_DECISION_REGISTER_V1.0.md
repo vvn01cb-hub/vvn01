@@ -37,9 +37,9 @@ This register separates completed framework-neutral domain work from production 
 
 ## Reconfirmed repository inventory (2026-12-20)
 
-The Git tree at release candidate commit `775e6c51922c1f708d7680cbccf61030d0afd166` was enumerated recursively. The repository contains two Maven modules (`ude-core`, `ude-adapter-json`), 56 core production Java source files, four JSON-adapter production Java source files, 28 Java test source files, one exchange-envelope JSON schema, and one UDE CI workflow. No production database, transport, identity-provider, source-registry, key-custody or deployment module was found in this branch inventory.
+The Git tree at branch-head commit `c2fd9e95e49413fb8d57327da0e2413cf5f4083c` was enumerated recursively (137 tracked files; tree response not truncated). The repository contains two Maven modules (`ude-core`, `ude-adapter-json`), 62 core production Java source files, seven JSON-adapter production Java source files, 34 Java test source files (28 core tests and six adapter tests), one exchange-envelope JSON schema, and one UDE CI workflow. No production database, transport, trusted identity-provider, source-registry, key-custody or deployment module was found in this branch inventory.
 
-The four JSON adapter classes are a codec, JSON Schema validator, payload digest helper and request fingerprint helper. They are not end-to-end production implementations of the core boundary ports. In particular, the JSON Schema validator accepts JSON text/trees and does not implement `SchemaValidationPort`'s `ExchangeEnvelope -> ValidationReport` contract; the digest helper consumes bytes supplied by its caller and does not retrieve payload references or implement `PayloadIntegrityVerificationPort`.
+The seven JSON-adapter production classes now include the envelope codec, schema validator, `JsonSchemaValidationAdapter`, payload digest helper, request-fingerprint helper, `ResolvedPayloadIntegrityVerifier`, and `Rfc8785JsonCanonicalizationAdapter`. The schema adapter implements `SchemaValidationPort` and reports wire-schema validation only. The resolved-payload verifier implements `PayloadIntegrityVerificationPort` orchestration but still depends on the unimplemented `PayloadBytesResolverPort` and a configured canonicalizer. The RFC 8785 adapter implements `CanonicalizationPort`; full upstream corpus and independent conformance validation remain pending. These classes do not constitute complete production integrations of their external trust, storage, or retrieval dependencies.
 
 ### Concrete port implementation gap
 
@@ -48,11 +48,11 @@ The following are required implementation work, not completed production adapter
 | Core boundary / capability | Repository finding | Missing deliverable |
 |---|---|---|
 | `ContractRegistry` | Interface only | Versioned contract registry adapter, governance/approval for contract publication |
-| `SchemaValidationPort` | Interface only; JSON schema utility is not a port implementation | Adapter mapping schema/structural results to exchange-bound `ValidationReport` |
-| `ProvenanceAssessmentPort` | Interface plus structural validator only | Authenticated source/collector registry, signed transformation evidence, historical revocation-aware verifier |
-| `PayloadIntegrityVerificationPort` | Interface only; helper verifies caller-supplied bytes | Authenticated payload resolver, immutable object-version binding, allow-list/SSRF controls, canonicalizer, digest adapter |
-| `CanonicalizationPort` | SPI only | Selected versioned canonicalization profile, reference implementation, cross-language golden test vectors |
-| `AuthorizationPolicyPort` | Interface and local scope model only | Trusted issuer/identity/role validation, approval signature, revocation and dual-control adapter |
+| `SchemaValidationPort` | `JsonSchemaValidationAdapter` implements the port for wire-schema validation | Production schema governance/version registry and broader cross-field/business-rule validation, if required |
+| `ProvenanceAssessmentPort` | `StructuralProvenanceAssessmentAdapter` implements structural-only assessment and never emits VERIFIED | Authenticated source/collector registry, signed transformation evidence, historical revocation-aware verifier |
+| `PayloadIntegrityVerificationPort` | `ResolvedPayloadIntegrityVerifier` implements verification orchestration; `PayloadBytesResolverPort` remains an SPI | Authenticated resolver, immutable object-version binding, allow-list/SSRF controls, approved canonicalization-profile policy and production storage integration |
+| `CanonicalizationPort` | RFC 8785 adapter `JCS_RFC8785_V1` is implemented; profile compatibility/default selection and full conformance remain open | Full upstream JCS corpus, independent implementation cross-checks, fuzz/property tests and approved historical-profile migration policy |
+| `AuthorizationPolicyPort` | `DenyAllAuthorizationPolicyAdapter` is the safe default and always denies | Separately reviewed trusted issuer/identity/role validation, approval evidence, revocation and dual-control adapter |
 | `HandoffIdempotencyStore` | Interface and orchestration service only | Durable unique constraint, atomic claim/state transaction, concurrency/restart/uncertain-commit handling |
 | `ExchangeAuditPort` | Append interface only | Append-only persistent event store, atomic sequence allocation, retention and access controls |
 | `AuditCheckpointStore` | Interface only | Independent anti-rollback checkpoint storage and monotonic/latest-version anchor |
