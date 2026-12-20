@@ -7,7 +7,8 @@
 - 主核對分支：work/pds-vvn01-parallel-remediation-2026-12-20
 - VVN01 程式碼核對基準：36f8bed031f94f9032d2a54a25eded32bef3be92
 - UDE 程式碼核對基準：18f0f641d219be850835be3cea3cc25fcdda7bd8
-- 治理依據：[TECGC 權威全文 V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)\n- PDS 模組來源：[PDS Universal-Plus 核心模組目錄 V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)
+- 治理依據：[TECGC 權威全文 V1.0.1](../governance/TECGC_TERMINAL_ETHICS_CREATOR_GOVERNANCE_CHARTER_V1.0.md)
+- PDS 模組來源：[PDS Universal-Plus 核心模組目錄 V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)
 
 > 本文件只記錄已核對證據。未找到不等於使用者從未提出；架構文件存在不等於程式實作；Java 類別存在不等於獨立系統部署；CI 通過不等於外部系統或正式環境驗收。
 
@@ -62,7 +63,13 @@ VVN01 與 UDE 目前仍在同一 GitHub repository 的不同分支；分支隔�
 
 此圖是責任與資料流架構，不代表所有連線已在執行環境建立。
 
-## 3. PDS：已確認的 Universal-Plus 核心模組\n\nPDS 1.0 是 Universal-Plus，來源範圍 Files／Database／API／Code／Cloud，採 Java 17+、Spring Boot、Gradle、PostgreSQL 目標、Modular Monolith、Adapter + Domain Pack、唯讀來源盤點。16 個模組為 Core、Discovery、Connectors、Ingestion、Parser、Fingerprint、Normalizer、Classifier、Relationship、Conflict、Version、Provenance、Integration、Security、Reporting、Anti-Scam Domain Pack。\n\n完整 package 與責任：[PDS Universal-Plus Core Module Catalog V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)。本分支未找到 PDS Java module source tree，故狀態為架構已確認、實作未驗證。\n\n## 4. VVN01：18 引擎與輸出模組分類
+## 3. PDS：已確認的 Universal-Plus 核心模組
+
+PDS 1.0 是 Universal-Plus，來源範圍 Files／Database／API／Code／Cloud，採 Java 17+、Spring Boot、Gradle、PostgreSQL 目標、Modular Monolith、Adapter + Domain Pack、唯讀來源盤點。16 個模組為 Core、Discovery、Connectors、Ingestion、Parser、Fingerprint、Normalizer、Classifier、Relationship、Conflict、Version、Provenance、Integration、Security、Reporting、Anti-Scam Domain Pack。
+
+完整 package 與責任：[PDS Universal-Plus Core Module Catalog V1.0](PDS_UNIVERSAL_PLUS_CORE_MODULE_CATALOG_V1.0.md)。本分支未找到 PDS Java module source tree，故狀態為架構已確認、實作未驗證。
+
+## 4. VVN01：18 引擎與輸出模組分類
 
 以下 15 個內部分析／判斷引擎，以及 ResultGenerator 輸出模組，均列入 VVN01 架構登錄表並在核對分支 Java 原始碼樹找到相應類別。RiskEngine、RoutingEngine 為獨立系統級邊界；IntegrationIntegrityEngine 為 VVN01-local integration engine/adapter。歷史 18 引擎計數 = 15 internal + Risk + Routing + IntegrationIntegrity；ResultGenerator 不計入引擎數。
 
@@ -92,7 +99,7 @@ VVN01 與 UDE 目前仍在同一 GitHub repository 的不同分支；分支隔�
 | RiskEngine | src/main/java/com/scamtruth/risk/RiskEngine.java | RiskEngineTests（3 項） | 已核准獨立系統邊界；尚未獨立 repository／服務部署 |
 | RoutingEngine | src/main/java/com/scamtruth/routing/RoutingEngine.java | RoutingEngineTests（4 項） | 已核准獨立系統邊界；尚未獨立 repository／服務部署 |
 
-### 3.2 VVN01 其他可見程式模組
+### 4.2 VVN01 其他可見程式模組
 
 - 輸入與控制：ScamInputController、InputCenter、JudgmentPipeline、TerminalController、TerminalIngressService。
 - 證據與案件：EvidenceCollector、EvidenceItem、EvidenceMatrix、CaseRepository、JdbcCaseRepository。
