@@ -259,3 +259,20 @@ flowchart LR
 | 版本 | 日期 | 內容 |
 |---|---|---|
 | 1.0.3 | 2026-12-20 | 加入全案上下文圖、統一詞庫與自動語言更新流程 |
+
+## 10. 新增引擎責任邊界（V1.0 addendum）
+
+| Engine ID | 引擎 | 所屬系統 | 責任 | 實作狀態 |
+|---|---|---|---|---|
+| I&A-TACE-001 | Tenant Access Control Engine（TACE） | I&A | 租戶、成員、案件所有權與 tenant-scoped authorization | NOT_FOUND |
+| SEC-DPEE-001 | Data Protection & Egress Enforcement Engine（DPEE） | Data Protection / Guardian | 資料分類、最小化、遮罩、端點／目的／附件外送管制 | PARTIAL（元件存在，完整引擎 NOT_FOUND） |
+| VVN01-TGAE-001 | Transaction Graph & Anomaly Engine（TGAE） | VVN01 | 正規化交易資料、交易關係圖、異常候選與對話交叉比對 | NOT_FOUND |
+| LCExt-SDLU-001 | Semantic Discovery & Lexicon Update Engine（SDLU） | LCExt 子引擎 | 合法來源搜尋、新詞／變體候選、語義漂移、人工審查與詞庫版本更新 | NOT_FOUND |
+
+以上為新增登錄，不計入 VVN01 原有 18 個歷史具名引擎。TGAE、TACE、DPEE 是新增獨立責任引擎；SDLU 是 LCExt 子引擎。全生態系統引擎總數仍為 UNKNOWN，需待原始 Project Data／歷史封存與各系統 source repository 完成去重。
+
+Case Context Graph、Case Narrative、統一詞彙語錄仍歸 LCExt，不另建重複引擎；ESIVS 已是獨立驗證系統，不另造驗證引擎。詳細理由、介面邊界及驗收要求見 [PDS 全域引擎缺口與新增引擎登錄 V1.0](PDS_ENGINE_GAP_AND_NEW_ENGINE_REGISTER_V1.0.md)。
+
+| 版本 | 日期 | 內容 | 狀態 |
+|---|---|---|---|
+| 1.0.1 | 2026-12-20 | 登錄 TACE、DPEE、TGAE 三個獨立責任引擎及 LCExt-SDLU 子引擎；補充不重複新增的責任歸屬 | ARCHITECTURE-BASELINE |
